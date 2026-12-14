@@ -35,8 +35,9 @@ npm run release  # 빌드 + GitHub Releases에 초안(draft)으로 업로드 (GH
 
 ### 새 버전 배포 (자동 업데이트)
 1. `package.json`의 `version`을 올립니다 (버그 수정 1.1.1, 새 기능 1.2.0).
-2. 둘 중 하나로 GitHub Releases에 올립니다.
-   - **자동:** `repo` 권한(또는 이 저장소의 Contents 쓰기 권한)이 있는 GitHub 토큰을 `GH_TOKEN` 환경 변수로 설정하고 `npm run release` → Releases에 생긴 초안을 확인하고 **Publish**.
+2. 셋 중 하나로 GitHub Releases에 올립니다.
+   - **GitHub에서 빌드 (추천):** 버전을 올린 커밋을 main에 넣고 `v1.2.0` 같은 태그를 push → GitHub Actions(`.github/workflows/release.yml`)가 Windows에서 빌드해 Releases에 초안으로 올립니다 → 확인하고 **Publish**.
+   - **내 PC에서 자동:** `repo` 권한(또는 이 저장소의 Contents 쓰기 권한)이 있는 GitHub 토큰을 `GH_TOKEN` 환경 변수로 설정하고 `npm run release` → Releases에 생긴 초안을 확인하고 **Publish**.
    - **수동:** `npm run dist` → `v1.2.0` 같은 태그로 릴리스를 만들고 `dist/`의 `Duet-Setup-x.y.z.exe`, `Duet-Setup-x.y.z.exe.blockmap`, `Duet-Portable-x.y.z.exe`, **`latest.yml`**을 올립니다.
 3. 앱은 **공개(Publish)된 최신 릴리스의 `latest.yml`**을 보고 새 버전을 찾습니다. 이 파일이 없거나 릴리스가 초안이면 업데이트되지 않습니다.
 - 화면 문구 번역: `locales-src/keys.json`(한국어 원문) + `locales-src/<언어>.tsv` → `node scripts/build-locales.js`
