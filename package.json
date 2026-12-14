@@ -1,0 +1,61 @@
+{
+  "name": "duet-translator",
+  "productName": "Duet",
+  "version": "1.0.0",
+  "description": "AI 초벌 + 사람 교정 소설 번역 작업실",
+  "main": "main.js",
+  "author": "Duet",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/build-locales.js",
+    "start": "npm run vendor && electron .",
+    "dist": "npm run vendor && electron-builder --win"
+  },
+  "build": {
+    "appId": "app.duet.translator",
+    "productName": "Duet",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "fileAssociations": [
+      {
+        "ext": "duet",
+        "name": "Duet 번역 프로젝트",
+        "description": "Duet 번역 프로젝트",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Duet-Setup-${version}.exe",
+      "shortcutName": "Duet 소설 번역"
+    },
+    "portable": {
+      "artifactName": "Duet-Portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  }
+}
