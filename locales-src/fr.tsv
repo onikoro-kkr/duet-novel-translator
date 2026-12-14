@@ -409,3 +409,34 @@
 408	Fichier de paramètres
 409	Impossible de lire le fichier de paramètres : 
 410	Le forfait prédéfini a aussi été adapté au modèle :
+411	En attente de connexion internet
+412	Nouvelle tentative de connexion dans
+413	Retraduction IA
+414	Connexion perdue — les phrases reçues sont conservées, la traduction reprendra pour le reste :
+415	Reprendre la traduction
+416	La traduction s’est arrêtée car la connexion a été perdue. Les traductions reçues ont été enregistrées.
+417	Rien à reprendre.
+418	Une traduction IA inachevée a été trouvée
+419	Rien à annuler.
+420	Rien à rétablir.
+421	Annulé :
+422	Rétabli :
+423	Modifier la traduction
+424	Annuler la validation
+425	Marquer comme titre de chapitre
+426	Fusionner les phrases
+427	Impossible de supprimer la dernière phrase.
+428	Supprimer la phrase
+429	Phrase supprimée.
+430	Annuler
+431	Modifier l’original
+432	Scinder la phrase
+433	Dictionnaire de ruby introuvable.
+434	Chargement du dictionnaire de ruby…
+435	Impossible d’afficher les ruby : 
+436	Annuler (Ctrl+Z)
+437	Rétablir (Ctrl+Y · Ctrl+Shift+Z)
+438	Supprimer la phrase (Alt+Suppr) — annuler avec Ctrl+Z
+439	Afficher la lecture (ruby) au-dessus des kanji du texte japonais
+440	Ruby
+441	Annuler / Rétablir

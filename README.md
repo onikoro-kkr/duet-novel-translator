@@ -8,8 +8,13 @@ AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠
 - **AI 초벌 번역** — Claude · Gemini · ChatGPT · OpenAI 호환 API(DeepSeek·OpenRouter·Ollama 등)
   - 사용 가능한 모델 목록 자동 확인, 같은 계열의 새 모델이 나오면 자동 전환
   - Gemini 요금제별 요청 한도(RPM·TPM·RPD) 선제 관리
+  - 응답을 받는 대로 앞 문장부터 하나씩 표시 — 뒷문장을 기다리는 동안 앞 문장을 먼저 다듬을 수 있음 (전체 소요 시간은 같음)
+  - 인터넷이 끊기면 받은 문장까지 저장하고, 연결이 돌아오면 남은 문장부터 자동으로 이어서 번역 (앱을 껐다 켜도 ‘이어서 번역’)
 - **편집** — 원문/번역 나란히, Enter·Tab으로 다음 문장, 확정·수정·AI 초벌 상태 관리, 용어집·문체 지시
-- **번역 기록** — 사용자가 고른 폴더에 `.duet` 파일로 자동 저장, 다시 켜면 하던 작업 이어서
+  - 문장 칸의 빈 곳을 누르면 번역 끝에 커서가 놓여 바로 수정
+  - 문장 삭제(칸 오른쪽 위 ✕ · Alt+Delete), 되돌리기·다시 실행(Ctrl+Z · Ctrl+Y, 위쪽 ↶ ↷ 버튼) — 글자 수정·삭제·합치기·나누기·확정 모두
+  - 일본어 원문 루비(후리가나) 표시 켜기/끄기 — 오프라인 사전(kuromoji)으로 한자 위에 읽는 법 표시
+- **번역 기록** — 사용자가 고른 폴더에 `.duet` 파일로 실시간 자동 저장(손을 멈추면 바로, 계속 작업 중에도 몇 초마다), 다시 켜면 하던 작업 이어서
 - **내보내기** — TXT, EPUB(장 제목으로 목차), 대조 TXT
 - **화면 언어 12개** — 한국어, English, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Português, Русский, Tiếng Việt, Bahasa Indonesia
 
@@ -21,7 +26,7 @@ API 키 받는 법은 앱의 설정 화면에 있는 가이드를 참고하세�
 ## 개발
 ```bash
 npm install
-npm run vendor   # Anthropic SDK 번들, pdf.js 복사, 화면 언어 파일 생성
+npm run vendor   # Anthropic SDK 번들, pdf.js·kuromoji(루비 사전) 복사, 화면 언어 파일 생성
 npm start        # 개발 모드 실행
 npm run dist     # Windows 설치판·포터블 exe 만들기 (dist/)
 ```

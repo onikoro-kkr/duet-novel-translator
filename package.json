@@ -8,7 +8,7 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/build-locales.js",
+    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/copy-kuromoji.js && node scripts/build-locales.js",
     "start": "npm run vendor && electron .",
     "dist": "npm run vendor && electron-builder --win"
   },
@@ -51,6 +51,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
+    "kuromoji": "^0.1.2",
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {

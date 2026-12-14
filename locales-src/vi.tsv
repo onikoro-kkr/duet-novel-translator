@@ -409,3 +409,34 @@
 408	Tệp cài đặt
 409	Không đọc được tệp cài đặt: 
 410	Gói có sẵn cũng đã được chỉnh theo mô hình:
+411	Đang chờ kết nối internet
+412	Thử kết nối lại sau
+413	AI dịch lại
+414	Mất kết nối — đã giữ các câu đã nhận và sẽ dịch tiếp phần còn lại:
+415	Dịch tiếp
+416	Đã dừng dịch vì mất kết nối internet. Các bản dịch đã nhận đã được lưu.
+417	Không có gì để dịch tiếp.
+418	Có bản dịch AI chưa hoàn thành
+419	Không có gì để hoàn tác.
+420	Không có gì để làm lại.
+421	Đã hoàn tác:
+422	Đã làm lại:
+423	Sửa bản dịch
+424	Bỏ xác nhận
+425	Đánh dấu là tiêu đề chương
+426	Gộp câu
+427	Không thể xóa câu cuối cùng.
+428	Xóa câu
+429	Đã xóa câu.
+430	Hoàn tác
+431	Sửa nguyên văn
+432	Tách câu
+433	Không tìm thấy từ điển ruby.
+434	Đang tải từ điển ruby…
+435	Không thể hiển thị ruby: 
+436	Hoàn tác (Ctrl+Z)
+437	Làm lại (Ctrl+Y · Ctrl+Shift+Z)
+438	Xóa câu (Alt+Delete) — hoàn tác bằng Ctrl+Z
+439	Hiển thị cách đọc (ruby) phía trên kanji trong nguyên văn tiếng Nhật
+440	Ruby
+441	Hoàn tác / Làm lại

@@ -186,4 +186,27 @@ ipcMain.handle('net-fetch', async (_e, id, url, init) => {
     return { error: err.message || String(err) };
   } finally { controllers.delete(id); }
 });
+// 스트리밍: 응답 머리(상태·헤더)를 먼저 돌려주고, 본문은 받는 대로 조각(net-chunk)으로 보낸다
+ipcMain.handle('net-fetch-stream', async (e, id, url, init) => {
+  if (!/^https?:\/\//i.test(url)) return { error: L.badUrl };
+  const ctrl = new AbortController(); controllers.set(id, ctrl);
+  const wc = e.sender;
+  let res;
+  try {
+    res = await net.fetch(url, { method: init.method || 'GET', headers: init.headers || {}, body: init.body ?? undefined, signal: ctrl.signal });
+  } catch (err) {
+    controllers.delete(id);
+    if (ctrl.signal.aborted) return { aborted: true };
+    return { error: err.message || String(err) };
+  }
+  setImmediate(async () => {
+    try {
+      if (res.body) for await (const chunk of res.body) { if (wc.isDestroyed()) return; wc.send('net-chunk', id, chunk); }
+      if (!wc.isDestroyed()) wc.send('net-end', id, null);
+    } catch (err) {
+      if (!wc.isDestroyed()) wc.send('net-end', id, ctrl.signal.aborted ? '__aborted' : (err.message || String(err)));
+    } finally { controllers.delete(id); }
+  });
+  return { status: res.status, statusText: res.statusText, headers: Object.fromEntries(res.headers.entries()) };
+});
 ipcMain.on('net-abort', (_e, id) => controllers.get(id)?.abort());
