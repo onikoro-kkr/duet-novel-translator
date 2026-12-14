@@ -453,3 +453,15 @@
 452	No se pudo instalar la actualización. Reinicia la aplicación.
 453	Este modelo no permite desactivar el razonamiento (thinking), así que la traducción puede ser lenta.
 454	Desactivar el razonamiento (thinking): más rápido y el límite de tokens de salida se usa solo para la traducción (los modelos que no lo permiten usan el nivel más bajo)
+455	La más rápida · a veces omite frases en textos largos
+456	Rápida y fiable
+457	Lenta · no se puede desactivar el razonamiento
+458	La más rápida · menor calidad
+459	Lenta · máxima calidad
+460	Rápida · cara
+461	La más rápida · un nivel menos de calidad
+462	Recomendado
+463	Este modelo piensa mucho en cada frase, así que la traducción es lenta.
+464	Este modelo es rápido, pero puede omitir frases o perder calidad.
+465	Recomendado:
+466	Cambiar al modelo recomendado

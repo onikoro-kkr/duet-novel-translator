@@ -461,12 +461,12 @@ const joinerFor = lang => /^(ja|zh|th)/.test(lang) ? '' : ' ';
 
 // ---------- AI 제공자 ----------
 const PROVIDERS = {
-  anthropic: { name:'Claude', org:'Anthropic', keyUrl:'https://console.anthropic.com/settings/keys', keyHint:'sk-ant-...', def:'claude-opus-5-5',
-    models:[['claude-opus-5-5',T('Claude Opus 5.5 — 최고 품질'),4,20],['claude-sonnet-5-5',T('Claude Sonnet 5.5 — 균형 (가성비)'),2,10],['claude-haiku-5-5',T('Claude Haiku 5.5 — 가장 빠르고 저렴'),0.1,0.5]] },
+  anthropic: { name:'Claude', org:'Anthropic', keyUrl:'https://console.anthropic.com/settings/keys', keyHint:'sk-ant-...', def:'claude-sonnet-5-5',
+    models:[['claude-sonnet-5-5','Claude Sonnet 5.5',2,10],['claude-haiku-5-5','Claude Haiku 5.5',0.1,0.5],['claude-opus-5-5','Claude Opus 5.5',4,20]] },
   openai: { name:'ChatGPT', org:'OpenAI', keyUrl:'https://platform.openai.com/api-keys', keyHint:'sk-...', def:'gpt-5-mini',
-    models:[['gpt-5','GPT-5'],['gpt-5-mini','GPT-5 mini'],['gpt-4.1','GPT-4.1'],['gpt-4.1-mini','GPT-4.1 mini']] },
+    models:[['gpt-5-mini','GPT-5 mini'],['gpt-4.1-mini','GPT-4.1 mini'],['gpt-5','GPT-5'],['gpt-4.1','GPT-4.1']] },
   gemini: { name:'Gemini', org:'Google', keyUrl:'https://aistudio.google.com/apikey', keyHint:'AIza...', def:'gemini-2.5-flash',
-    models:[['gemini-2.5-pro','Gemini 2.5 Pro'],['gemini-2.5-flash','Gemini 2.5 Flash'],['gemini-2.5-flash-lite','Gemini 2.5 Flash-Lite']] },
+    models:[['gemini-2.5-flash','Gemini 2.5 Flash'],['gemini-2.5-flash-lite','Gemini 2.5 Flash-Lite'],['gemini-2.5-pro','Gemini 2.5 Pro']] },
   custom: { name:T('호환 API'), org:T('DeepSeek · OpenRouter · Ollama 등'), keyUrl:'', keyHint:T('로컬 모델은 비워 두세요'), def:'', models:[],
     presets:[['DeepSeek','https://api.deepseek.com/v1','deepseek-chat'],['OpenRouter','https://openrouter.ai/api/v1','openai/gpt-5-mini'],['Groq','https://api.groq.com/openai/v1','llama-3.3-70b-versatile'],['xAI Grok','https://api.x.ai/v1','grok-4'],[T('Ollama (내 PC)'),'http://localhost:11434/v1','qwen3:14b'],[T('LM Studio (내 PC)'),'http://localhost:1234/v1','local-model']] },
 };
@@ -969,6 +969,42 @@ async function refreshModelsOnBoot(){
   }
 }
 const modelsFor = id => (settings.modelLists?.[id]?.length ? settings.modelLists[id] : PROVIDERS[id].models);
+// 번역용으로 본 모델 등급: 0 = 빠르고 문제없음(추천), 1 = 더 빠르지만 품질·누락 위험, 2 = 느림 (생각을 끄지 못하거나 무거운 모델)
+function modelTier(provider, id){
+  id = String(id || '');
+  if (provider === 'gemini') {
+    if (/-flash-lite$/.test(id)) return [1, T('가장 빠름 · 긴 문장에서 가끔 누락')];
+    if (/-flash$/.test(id)) return [0, T('빠르고 안정적')];
+    if (/-pro$/.test(id)) return [2, T('느림 · 생각을 끌 수 없음')];
+  }
+  if (provider === 'openai') {
+    const m = id.match(/^gpt-(\d+(?:\.\d+)?)(-mini|-nano)?$/); if (!m) return null;
+    if (m[2] === '-mini') return [0, T('빠르고 안정적')];
+    if (m[2] === '-nano') return [1, T('가장 빠름 · 품질 낮음')];
+    return +m[1] >= 5 ? [2, T('느림 · 최고 품질')] : [1, T('빠름 · 비쌈')];
+  }
+  if (provider === 'anthropic') {
+    if (/^claude-sonnet-/.test(id)) return [0, T('빠르고 안정적')];
+    if (/^claude-haiku-/.test(id)) return [1, T('가장 빠름 · 품질 한 단계 아래')];
+    if (/^claude-(opus|fable)-/.test(id)) return [2, T('느림 · 최고 품질')];
+  }
+  return null;
+}
+// 목록을 추천 순으로 (등급 → 원래 순서 = 새 버전 먼저), 맨 앞의 0등급 모델이 추천 모델
+function rankModels(provider, list){
+  const t = id => modelTier(provider, id)?.[0] ?? 1.5;
+  return list.map((m, k) => [m, k]).sort((a, b) => t(a[0][0]) - t(b[0][0]) || a[1] - b[1]).map(x => x[0]);
+}
+const recommendedModel = (provider, list = modelsFor(provider)) => { const top = rankModels(provider, list)[0]; return top && modelTier(provider, top[0])?.[0] === 0 ? top[0] : ''; };
+// 선택 칸의 <option>들: 추천 모델에 ⭐, 나머지는 속도·주의점을 옆에 붙인다
+function modelOptions(provider, list, sel){
+  const rec = recommendedModel(provider, list);
+  return rankModels(provider, list).map(m => {
+    const t = modelTier(provider, m[0]);
+    const tag = m[0] === rec ? `⭐ ${T('추천')} · ${t[1]}` : t ? t[1] : '';
+    return `<option value="${esc(m[0])}" ${m[0] === sel ? 'selected' : ''}>${esc(m[1])}${tag ? ' — ' + tag : ''}</option>`;
+  }).join('');
+}
 // 모델이 없다는 404를 받으면 실제 목록에서 대신 쓸 모델을 찾는다
 async function findReplacementModel(cfg, signal){
   try {
@@ -1109,7 +1145,23 @@ async function requestTranslations(c, sentences, ctx, signal, onItem){
   };
   let data;
   if (c.provider === 'openai') {
-    data = await streamChat({ ...body, response_format: { type:'json_schema', json_schema: { name:'translations', strict:true, schema: SCHEMA } } });
+    const rf = { response_format: { type:'json_schema', json_schema: { name:'translations', strict:true, schema: SCHEMA } } };
+    // 추론 모델(gpt-5 계열·o 시리즈)은 기본으로 오래 생각한다: 모델이 받아들이는 가장 낮은 단계로 (통한 값은 모델별로 기억)
+    const mem = settings.openaiReason || {};
+    const reasons = /^(gpt-([5-9]|\d{2})|o\d)/.test(c.model);
+    let cands = reasons ? (c.model in mem ? [mem[c.model]] : ['none', 'minimal', 'low']) : [], k = 0;
+    for (;;) {
+      const eff = cands[k];
+      try { data = await streamChat({ ...body, ...rf, ...(eff ? { reasoning_effort: eff } : {}) }); break; }
+      catch (e) {
+        if (!(e.status === 400 && eff && /reasoning/i.test(e.message || '') && !signal?.aborted)) throw e;
+        if (c.model in mem) { const { [c.model]: _, ...rest } = mem; settings.openaiReason = rest; cands = ['none', 'minimal', 'low'].filter(x => x !== eff); k = 0; }
+        else k++;
+        addLog('info', `${c.model}: reasoning_effort ${eff} → ${cands[k] || '-'}`);
+        if (k >= cands.length) { cands = []; k = 0; }
+      }
+    }
+    if (reasons) { settings.openaiReason = { ...(settings.openaiReason || {}), [c.model]: cands[k] || null }; saveSettings(); }
   } else {
     try { data = await streamChat({ ...body, response_format: { type:'json_object' } }); }
     catch (e) { if ((e.status === 400 || e.status === 422) && !signal?.aborted) data = await streamChat(body); else throw e; }
@@ -2041,9 +2093,9 @@ function openSettings(focusKey=false){
         <label class="fld"><span>${T('모델')}</span><input class="inp" id="stModelCustom" value="${esc(model)}" placeholder="${T('모델 ID')}" spellcheck="false"></label></div>`;
     } else {
       h += `<div class="grid2"><label class="fld"><span>${T('모델')}</span>
-        <div class="keyrow"><select class="inp" id="stModelSel">${modelsFor(id).map(m => `<option value="${m[0]}" ${m[0] === model ? 'selected' : ''}>${m[1]}</option>`).join('')}<option value="__custom" ${inList ? '' : 'selected'}>${T('직접 입력…')}</option></select><button class="btn line" id="stList" title="${T('모델 목록 불러오기')}">${ic('refresh')}</button></div>
+        <div class="keyrow"><select class="inp" id="stModelSel">${modelOptions(id, modelsFor(id), model)}<option value="__custom" ${inList ? '' : 'selected'}>${T('직접 입력…')}</option></select><button class="btn line" id="stList" title="${T('모델 목록 불러오기')}">${ic('refresh')}</button></div>
         <input class="inp ${inList ? 'hidden' : ''}" id="stModelCustom" value="${esc(inList ? '' : model)}" placeholder="${T('모델 ID 직접 입력')}" spellcheck="false" style="margin-top:6px">
-        <small id="stPrice"></small>
+        <small id="stPrice"></small><div class="note hidden" id="stAdvice" style="margin-top:6px;align-items:center;gap:8px"></div>
         <label class="chk" style="margin-top:6px"><input type="checkbox" id="stAutoModel" ${settings.autoModel !== false ? 'checked' : ''}> ${T('같은 계열의 새 모델이 나오면 자동으로 바꾸기')}</label></label>`;
       if (id === 'anthropic') h += `<label class="fld"><span>${T('사고 깊이 (effort)')}</span><select class="inp" id="stEffort">${[['low',T('낮음 — 빠르고 저렴 (권장)')],['medium',T('보통')],['high',T('높음 — 느리지만 신중')]].map(([v,n]) => `<option value="${v}" ${v === d.effort ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
       else h += `<div></div>`;
@@ -2142,7 +2194,7 @@ function openSettings(focusKey=false){
             if (d.provider !== id || !document.body.contains(lb)) return;
             const ms2 = $('#stModelSel', el), mc2 = $('#stModelCustom', el);
             if (ms2) {
-              ms2.innerHTML = list.map(m => `<option value="${esc(m[0])}">${esc(m[1])}</option>`).join('') + `<option value="__custom">${T('직접 입력…')}</option>`;
+              ms2.innerHTML = modelOptions(id, list, d.models[id]) + `<option value="__custom">${T('직접 입력…')}</option>`;
               ms2.value = d.models[id]; mc2?.classList.add('hidden'); ms2.dispatchEvent(new Event('change'));
             }
             if (!silent) toast(`${T('모델 목록을 불러왔습니다')} (${list.length})`, 'ok');
@@ -2159,6 +2211,15 @@ function openSettings(focusKey=false){
           const ph = $('#stPrice', el); if (!ph) return;
           const m = PROVIDERS[d.provider].models.find(x => x[0] === ms?.value);
           ph.textContent = m && m[2] != null ? `${T('입력')} $${m[2]} ${T('/ 출력')} $${m[3]} ${T('(100만 토큰당)')}` : (ms?.value === '__custom' ? T('제공자 문서의 모델 ID를 그대로 입력하세요.') : '');
+          // 추천이 아닌 모델을 고르면: 왜 느린지/위험한지 + 추천 모델로 바로 바꾸는 버튼
+          const adv = $('#stAdvice', el); if (!adv || !ms) return;
+          const list = [...ms.options].filter(o => o.value !== '__custom').map(o => [o.value, o.textContent]);
+          const rec = recommendedModel(d.provider, list), t = modelTier(d.provider, ms.value);
+          const show = !!rec && ms.value !== rec && ms.value !== '__custom' && (!t || t[0] > 0);
+          adv.classList.toggle('hidden', !show); adv.style.display = show ? 'flex' : '';
+          if (!show) return;
+          adv.innerHTML = `<span style="flex:1">${t?.[0] === 2 ? T('이 모델은 문장마다 오래 생각해서 번역이 느립니다.') : T('이 모델은 빠르지만 문장이 빠지거나 품질이 떨어질 수 있습니다.')} ${T('추천:')} <b>${esc(list.find(x => x[0] === rec)[1].split(' — ')[0])}</b></span><button class="btn line" id="stUseRec" style="height:28px;white-space:nowrap">${T('추천 모델로 바꾸기')}</button>`;
+          $('#stUseRec', adv).onclick = e => { e.preventDefault(); ms.value = rec; ms.dispatchEvent(new Event('change')); };
         };
         if (ms) { ms.addEventListener('change', () => { mc.classList.toggle('hidden', ms.value !== '__custom'); if (ms.value === '__custom') mc.focus(); price();
           const gp2 = $('#gPreset', el), want = presetForModel(ms.value);

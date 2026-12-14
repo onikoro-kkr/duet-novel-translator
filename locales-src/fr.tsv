@@ -453,3 +453,15 @@
 452	Impossible d’installer la mise à jour. Redémarrez l’application.
 453	Ce modèle ne permet pas de désactiver la réflexion (thinking) ; la traduction peut être lente.
 454	Désactiver la réflexion (thinking) — plus rapide, et la limite de jetons de sortie sert uniquement à la traduction (niveau minimal pour les modèles qui ne la désactivent pas)
+455	Le plus rapide · peut sauter des phrases dans les longs passages
+456	Rapide et fiable
+457	Lent · réflexion impossible à désactiver
+458	Le plus rapide · qualité moindre
+459	Lent · meilleure qualité
+460	Rapide · cher
+461	Le plus rapide · qualité un cran en dessous
+462	Recommandé
+463	Ce modèle réfléchit longuement à chaque phrase : la traduction est lente.
+464	Ce modèle est rapide, mais il peut sauter des phrases ou perdre en qualité.
+465	Recommandé :
+466	Passer au modèle recommandé
