@@ -451,3 +451,17 @@
 450	Terjemahan sedang berjalan. Simpan hasil sejauh ini dan perbarui? Setelah memulai ulang, lanjutkan dengan “Lanjutkan terjemahan”.
 451	Simpan dan perbarui
 452	Tidak bisa memasang pembaruan. Coba mulai ulang aplikasi.
+453	Model ini tidak bisa mematikan penalaran (thinking), jadi terjemahan mungkin lambat.
+454	Matikan penalaran (thinking) — lebih cepat, dan batas token keluaran hanya dipakai untuk terjemahan (model yang tidak bisa mematikannya memakai tingkat terendah)
+455	Tercepat · kadang melewatkan kalimat pada teks panjang
+456	Cepat dan andal
+457	Lambat · penalaran tidak bisa dimatikan
+458	Tercepat · kualitas lebih rendah
+459	Lambat · kualitas terbaik
+460	Cepat · mahal
+461	Tercepat · kualitas satu tingkat di bawah
+462	Direkomendasikan
+463	Model ini berpikir lama untuk setiap kalimat, jadi terjemahannya lambat.
+464	Model ini cepat, tetapi bisa melewatkan kalimat atau kualitasnya turun.
+465	Direkomendasikan:
+466	Ganti ke model yang direkomendasikan

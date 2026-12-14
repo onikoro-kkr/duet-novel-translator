@@ -451,3 +451,17 @@
 450	A translation is in progress. Save the results so far and update? After restarting you can continue with “Resume translation”.
 451	Save and update
 452	Couldn't install the update. Try restarting the app.
+453	This model can't turn off thinking, so translation may be slow.
+454	Turn off thinking — faster, and the output token limit goes to the translation only (models that can't turn it off use the lowest level)
+455	Fastest · may drop lines in long passages
+456	Fast and reliable
+457	Slow · thinking can't be turned off
+458	Fastest · lower quality
+459	Slow · best quality
+460	Fast · expensive
+461	Fastest · a step lower in quality
+462	Recommended
+463	This model thinks at length on every line, so translation is slow.
+464	This model is fast, but it may skip lines or lose quality.
+465	Recommended:
+466	Switch to the recommended model

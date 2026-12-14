@@ -451,3 +451,17 @@
 450	Đang dịch. Lưu kết quả hiện có và cập nhật? Sau khi khởi động lại, bạn có thể tiếp tục bằng “Dịch tiếp”.
 451	Lưu và cập nhật
 452	Không thể cài đặt bản cập nhật. Hãy khởi động lại ứng dụng.
+453	Mô hình này không thể tắt suy nghĩ (thinking) nên bản dịch có thể chậm.
+454	Tắt suy nghĩ (thinking) — nhanh hơn, giới hạn token đầu ra chỉ dùng cho bản dịch (mô hình không tắt được thì dùng mức thấp nhất)
+455	Nhanh nhất · đôi khi bỏ sót câu trong đoạn dài
+456	Nhanh và ổn định
+457	Chậm · không tắt được suy luận
+458	Nhanh nhất · chất lượng thấp hơn
+459	Chậm · chất lượng cao nhất
+460	Nhanh · đắt
+461	Nhanh nhất · chất lượng thấp hơn một bậc
+462	Đề xuất
+463	Mô hình này suy nghĩ lâu với từng câu nên dịch chậm.
+464	Mô hình này nhanh nhưng có thể bỏ sót câu hoặc giảm chất lượng.
+465	Đề xuất:
+466	Chuyển sang mô hình đề xuất

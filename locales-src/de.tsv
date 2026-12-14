@@ -451,3 +451,17 @@
 450	Eine Übersetzung läuft. Bisherige Ergebnisse speichern und aktualisieren? Nach dem Neustart können Sie mit „Übersetzung fortsetzen“ weitermachen.
 451	Speichern und aktualisieren
 452	Update konnte nicht installiert werden. Bitte die App neu starten.
+453	Bei diesem Modell lässt sich das Denken (Thinking) nicht abschalten, daher kann die Übersetzung langsam sein.
+454	Denken (Thinking) abschalten — schneller, und das Ausgabe-Token-Limit gilt nur der Übersetzung (Modelle ohne Abschaltung nutzen die niedrigste Stufe)
+455	Am schnellsten · lässt bei langen Texten gelegentlich Sätze aus
+456	Schnell und zuverlässig
+457	Langsam · Denken lässt sich nicht abschalten
+458	Am schnellsten · geringere Qualität
+459	Langsam · beste Qualität
+460	Schnell · teuer
+461	Am schnellsten · eine Stufe geringere Qualität
+462	Empfohlen
+463	Dieses Modell denkt bei jedem Satz lange nach, daher ist die Übersetzung langsam.
+464	Dieses Modell ist schnell, kann aber Sätze auslassen oder an Qualität verlieren.
+465	Empfohlen:
+466	Zum empfohlenen Modell wechseln

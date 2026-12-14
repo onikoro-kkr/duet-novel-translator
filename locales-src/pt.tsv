@@ -451,3 +451,17 @@
 450	Há uma tradução em andamento. Salvar os resultados e atualizar? Depois de reiniciar, continue com “Retomar tradução”.
 451	Salvar e atualizar
 452	Não foi possível instalar a atualização. Reinicie o aplicativo.
+453	Este modelo não permite desligar o raciocínio (thinking), então a tradução pode ficar lenta.
+454	Desligar o raciocínio (thinking) — mais rápido, e o limite de tokens de saída vai só para a tradução (modelos que não permitem usam o nível mais baixo)
+455	Mais rápido · às vezes pula frases em textos longos
+456	Rápido e confiável
+457	Lento · não é possível desligar o raciocínio
+458	Mais rápido · qualidade menor
+459	Lento · melhor qualidade
+460	Rápido · caro
+461	Mais rápido · qualidade um nível abaixo
+462	Recomendado
+463	Este modelo pensa muito em cada frase, então a tradução é lenta.
+464	Este modelo é rápido, mas pode pular frases ou perder qualidade.
+465	Recomendado:
+466	Mudar para o modelo recomendado
