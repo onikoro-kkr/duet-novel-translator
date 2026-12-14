@@ -409,3 +409,45 @@
 408	Settings file
 409	Couldn't read the settings file: 
 410	The plan preset was also matched to the model:
+411	Waiting for internet
+412	Retrying connection in
+413	AI retranslation
+414	Connection lost — kept the sentences received so far and will continue with the rest:
+415	Resume translation
+416	Translation stopped because the internet connection was lost. Received translations have been saved.
+417	Nothing left to resume.
+418	An unfinished AI translation was found
+419	Nothing to undo.
+420	Nothing to redo.
+421	Undone:
+422	Redone:
+423	Edit translation
+424	Unconfirm
+425	Mark as chapter title
+426	Merge sentences
+427	The last remaining sentence can't be deleted.
+428	Delete sentence
+429	Sentence deleted.
+430	Undo
+431	Edit source
+432	Split sentence
+433	Ruby dictionary not found.
+434	Loading ruby dictionary…
+435	Can't show ruby: 
+436	Undo (Ctrl+Z)
+437	Redo (Ctrl+Y · Ctrl+Shift+Z)
+438	Delete sentence (Alt+Delete) — undo with Ctrl+Z
+439	Show readings (ruby) above kanji in the Japanese source
+440	Ruby
+441	Undo / Redo
+442	Update
+443	New version
+444	Update check failed: 
+445	Downloading new version:
+446	 is ready.
+447	Restart to update
+448	 is available.
+449	Open download page
+450	A translation is in progress. Save the results so far and update? After restarting you can continue with “Resume translation”.
+451	Save and update
+452	Couldn't install the update. Try restarting the app.

@@ -409,3 +409,45 @@
 408	Archivo de configuración
 409	No se pudo leer el archivo de configuración: 
 410	El plan predefinido también se ajustó al modelo:
+411	Esperando conexión a internet
+412	Reintentando conexión en
+413	Retraducción con IA
+414	Conexión perdida: se guardaron las frases recibidas y se continuará con el resto:
+415	Reanudar traducción
+416	La traducción se detuvo porque se perdió la conexión. Las traducciones recibidas se guardaron.
+417	No hay nada que reanudar.
+418	Hay una traducción con IA sin terminar
+419	No hay nada que deshacer.
+420	No hay nada que rehacer.
+421	Deshecho:
+422	Rehecho:
+423	Editar traducción
+424	Quitar confirmación
+425	Marcar como título de capítulo
+426	Unir frases
+427	No se puede eliminar la última frase.
+428	Eliminar frase
+429	Frase eliminada.
+430	Deshacer
+431	Editar original
+432	Dividir frase
+433	No se encontró el diccionario de ruby.
+434	Cargando diccionario de ruby…
+435	No se puede mostrar ruby: 
+436	Deshacer (Ctrl+Z)
+437	Rehacer (Ctrl+Y · Ctrl+Shift+Z)
+438	Eliminar frase (Alt+Delete) — deshacer con Ctrl+Z
+439	Mostrar lecturas (ruby) sobre los kanji del original japonés
+440	Ruby
+441	Deshacer / Rehacer
+442	Actualizar
+443	Nueva versión
+444	Error al buscar actualizaciones: 
+445	Descargando nueva versión:
+446	 está lista.
+447	Reiniciar para actualizar
+448	 está disponible.
+449	Abrir página de descarga
+450	Hay una traducción en curso. ¿Guardar los resultados y actualizar? Tras reiniciar podrás seguir con «Reanudar traducción».
+451	Guardar y actualizar
+452	No se pudo instalar la actualización. Reinicia la aplicación.

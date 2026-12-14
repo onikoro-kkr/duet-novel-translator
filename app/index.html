@@ -216,6 +216,17 @@ main.edit{overflow:auto;min-height:0;scroll-behavior:smooth;position:relative}
 .st3 .tool.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
 [data-theme=dark] .st3 .tool.ok{color:#0f1f1b}
 .tool svg.i{width:15px;height:15px}
+.card-x{position:absolute;top:7px;right:7px;z-index:2;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--ink3);opacity:0;transition:opacity .15s,background .15s,color .15s}
+.card-x svg.i{width:14px;height:14px}
+.card:hover .card-x,.card.active .card-x{opacity:.75}
+.card-x:hover{opacity:1!important;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.card .src{padding-right:26px}
+.card,.card .src,.card .gut{cursor:text}
+.card .foot,.card .foot *{cursor:default}
+.card button{cursor:pointer}
+.src ruby rt{font-size:.52em;color:var(--ink3);font-family:var(--sans);font-weight:400;letter-spacing:0;user-select:none}
+.ruby-on .src{line-height:2.25}
+.btn.toggle.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .ai-peek{margin:0 0 8px;padding:8px 11px;border-radius:9px;background:var(--amber-soft);font-family:var(--serif);font-size:calc(var(--fs) - 2px);line-height:1.7;color:var(--ink2)}
 .ai-peek b{font-family:var(--sans);font-size:10.5px;color:var(--amber);display:block;margin-bottom:2px;letter-spacing:.04em}
 
@@ -424,6 +435,8 @@ const P = {
   panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',
   dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>',
+  back:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  fwd:'<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>',
   pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
@@ -598,8 +611,16 @@ const idb = (() => {
   const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('kv', mode); const q = fn(t.objectStore('kv')); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); };
   return { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
 })();
-const autosave = debounce(() => persist(), 1500);   // 변경 후 1.5초 뒤 저장 폴더에 자동 저장
-function markDirty(){ const was = S.dirty; S.dirty = true; S.proj.modified = Date.now(); document.body.classList.add('is-dirty'); autosave(); if (!was) { updateTitle(); renderSaveState(); } }
+// 실시간 자동 저장: 손을 멈추면 0.7초 뒤, 계속 입력·번역 중이어도 최소 3초마다 저장 폴더에 기록
+const autosave = (() => {
+  let t = null, first = 0;
+  return () => {
+    const now = Date.now(); if (!first) first = now;
+    clearTimeout(t);
+    t = setTimeout(() => { first = 0; t = null; persist(); }, Math.max(0, Math.min(700, first + 3000 - now)));
+  };
+})();
+function markDirty(){ const was = S.dirty; S.dirty = true; S.editVer = (S.editVer || 0) + 1; S.proj.modified = Date.now(); document.body.classList.add('is-dirty'); autosave(); if (!was) { updateTitle(); renderSaveState(); } }
 
 // ---------- Toasts & modal ----------
 function toast(msg, kind='', ms=3200){
@@ -709,6 +730,7 @@ async function netFetch(url, init = {}){
   if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
   const onAbort = () => Native.abortFetch(id);
   signal?.addEventListener('abort', onAbort);
+  let streaming = false;   // 본문을 받는 동안에는 중지 신호를 계속 듣는다
   try {
     let headers = init.headers || {};
     if (headers instanceof Headers) headers = Object.fromEntries(headers.entries());
@@ -716,12 +738,26 @@ async function netFetch(url, init = {}){
     let body = init.body;
     if (body != null && typeof body !== 'string') body = await new Response(body).text();
     const u = typeof url === 'string' ? url : (url.url || String(url));
+    if (Native.fetchStream) {
+      // 본문을 받는 대로 흘려보낸다 (번역을 문장 단위로 바로 띄우기 위해)
+      let ctl; const early = [];
+      const stream = new ReadableStream({ start(c){ ctl = c; early.splice(0).forEach(f => f()); } });
+      const run = f => ctl ? f() : early.push(f);
+      const r = await Native.fetchStream(id, u, { method: init.method || 'GET', headers, body },
+        chunk => run(() => { try { ctl.enqueue(chunk instanceof Uint8Array ? chunk : new Uint8Array(chunk)); } catch {} }),
+        err => run(() => { signal?.removeEventListener('abort', onAbort); try { err ? ctl.error(err === '__aborted' ? new DOMException('Aborted', 'AbortError') : new TypeError(T('네트워크 오류: ') + err)) : ctl.close(); } catch {} }));
+      if (r.aborted) throw new DOMException('Aborted', 'AbortError');
+      if (r.error) throw new TypeError(T('네트워크 오류: ') + r.error);
+      streaming = true;
+      const h = Object.fromEntries(Object.entries(r.headers || {}).filter(([k]) => !/^(set-cookie|content-encoding|content-length)$/i.test(k)));
+      return new Response([101,204,205,304].includes(r.status) ? null : stream, { status: r.status, statusText: r.statusText, headers: h });
+    }
     const r = await Native.fetch(id, u, { method: init.method || 'GET', headers, body });
     if (r.aborted) throw new DOMException('Aborted', 'AbortError');
     if (r.error) throw new TypeError(T('네트워크 오류: ') + r.error);
     const h = Object.fromEntries(Object.entries(r.headers || {}).filter(([k]) => !/^(set-cookie|content-encoding|content-length)$/i.test(k)));
     return new Response([101,204,205,304].includes(r.status) ? null : r.body, { status: r.status, statusText: r.statusText, headers: h });
-  } finally { signal?.removeEventListener('abort', onAbort); }
+  } finally { if (!streaming) signal?.removeEventListener('abort', onAbort); }
 }
 let AnthropicCtor = null;
 async function anthropicClient(key){
@@ -761,6 +797,53 @@ function parseTranslations(text, n){
   const arr = Array.isArray(obj) ? obj : obj?.translations;
   if (!Array.isArray(arr) || arr.length !== n) throw mkErr(T('문장 수 불일치'), 'SPLIT');
   return arr.map(x => String(x ?? '').trim());
+}
+// 스트리밍 중인 응답 {"translations":["…","…",…]}에서 끝까지 받은 문장을 하나씩 꺼낸다
+function itemStreamer(onItem){
+  let prevLen = 0, pos = -1, k = 0;
+  return text => {
+    if (!onItem) return;
+    if (text.length < prevLen) { pos = -1; k = 0; }   // 새 응답(대체 모델 등)이 처음부터 다시 시작
+    prevLen = text.length;
+    if (pos < 0) { const a = text.indexOf('"translations"'); const b = text.indexOf('[', a < 0 ? 0 : a); if (b < 0) return; pos = b + 1; }
+    for (;;) {
+      let i = pos; while (i < text.length && /[\s,]/.test(text[i])) i++;
+      if (text[i] !== '"') return;
+      let j = i + 1; while (j < text.length && text[j] !== '"') j += text[j] === '\\' ? 2 : 1;
+      if (j >= text.length) return;
+      let v; try { v = JSON.parse(text.slice(i, j + 1)); } catch { return; }
+      pos = j + 1; onItem(k++, String(v).trim());
+    }
+  };
+}
+// SSE(data: …) 스트림을 읽어 이벤트마다 onEvent(JSON). 서버가 스트리밍을 지원하지 않고 JSON 한 덩어리를 주면 그것을 한 번 넘긴다
+async function postSSE(url, headers, body, signal, onEvent){
+  const res = await netFetch(url, { method:'POST', headers:{ 'content-type':'application/json', ...headers }, body: JSON.stringify(body), signal });
+  if (!res.ok || !/event-stream/i.test(res.headers.get('content-type') || '') || !res.body) {
+    const txt = await res.text(); let data = null; try { data = JSON.parse(txt); } catch {}
+    if (!res.ok) { const e0 = Array.isArray(data) ? data[0]?.error : data?.error; throw mkErr((typeof e0 === 'string' ? e0 : e0?.message) || txt.slice(0, 200) || res.statusText, null, res.status); }
+    if (data == null && /^\s*data:/m.test(txt)) { for (const line of txt.split(/\r?\n/)) { const m = line.match(/^data:\s?(.*)$/); if (m && m[1].trim() && m[1].trim() !== '[DONE]') { try { onEvent(JSON.parse(m[1])); } catch {} } } return; }
+    (Array.isArray(data) ? data : [data]).forEach(d => d && onEvent(d));
+    return;
+  }
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = '';
+  const flush = (all) => {
+    const lines = buf.split(/\r?\n/); buf = all ? '' : lines.pop();
+    for (const line of lines) {
+      const m = line.match(/^data:\s?(.*)$/); if (!m) continue;
+      const d = m[1].trim(); if (!d || d === '[DONE]') continue;
+      let obj; try { obj = JSON.parse(d); } catch { continue; }
+      if (obj?.error) { const e0 = obj.error; throw mkErr((typeof e0 === 'string' ? e0 : e0?.message) || T('응답 형식 오류'), null, e0?.code > 0 ? +e0.code : undefined); }
+      onEvent(obj);
+    }
+  };
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream:true }); flush(false);
+  }
+  buf += dec.decode(); flush(true);
 }
 async function postJSON(url, headers, body, signal){
   const res = await netFetch(url, { method:'POST', headers:{ 'content-type':'application/json', ...headers }, body: JSON.stringify(body), signal });
@@ -896,29 +979,35 @@ function addUsage(c, inTok, outTok){
   if (m && m[2] != null) S.usage.cost += ((inTok || 0) * m[2] + (outTok || 0) * m[3]) / 1e6;
 }
 // 제공자에 상관없이 sentences → 같은 길이의 번역 배열
-async function requestTranslations(c, sentences, ctx, signal){
+// onItem(k, text): 응답을 받는 중에 k번째 문장 번역이 완성될 때마다 호출 (전체 응답 시간은 같다)
+async function requestTranslations(c, sentences, ctx, signal, onItem){
   if (!aiReady(c)) throw mkErr(c.provider === 'custom' ? T('설정에서 호환 API의 주소와 모델을 입력하세요.') : `${T('설정에서')} ${PROVIDERS[c.provider].name} ${T('API 키를 입력하세요.')}`, 'NOKEY');
   const sys = systemPrompt(), n = sentences.length;
+  const feed = itemStreamer(onItem ? (k, t) => { if (k < n) onItem(k, t); } : null);
   const user = `Translate every item in "sentences". Return JSON {"translations": [...]} with exactly ${n} strings, in order.\n\n` + JSON.stringify({ context:ctx, sentences }, null, 1);
 
   if (c.provider === 'anthropic') {
     const client = await anthropicClient(c.key);
     const params = { model: c.model, max_tokens: 16000, system: sys, messages: [{ role:'user', content:user }],
       output_config: { effort: c.effort, format: { type:'json_schema', schema: SCHEMA } } };
+    // 스트리밍으로 받아 문장이 완성되는 대로 바로 넘긴다
+    const run = st => { st.on('text', (_d, snap) => feed(snap)); return st.finalMessage(); };
     let res;
     if (/^claude-(opus-5-5|sonnet-5-5)/.test(c.model)) {
-      try { res = await client.beta.messages.create({ ...params, betas:['server-side-fallback-2026-07-01'], fallbacks:'default' }, { signal }); }
-      catch (e) { if (e?.status === 400 && !signal?.aborted) res = await client.messages.create(params, { signal }); else throw e; }
-    } else res = await client.messages.create(params, { signal });
+      try { res = await run(client.beta.messages.stream({ ...params, betas:['server-side-fallback-2026-07-01'], fallbacks:'default' }, { signal })); }
+      catch (e) { if (e?.status === 400 && !signal?.aborted) res = await run(client.messages.stream(params, { signal })); else throw e; }
+    } else res = await run(client.messages.stream(params, { signal }));
     addUsage(c, res.usage?.input_tokens, res.usage?.output_tokens);
     if (res.stop_reason === 'refusal') throw mkErr(T('모델이 이 구간의 번역을 거절했습니다.'), 'REFUSAL');
     if (res.stop_reason === 'max_tokens') throw mkErr(T('응답이 길이 제한에 걸렸습니다.'), 'SPLIT');
-    return parseTranslations(res.content.filter(b => b.type === 'text').map(b => b.text).join(''), n);
+    // 대체 모델로 넘어간 경우 마지막 모델의 답만 쓴다
+    const lastFb = res.content.map(b => b.type).lastIndexOf('fallback');
+    return parseTranslations(res.content.slice(lastFb + 1).filter(b => b.type === 'text').map(b => b.text).join(''), n);
   }
 
   if (c.provider === 'gemini') {
     const G = c.gemini || settings.gemini;
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model)}:generateContent`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model)}:streamGenerateContent?alt=sse`;
     const body = {
       // 번역 지침·문체·용어집은 system_instruction으로, 원문 묶음만 user 메시지로
       systemInstruction: { parts: [{ text: sys }] },
@@ -939,7 +1028,18 @@ async function requestTranslations(c, sentences, ctx, signal){
     for (let attempt = 0; ; attempt++) {
       const slot = await geminiLimiter.acquire(est, signal, s => setWait(s ? `${T('Gemini 한도 대기')} ${s}${T('초')}` : ''));
       try {
-        data = await postJSON(url, { 'x-goog-api-key': c.key }, body, signal);
+        // 스트리밍 조각을 모아 하나의 응답으로 만든다
+        let text = '', fin, um, pf, got = false;
+        await postSSE(url, { 'x-goog-api-key': c.key }, body, signal, d => {
+          got = true;
+          const cd = d?.candidates?.[0];
+          for (const p of cd?.content?.parts || []) if (!p.thought && p.text) text += p.text;
+          if (cd?.finishReason) fin = cd.finishReason;
+          if (d?.usageMetadata) um = d.usageMetadata;
+          if (d?.promptFeedback) pf = d.promptFeedback;
+          feed(text);
+        });
+        data = got && (text || fin) ? { candidates: [{ content: { parts: [{ text }] }, finishReason: fin }], usageMetadata: um, promptFeedback: pf } : { usageMetadata: um, promptFeedback: pf };
         if (data?.usageMetadata?.totalTokenCount) slot.tokens = data.usageMetadata.totalTokenCount;
         break;
       } catch (e) {
@@ -969,13 +1069,28 @@ async function requestTranslations(c, sentences, ctx, signal){
   const url = c.provider === 'openai' ? 'https://api.openai.com/v1/chat/completions'
     : c.base.replace(/\/+$/, '').replace(/\/chat\/completions$/, '') + '/chat/completions';
   const headers = c.key ? { Authorization: 'Bearer ' + c.key } : {};
-  const body = { model: c.model, messages: [{ role:'system', content: sys }, { role:'user', content: user }] };
+  const body = { model: c.model, messages: [{ role:'system', content: sys }, { role:'user', content: user }], stream: true,
+    ...(c.provider === 'openai' ? { stream_options: { include_usage: true } } : {}) };
+  // 스트리밍 조각(delta)을 모아 하나의 응답으로 만든다
+  const streamChat = async b => {
+    let content = '', refusal = '', fin = null, usage = null;
+    await postSSE(url, headers, b, signal, d => {
+      if (d?.usage) usage = d.usage;
+      const ch = d?.choices?.[0]; if (!ch) return;
+      if (ch.message) { content = ch.message.content || ''; refusal = ch.message.refusal || ''; }
+      if (ch.delta?.content) content += ch.delta.content;
+      if (ch.delta?.refusal) refusal += ch.delta.refusal;
+      if (ch.finish_reason) fin = ch.finish_reason;
+      feed(content);
+    });
+    return { choices: content || refusal || fin ? [{ message: { content, refusal: refusal || null }, finish_reason: fin }] : [], usage };
+  };
   let data;
   if (c.provider === 'openai') {
-    data = await postJSON(url, headers, { ...body, response_format: { type:'json_schema', json_schema: { name:'translations', strict:true, schema: SCHEMA } } }, signal);
+    data = await streamChat({ ...body, response_format: { type:'json_schema', json_schema: { name:'translations', strict:true, schema: SCHEMA } } });
   } else {
-    try { data = await postJSON(url, headers, { ...body, response_format: { type:'json_object' } }, signal); }
-    catch (e) { if ((e.status === 400 || e.status === 422) && !signal?.aborted) data = await postJSON(url, headers, body, signal); else throw e; }
+    try { data = await streamChat({ ...body, response_format: { type:'json_object' } }); }
+    catch (e) { if ((e.status === 400 || e.status === 422) && !signal?.aborted) data = await streamChat(body); else throw e; }
   }
   addUsage(c, data?.usage?.prompt_tokens, data?.usage?.completion_tokens);
   const ch = data?.choices?.[0];
@@ -985,43 +1100,77 @@ async function requestTranslations(c, sentences, ctx, signal){
   if (ch.finish_reason === 'content_filter') throw mkErr(T('콘텐츠 필터로 번역이 차단되었습니다.'), 'REFUSAL');
   return parseTranslations(ch.message?.content, n);
 }
-async function callAI(idxs, signal){
+async function callAI(idxs, signal, onItem){
   const all = segs(), first = idxs[0], ctx = [];
   for (let k = Math.max(0, first - (+settings.ctx || 0)); k < first; k++) {
     const x = all[k]; ctx.push(x.t || x.a ? { source:x.s, translation:x.t || x.a } : { source:x.s });
   }
-  return requestTranslations(aiCfg(), idxs.map(i => all[i].s), ctx, signal);
+  return requestTranslations(aiCfg(), idxs.map(i => all[i].s), ctx, signal, onItem);
 }
 const rangeLabel = idxs => `#${idxs[0] + 1}${idxs.length > 1 ? '–' + (idxs[idxs.length - 1] + 1) : ''}`;
-// 성공한 부분은 apply(idxs, out)로 바로 반영한다 (중간에 한도·오류로 멈춰도 결과가 남도록)
-async function translateIdxs(idxs, signal, apply){
-  try { apply(idxs, await callAI(idxs, signal)); return; }
+// 성공한 부분은 h.apply(idxs, out)로 바로 반영한다 (중간에 한도·오류로 멈춰도 결과가 남도록)
+// 응답을 받는 중에는 완성된 문장마다 h.partial(i, text)로 먼저 띄운다.
+// 형식 오류·거절로 다시 나눠 번역할 때는 먼저 띄운 문장을 h.revert(idxs)로 되돌린다 (어긋난 번역이 남지 않도록)
+async function translateIdxs(idxs, signal, h){
+  const shown = [];
+  try {
+    const out = await callAI(idxs, signal, (k, t) => { shown.push(idxs[k]); h.partial?.(idxs[k], t); });
+    h.apply(idxs, out); return;
+  }
   catch (e) {
     if (signal?.aborted) throw e;
+    if ((e.code === 'SPLIT' || e.code === 'REFUSAL') && shown.length) h.revert?.(shown);
     // 검열·빈 응답: 로그를 남기고 (설정에 따라) 이 청크를 건너뛰거나 나눠서 재시도
     if (e.code === 'REFUSAL') {
       const skipWhole = settings.provider === 'gemini' && settings.gemini.onBlock === 'skip';
       if (skipWhole || idxs.length === 1) {
         addLog('error', `${rangeLabel(idxs)} ${T('건너뜀 —')} ${e.message}`);
-        if (S.runInfo) S.runInfo.skipped += idxs.length;
+        h.skip?.(idxs);
         return;
       }
       addLog('warn', `${rangeLabel(idxs)} ${e.message} ${T('→ 나눠서 재시도')}`);
     }
     // 형식 오류·길이 초과·거절은 반으로 나눠 재시도 (문제 문장만 남기기 위해)
     if ((e.code === 'SPLIT' || e.code === 'REFUSAL') && idxs.length > 1) {
-      const h = Math.ceil(idxs.length / 2);
-      await translateIdxs(idxs.slice(0, h), signal, apply);
-      await translateIdxs(idxs.slice(h), signal, apply);
+      const half = Math.ceil(idxs.length / 2);
+      await translateIdxs(idxs.slice(0, half), signal, h);
+      await translateIdxs(idxs.slice(half), signal, h);
       return;
     }
     throw e;
   }
 }
+// 인터넷 끊김·일시적인 서버 오류인지 (잠시 뒤 이어서 하면 되는 오류)
+function isTransient(e){
+  if (!e || e.code) return false;
+  if ([408, 500, 502, 503, 504, 529].includes(e.status)) return true;
+  if (e.status) return false;
+  return e instanceof TypeError || /Connection|Timeout/.test(e.name || '') || /network|fetch|connect|socket|timed? ?out|ERR_|ECONN|ENOTFOUND|EAI_AGAIN|offline|인터넷|네트워크/i.test(e.message || '');
+}
+// 연결이 돌아오기를 기다린다 (온라인이 되면 바로 깨어남)
+async function waitForNet(sec, signal){
+  let wake;
+  const on = () => wake?.();
+  window.addEventListener('online', on);
+  try {
+    for (let s = sec; s > 0; s--) {
+      setWait(`${navigator.onLine === false ? T('인터넷 연결 대기') : T('연결 재시도 대기')} ${s}${T('초')}`);
+      const woke = await Promise.race([sleep(1000, signal).then(() => false), new Promise(r => { wake = () => r(true); })]);
+      if (woke) { await sleep(1500, signal); break; }
+    }
+  } finally { window.removeEventListener('online', on); setWait(''); }
+}
 function applyAI(i, text, force=false){
   const x = segs()[i]; if (!x || text == null) return;
-  x.a = text;
-  if (force || x.st <= 1) { x.t = text; x.st = 1; }
+  // 재번역이 사람이 고친 번역을 덮어쓰면 Ctrl+Z로 되돌릴 수 있게 기록
+  if (force && x.st >= 2 && x.t !== text) {
+    const before = snapSeg(x);
+    x.a = text; x.t = text; x.st = 1;
+    histPush({ label: T('AI 재번역'), steps: [{ k:'fields', items: [{ id: x.id, before, after: snapSeg(x) }] }], focusId: x.id });
+  } else {
+    x.a = text;
+    if (force || x.st <= 1) { x.t = text; x.st = 1; }
+  }
   refreshCard(i, true);
 }
 function friendlyErr(e){
@@ -1054,40 +1203,84 @@ async function runTranslate(indices, label=T('번역'), opts={}){
   if (cur.length) batches.push(cur);
   const parallel = gem ? Math.max(1, Math.min(10, +G.concurrency || 1)) : Math.max(1, Math.min(4, +settings.parallel || 1));
 
+  const proj = S.proj, force = label === T('재번역');
   S.running = true; S.abort = new AbortController();
   S.runInfo = { label, total: indices.length, done: 0, errors: 0, skipped: 0, ok: 0 };
+  // 남은 문장을 프로젝트에 기록해 둔다: 앱이 꺼지거나 인터넷이 끊겨도 다음에 이어서 번역할 수 있게
+  const pend = new Set(indices.map(i => segs()[i].id));
+  const savePending = () => { if (S.proj === proj) { proj.pendingRun = pend.size ? { ids: [...pend], label, at: Date.now() } : undefined; } };
+  savePending(); markDirty();
   addLog('info', `AI ${label} ${T('시작 —')} ${aiLabel()} · ${fmt(indices.length)}${T('문장 /')} ${fmt(batches.length)}${T('회 요청')}${gem ? ` (RPM ${G.rpm} ${T('· 간격')} ${G.delay}${T('초 · 동시')} ${parallel})` : ''}`);
   renderTop(); renderStatus();
-  const signal = S.abort.signal; let fatal = null, lastErr = null;
-  const queue = batches.slice();
-  const ids = b => b.map(i => segs()[i].id);
+  const signal = S.abort.signal; let fatal = null, lastErr = null, netTries = 0;
+  const queue = batches.map(b => b.map(i => segs()[i].id));          // 배치는 문장 id로 들고 있는다 (번역 중 삭제·병합 대비)
+  const idx = id => S.proj === proj ? segs().findIndex(x => x.id === id) : -1;
+  const NET_WAIT = [5, 10, 20, 30, 60];
   const worker = async () => {
     while (queue.length && !signal.aborted && !fatal) {
-      const b = queue.shift();
-      const idSet = ids(b);
-      idSet.forEach(id => S.busy.add(id)); b.forEach(i => refreshCard(i));
+      const idSet = queue.shift().filter(id => idx(id) >= 0);
+      if (!idSet.length) continue;
+      const got = new Set();      // 이 배치에서 번역을 받은 문장
+      const before = new Map(idSet.map(id => { const x = segs()[idx(id)]; return [id, { t: x.t, a: x.a, st: x.st }]; }));
+      const shown = new Map();    // 응답 도중 먼저 띄운 번역
+      const take = id => { if (!got.has(id)) S.runInfo.done++; got.add(id); pend.delete(id); S.busy.delete(id); };
+      idSet.forEach(id => S.busy.add(id)); idSet.forEach(id => refreshCard(idx(id)));
+      const b = idSet.map(idx);
+      let requeued = false;
       try {
-        // 번역 도중 병합/분할로 인덱스가 바뀌었을 수 있으므로 id로 다시 찾는다
-        await translateIdxs(b, signal, (sub, out) => {
-          sub.forEach((i0, k) => { const id = idSet[b.indexOf(i0)]; const i = segs().findIndex(x => x.id === id); if (i >= 0) applyAI(i, out[k], label === T('재번역')); });
-          S.runInfo.ok += sub.length; markDirty(); renderTopSoon();
+        await translateIdxs(b, signal, {
+          partial: (i0, text) => {
+            const id = idSet[b.indexOf(i0)], i = idx(id); if (i < 0 || got.has(id) && shown.get(id) === text) return;
+            applyAI(i, text, force); shown.set(id, text); take(id); markDirty(); renderTopSoon(); renderStatusSoon();
+          },
+          apply: (sub, out) => {
+            sub.forEach((i0, k) => { const id = idSet[b.indexOf(i0)]; const i = idx(id); if (i >= 0 && (!got.has(id) || shown.get(id) !== out[k])) applyAI(i, out[k], force); take(id); shown.delete(id); });
+            savePending(); markDirty(); renderTopSoon();
+          },
+          revert: sub => sub.forEach(i0 => {
+            const id = idSet[b.indexOf(i0)], i = idx(id), x = segs()[i], o = before.get(id); if (!x || !o) return;
+            if (x.st === 1 && x.t === shown.get(id)) { x.t = o.t; x.st = o.st; }
+            x.a = o.a; if (got.has(id)) S.runInfo.done--; got.delete(id); shown.delete(id); pend.add(id); S.busy.add(id); refreshCard(i, true);
+          }),
+          skip: sub => { S.runInfo.skipped += sub.length; sub.forEach(i0 => { const id = idSet[b.indexOf(i0)]; if (!got.has(id)) S.runInfo.done++; got.add(id); pend.delete(id); }); },
         });
+        netTries = 0;
       } catch (e) {
         if (signal.aborted) break;
-        S.runInfo.errors += b.length; lastErr = e;
-        addLog('error', `${rangeLabel(b)} ${T('실패 —')} ${friendlyErr(e)}`);
-        // 계속해 봐야 소용없는 오류(키·모델·일일 한도)는 전체를 안전하게 멈춘다
-        if (e.code === 'NOKEY' || e.code === 'RPD' || [401,403,404].includes(e.status) || /SDK/.test(e.message)) { fatal = e; S.abort.abort(); }
+        lastErr = e;
+        const rest = idSet.filter(id => !got.has(id) && idx(id) >= 0);
+        // 인터넷이 끊겼거나 서버가 잠시 불안정: 받은 문장은 그대로 두고, 남은 문장만 연결이 돌아오면 이어서 번역
+        if (isTransient(e) && rest.length && netTries < 12) {
+          netTries++;
+          addLog('warn', `${rangeLabel(rest.map(idx))} ${T('연결 끊김 — 받은 문장까지 저장하고 남은 문장을 이어서 번역합니다:')} ${friendlyErr(e)}`);
+          queue.unshift(rest); requeued = true;
+          savePending(); markDirty(); persist();
+          try { await waitForNet(NET_WAIT[Math.min(netTries - 1, NET_WAIT.length - 1)], signal); } catch {}
+        } else {
+          S.runInfo.errors += rest.length;
+          addLog('error', `${rangeLabel(b)} ${T('실패 —')} ${friendlyErr(e)}`);
+          // 계속해 봐야 소용없는 오류(키·모델·일일 한도)는 전체를 안전하게 멈춘다
+          if (e.code === 'NOKEY' || e.code === 'RPD' || [401,403,404].includes(e.status) || /SDK/.test(e.message)) { fatal = e; S.abort.abort(); }
+          else if (isTransient(e)) { fatal = e; S.abort.abort(); }
+        }
       } finally {
         idSet.forEach(id => S.busy.delete(id));
-        idSet.forEach(id => { const i = segs().findIndex(x => x.id === id); if (i >= 0) refreshCard(i); });
-        S.runInfo.done += b.length; renderTop(); renderStatus(); renderSideSoon();
+        idSet.forEach(id => { const i = idx(id); if (i >= 0) refreshCard(i); });
+        S.runInfo.ok += [...got].length;
+        if (!requeued) S.runInfo.done += idSet.length - got.size;   // 실패한 문장도 처리한 것으로 센다
+        renderTop(); renderStatus(); renderSideSoon();
       }
     }
   };
   await Promise.all(Array.from({ length: parallel }, worker));
   const info = S.runInfo, aborted = signal.aborted;
   S.running = false; S.abort = null; S.runInfo = null; S.waitText = '';
+  info.ok -= info.skipped;
+  // 사용자가 직접 멈췄으면 이어서 할 기록을 지우고, 오류로 멈췄으면 남겨 둔다
+  if (aborted && !fatal && S.userStop) pend.clear();
+  S.userStop = false;
+  for (const id of [...pend]) if (idx(id) < 0) pend.delete(id);
+  if (S.proj === proj) { savePending(); markDirty(); }
   renderTop(); renderStatus(); renderSide();
   const skipped = info.skipped ? ` · ${fmt(info.skipped)}${T('문장 건너뜀 (로그 참고)')}` : '';
   addLog('info', `AI ${label} ${aborted && !fatal ? T('중지') : T('종료')} ${T('— 완료')} ${fmt(info.ok)} ${T('· 실패')} ${fmt(info.errors)} ${T('· 건너뜀')} ${fmt(info.skipped)}`);
@@ -1101,11 +1294,21 @@ async function runTranslate(indices, label=T('번역'), opts={}){
       return runTranslate(indices.filter(i => segs()[i]), label, { retried: true });
     }
   }
+  const resumeBtn = pend.size && S.proj === proj ? ` <button data-act="resumeRun" style="text-decoration:underline;margin-left:6px;color:inherit">${T('이어서 번역')} (${fmt(pend.size)})</button>` : '';
   if (fatal?.code === 'RPD') showQuotaAlert(fatal);
+  else if (fatal && isTransient(fatal)) toast(`${T('인터넷 연결이 끊겨 번역을 멈췄습니다. 받은 번역은 저장되었습니다.')}${resumeBtn}`, 'err', 15000);
   else if (fatal) toast(esc(friendlyErr(fatal)), 'err', 6000);
   else if (aborted) toast(T('번역을 중지했습니다.'));
-  else if (info.errors) toast(`${fmt(info.total - info.errors)}${T('문장 완료,')} ${fmt(info.errors)}${T('문장 실패')}${skipped} — ${esc(friendlyErr(lastErr))}`, 'err', 6000);
+  else if (info.errors) toast(`${fmt(info.total - info.errors)}${T('문장 완료,')} ${fmt(info.errors)}${T('문장 실패')}${skipped} — ${esc(friendlyErr(lastErr))}${resumeBtn}`, 'err', 8000);
   else toast(`${fmt(info.total - info.skipped)}${T('문장 AI')} ${label} ${T('완료')}${skipped}`, info.skipped ? '' : 'ok', info.skipped ? 5000 : 3200);
+}
+// 지난번에 끝내지 못한 번역을 이어서 한다 (앱 종료·인터넷 끊김 뒤)
+function resumeRun(){
+  const pr = S.proj?.pendingRun; if (!pr?.ids?.length) { toast(T('이어서 번역할 문장이 없습니다.')); return; }
+  const ids = new Set(pr.ids);
+  const list = segs().map((x, i) => ids.has(x.id) ? i : -1).filter(i => i >= 0);
+  if (!list.length) { S.proj.pendingRun = undefined; markDirty(); toast(T('이어서 번역할 문장이 없습니다.')); return; }
+  runTranslate(list, pr.label === T('재번역') ? T('재번역') : T('번역'));
 }
 function showQuotaAlert(e){
   const reset = new Date(nextQuotaReset());
@@ -1126,7 +1329,7 @@ function showLog(){
     foot:`<button class="btn line" id="lgCopy">${T('복사')}</button><button class="btn primary" data-close>${T('닫기')}</button>`,
     onMount:(el) => { $('#lgCopy', el).onclick = () => { navigator.clipboard.writeText(S.log.map(l => `${new Date(l.t).toISOString()} ${l.level} ${l.msg}`).join('\n')); toast(T('로그를 복사했습니다.'), 'ok'); }; } });
 }
-function stopTranslate(){ S.abort?.abort(); }
+function stopTranslate(user=false){ if (user && S.running) S.userStop = true; S.abort?.abort(); }
 
 // ---------- Project lifecycle ----------
 function newProject({ title, text, srcLang, tgtLang, sourceName, headingRe }){
@@ -1202,13 +1405,23 @@ function loadProject(p, libPath=null){
   p.segs.forEach(x => { for (const k of ['s', 't', 'a']) { const v = normVertical(x[k] || ''); if (v !== (x[k] || '')) { x[k] = v; vfix = true; } } });
   p.id ||= uid();
   S.proj = p; S.libPath = libPath; S.lastSaved = libPath ? Date.now() : 0;
-  if (settings.lastOpenId !== p.id) { settings.lastOpenId = p.id; saveSettings(); }   // 다음 실행(업데이트 후 포함) 때 이 작업을 다시 연다 S.dirty = false; S.busy.clear(); S.query = ''; S.tab = 'pages';
+  if (settings.lastOpenId !== p.id) { settings.lastOpenId = p.id; saveSettings(); }   // 다음 실행(업데이트 후 포함) 때 이 작업을 다시 연다
+  S.dirty = false; S.busy.clear(); S.query = ''; S.tab = 'pages'; S.peek = -1;
+  histReset();
   document.body.classList.remove('is-dirty');
   if (vfix && libPath) { S.dirty = true; autosave(); }
   const li = Math.min(p.lastIndex || 0, p.segs.length - 1);
   S.page = Math.floor(Math.max(0, li) / pageSize()); S.active = -1;
   renderApp(); updateTitle();
   setTimeout(() => focusSeg(Math.max(0, li), false), 60);
+  if (rubyOn(true)) ensureRuby();
+  // 지난번에 끝내지 못한 AI 번역이 있으면 이어서 할지 묻는다
+  const pr = p.pendingRun;
+  if (pr?.ids?.length) {
+    const ids = new Set(pr.ids), n = p.segs.filter(x => ids.has(x.id)).length;
+    if (n) setTimeout(() => toast(`${T('끝나지 않은 AI 번역이 있습니다')} (${fmt(n)}${T('문장')}). <button data-act="resumeRun" style="text-decoration:underline;margin-left:6px;color:inherit">${T('이어서 번역')}</button>`, '', 15000), 400);
+    else p.pendingRun = undefined;
+  }
 }
 async function serialize(p = S.proj){
   if (p === S.proj) p.lastIndex = Math.max(0, S.active);
@@ -1274,13 +1487,19 @@ let saveChain = Promise.resolve(), saveErrShown = false;
 function persist(){
   if (!S.proj) return saveChain;
   const p = S.proj;
+  if (S.saveQueued === p) return saveChain;       // 이미 기다리는 저장이 있으면 그때 최신 상태가 함께 저장된다
+  S.saveQueued = p;
   saveChain = saveChain.then(async () => {
+    S.saveQueued = null;
     if (Native && !settings.libraryDir) return;
+    const ver = S.editVer;
     S.saving = true; renderSaveState();
     try {
       const r = await Lib.write(p, p === S.proj ? S.libPath : null);
       if (p !== S.proj) return;
-      S.libPath = r.path; S.dirty = false; S.lastSaved = Date.now(); saveErrShown = false;
+      S.libPath = r.path; S.lastSaved = Date.now(); saveErrShown = false;
+      if (S.editVer !== ver) { autosave(); return; }   // 저장하는 동안 또 바뀌었으면 곧 다시 저장
+      S.dirty = false;
       document.body.classList.remove('is-dirty');
       S.lib = [projMeta(p, { path:r.path, name:r.name }), ...S.lib.filter(x => x.id !== p.id)];
       renderNavSoon(); updateTitle();
@@ -1299,7 +1518,7 @@ async function exportDuetCopy(entry){
 }
 function renderSaveState(){
   const el = $('#saveState'); if (!el || !S.proj) return;
-  el.textContent = S.saving ? T('저장 중…') : S.dirty ? T('변경됨') : S.lastSaved ? T('저장됨') : '';
+  el.textContent = S.saving ? T('저장 중…') : S.dirty ? T('변경됨') : S.lastSaved ? `${T('저장됨')} ${new Date(S.lastSaved).toLocaleTimeString(UI_LOCALE, { hour:'2-digit', minute:'2-digit', second:'2-digit' })}` : '';
   el.title = Native ? `${T('저장 위치:')} ${S.libPath || settings.libraryDir}` : T('브라우저 저장소에 자동 저장');
 }
 function updateTitle(){ document.title = S.proj ? `${S.proj.title}${S.dirty ? ' •' : ''} — Duet` : T('Duet — 소설 번역 작업실'); }
@@ -2206,35 +2425,138 @@ function focusSeg(i, smooth=true){
   card.scrollIntoView({ block:'center', behavior: smooth ? 'smooth' : 'auto' });
   setActive(i);
 }
+// ---------- 되돌리기 · 다시 실행 (Ctrl+Z / Ctrl+Y) ----------
+// 작업 하나 = 단계(steps) 묶음. 단계는 문장 필드 변경(fields) 또는 문장 목록 교체(splice)
+const H = { undo: [], redo: [], typing: null };
+const SEG_KEYS = ['s', 't', 'a', 'st', 'g', 'h'];
+const snapSeg = x => Object.fromEntries(SEG_KEYS.map(k => [k, x[k]]));
+const segIndex = id => segs().findIndex(x => x.id === id);
+function histReset(){ H.undo = []; H.redo = []; H.typing = null; renderHistBtns(); }
+function histPush(op){
+  H.undo.push(op); if (H.undo.length > 500) H.undo.shift();
+  H.redo = []; H.typing = null; renderHistBtns();
+}
+// fn(tx) 안에서 tx.set(i, {…}) · tx.splice(i, n, [새 문장…])로 바꾸면 한 번의 되돌리기 작업으로 기록된다
+function commit(label, fn, focusId){
+  const steps = [];
+  const tx = {
+    set(i, patch){ const x = segs()[i]; if (!x) return; const before = snapSeg(x); Object.assign(x, patch); const after = snapSeg(x);
+      if (SEG_KEYS.some(k => before[k] !== after[k])) steps.push({ k:'fields', items: [{ id: x.id, before, after }] }); },
+    splice(index, count, ins = []){ const removed = segs().splice(index, count, ...ins); steps.push({ k:'splice', index, segs: removed, ins }); },
+  };
+  fn(tx);
+  if (!steps.length) return false;
+  histPush({ label, steps, focusId });
+  markDirty();
+  return true;
+}
+function applyStep(st, undo){
+  if (st.k === 'fields') { for (const it of st.items) { const x = segs().find(y => y.id === it.id); if (x) Object.assign(x, undo ? it.before : it.after); } return; }
+  if (undo) st.ins = segs().splice(st.index, st.ins.length, ...st.segs);
+  else st.segs = segs().splice(st.index, st.segs.length, ...st.ins);
+}
+function histMove(undo){
+  if (!S.proj) return;
+  const from = undo ? H.undo : H.redo, to = undo ? H.redo : H.undo;
+  if (!from.length) { toast(undo ? T('되돌릴 작업이 없습니다.') : T('다시 실행할 작업이 없습니다.'), '', 1600); return; }
+  H.typing = null;
+  const op = from.pop();
+  const oldT = new Map();
+  for (const st of op.steps) if (st.k === 'fields') for (const it of st.items) { const x = segs().find(y => y.id === it.id); if (x) oldT.set(it.id, x.t); }
+  (undo ? [...op.steps].reverse() : op.steps).forEach(st => applyStep(st, undo));
+  to.push(op);
+  S.peek = -1; markDirty();
+  const structural = op.steps.some(st => st.k === 'splice');
+  let focus = op.focusId ? segIndex(op.focusId) : -1;
+  if (structural) {
+    const sp = op.steps.find(st => st.k === 'splice');
+    if (focus < 0) focus = Math.min(sp.index, segs().length - 1);
+    if (S.page >= pageCount()) S.page = pageCount() - 1;
+    renderPage(); renderSide(); renderTop();
+  } else {
+    for (const st of op.steps) for (const it of st.items) { const i = segIndex(it.id); if (i >= 0) refreshCard(i, true); }
+    renderTopSoon(); renderSideSoon();
+  }
+  renderHistBtns();
+  if (focus >= 0) {
+    focusSeg(focus, !structural);
+    // 글자 수정은 바뀐 자리에 커서를 둔다
+    const id = segs()[focus]?.id, ta = document.querySelector(`.card[data-i="${focus}"] .tr`);
+    if (ta && oldT.has(id)) {
+      const a = oldT.get(id) || '', b = ta.value; let p = 0, q = 0;
+      while (p < a.length && p < b.length && a[p] === b[p]) p++;
+      while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+      ta.setSelectionRange(b.length - q, b.length - q);
+    }
+  }
+  if (op.label && !op.typing) toast(`${undo ? T('되돌림:') : T('다시 실행:')} ${esc(op.label)}`, '', 1800);
+}
+const undo = () => histMove(true), redo = () => histMove(false);
+function renderHistBtns(){
+  const u = $('#btnUndo'), r = $('#btnRedo');
+  if (u) u.disabled = !H.undo.length;
+  if (r) r.disabled = !H.redo.length;
+}
+// 번역 입력: 같은 문장을 잇달아 고친 것은 하나로 묶어 기록 (잠깐 멈추거나 다른 문장으로 가면 새 기록)
+function recordTyping(x, before){
+  const now = Date.now(), ty = H.typing;
+  if (ty && ty.id === x.id && now - ty.at < 1500 && now - ty.start < 10000 && H.undo[H.undo.length - 1] === ty.op) {
+    ty.item.after = { t: x.t, st: x.st }; ty.at = now; return;
+  }
+  const item = { id: x.id, before, after: { t: x.t, st: x.st } };
+  const op = { label: T('번역 수정'), typing: true, steps: [{ k:'fields', items: [item] }], focusId: x.id };
+  histPush(op);
+  H.typing = { id: x.id, item, op, at: now, start: now };
+}
+
 function confirmSeg(i, advance=true){
   const x = segs()[i]; if (!x) return;
   if (!x.t.trim()) { toast(T('번역이 비어 있어 확정할 수 없습니다.')); return; }
-  x.st = 3; refreshCard(i); markDirty(); renderTopSoon(); renderSideSoon();
+  commit(T('확정'), tx => tx.set(i, { st: 3 }), x.id);
+  refreshCard(i); renderTopSoon(); renderSideSoon();
   if (advance) focusSeg(i + 1 < segs().length ? i + 1 : i);
 }
 function toggleConfirm(i){
   const x = segs()[i];
-  if (x.st === 3) { x.st = x.t === x.a ? 1 : 2; refreshCard(i); markDirty(); renderTopSoon(); renderSideSoon(); }
+  if (x.st === 3) { commit(T('확정 취소'), tx => tx.set(i, { st: x.t === x.a ? 1 : 2 }), x.id); refreshCard(i); renderTopSoon(); renderSideSoon(); }
   else confirmSeg(i, false);
 }
 function revertAI(i){
   const x = segs()[i];
   if (!x.a) { toast(T('AI 번역이 없습니다.')); return; }
-  x.t = x.a; x.st = 1; refreshCard(i, true); markDirty(); renderTopSoon();
+  commit(T('AI 초벌로 되돌리기'), tx => tx.set(i, { t: x.a, st: 1 }), x.id);
+  refreshCard(i, true); renderTopSoon();
 }
-function toggleHeading(i){ const x = segs()[i]; x.h = !x.h; refreshCard(i); markDirty(); renderSideSoon(); }
+function toggleHeading(i){ const x = segs()[i]; commit(T('장 제목 표시'), tx => tx.set(i, { h: !x.h }), x.id); refreshCard(i); renderSideSoon(); }
 async function mergeNext(i){
   const all = segs(), a = all[i], b = all[i + 1];
   if (!b) return;
   if (b.g > 0 && !(await confirmBox(T('문단을 넘어 합치기'), T('다음 문장은 새 문단의 시작입니다. 그래도 합칠까요?'), T('합치기')))) return;
   const js = joinerFor(S.proj.srcLang), jt = joinerFor(S.proj.tgtLang);
-  a.s = a.s + js + b.s;
-  a.t = [a.t, b.t].filter(Boolean).join(jt);
-  a.a = [a.a, b.a].filter(Boolean).join(jt);
-  a.st = !a.t ? 0 : (a.t === a.a ? 1 : 2);
-  a.h = a.h || b.h;
-  all.splice(i + 1, 1);
-  markDirty(); renderPage(); renderSide(); renderTop(); focusSeg(i, false);
+  const m = { ...a, s: a.s + js + b.s, t: [a.t, b.t].filter(Boolean).join(jt), a: [a.a, b.a].filter(Boolean).join(jt), h: a.h || b.h };
+  m.st = !m.t ? 0 : (m.t === m.a ? 1 : 2);
+  commit(T('문장 합치기'), tx => tx.splice(i, 2, [m]), a.id);
+  renderPage(); renderSide(); renderTop(); focusSeg(i, false);
+}
+// 문장 삭제 (Ctrl+Z로 되돌릴 수 있음)
+function deleteSeg(i){
+  const all = segs(), x = all[i]; if (!x) return;
+  if (all.length <= 1) { toast(T('마지막 남은 문장은 삭제할 수 없습니다.')); return; }
+  const next = all[i + 1];
+  commit(T('문장 삭제'), tx => {
+    if (x.g > 0 && next && next.g === 0) tx.set(i + 1, { g: x.g });   // 문단 첫 문장을 지우면 다음 문장이 문단을 잇는다
+    tx.splice(i, 1);
+  });
+  if (S.peek === i) S.peek = -1;
+  if (S.page >= pageCount()) S.page = pageCount() - 1;
+  const scroll = $('#edit')?.scrollTop;
+  renderPage(); renderSide(); renderTop();
+  if (scroll != null) $('#edit').scrollTop = scroll;
+  const n = Math.min(i, segs().length - 1);
+  const card = document.querySelector(`.card[data-i="${n}"]`);
+  if (card) { card.querySelector('.tr').focus({ preventScroll: true }); S.active = -1; setActive(n); }
+  else focusSeg(n, false);
+  toast(`${T('문장을 삭제했습니다.')} <button data-act="undo" style="text-decoration:underline;margin-left:6px;color:inherit">${T('되돌리기')} (Ctrl+Z)</button>`, '', 5000);
 }
 function editSource(i){
   const x = segs()[i];
@@ -2253,18 +2575,81 @@ function editSource(i){
         let touched = [];
         if (lines.length === 1) {
           if (lines[0] === x.s) { close(); return; }
-          x.s = lines[0]; touched = [i];
+          commit(T('원문 편집'), tx => tx.set(i, { s: lines[0] }), x.id); touched = [i];
         } else {
           const news = lines.map((s, k) => { const n = makeSeg(s, k === 0 ? x.g : 0); if (k === 0) n.h = x.h; return n; });
-          segs().splice(i, 1, ...news);
+          commit(T('문장 나누기'), tx => tx.splice(i, 1, news), news[0].id);
           touched = news.map((_, k) => i + k);
         }
-        close(); markDirty(); renderPage(); renderSide(); renderTop(); focusSeg(i, false);
+        close(); renderPage(); renderSide(); renderTop(); focusSeg(i, false);
         if (reAI) runTranslate(touched, T('재번역'));
         else if (lines.length > 1) toast(`${lines.length}${T('문장으로 나눴습니다.')}`, 'ok');
       };
     }
   });
+}
+
+// ---------- 일본어 루비(후리가나) ----------
+// 오프라인 형태소 분석기(kuromoji)로 한자의 읽는 법을 구해 한자 위에 표시한다. 원문 데이터는 바꾸지 않는다.
+const Ruby = { tk: null, loading: null, cache: new Map() };
+const KANJI_RE = /[㐀-䶿一-鿿豈-﫿々〆ヶ]/;
+const KANJI_RUN = /[㐀-䶿一-鿿豈-﫿々〆ヶ]+|[^㐀-䶿一-鿿豈-﫿々〆ヶ]+/g;
+const kata2hira = t => t.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const rubyOn = (ignoreLoad=false) => !!(settings.ruby && S.proj?.srcLang === 'ja' && (ignoreLoad || Ruby.tk));
+function loadRuby(){
+  return Ruby.loading ||= new Promise((res, rej) => {
+    const build = () => window.kuromoji.builder({ dicPath: 'vendor/kuromoji/dict/' }).build((err, tk) => err ? rej(new Error(String(err))) : res(Ruby.tk = tk));
+    if (window.kuromoji) return build();
+    const sc = document.createElement('script'); sc.src = 'vendor/kuromoji/kuromoji.js';
+    sc.onload = build; sc.onerror = () => rej(new Error(T('루비 사전을 찾을 수 없습니다.')));
+    document.head.appendChild(sc);
+  }).catch(e => { Ruby.loading = null; throw e; });
+}
+// 한 단어: 送り仮名(뒤에 붙은 가나)는 빼고 한자 부분에만 읽기를 붙인다 (食べる → 食[た]べる, 引き出し → 引[ひ]き出[だ]し)
+function rubyWord(surface, reading){
+  if (!reading || reading === '*' || !KANJI_RE.test(surface)) return esc(surface);
+  const r = kata2hira(reading), parts = surface.match(KANJI_RUN);
+  const m = r.match(new RegExp('^' + parts.map(p => KANJI_RE.test(p) ? '(.+?)' : '(' + reEsc(kata2hira(p)) + ')').join('') + '$'));
+  if (!m) return kata2hira(surface) === r ? esc(surface) : `<ruby>${esc(surface)}<rt>${esc(r)}</rt></ruby>`;
+  return parts.map((p, k) => KANJI_RE.test(p) ? `<ruby>${esc(p)}<rt>${esc(m[k + 1])}</rt></ruby>` : esc(p)).join('');
+}
+function rubyPlain(text){ return Ruby.tk.tokenize(text).map(t => rubyWord(t.surface_form, t.reading)).join(''); }
+// 원문에 이미 있는 루비 표기(｜漢字《かんじ》, 漢字《かんじ》)는 그 읽기를 그대로 쓴다
+const AOZORA_RE = /[｜|]([^｜|《》\n]+)《([^《》\n]+)》|([㐀-䶿一-鿿豈-﫿々〆ヶ]+)《([^《》\n]+)》/g;
+function rubyHTML(text){
+  let h = Ruby.cache.get(text); if (h != null) return h;
+  h = ''; let last = 0;
+  for (const m of text.matchAll(AOZORA_RE)) {
+    h += rubyPlain(text.slice(last, m.index));
+    h += `<ruby>${esc(m[1] ?? m[3])}<rt>${esc(m[2] ?? m[4])}</rt></ruby>`;
+    last = m.index + m[0].length;
+  }
+  h += rubyPlain(text.slice(last));
+  if (Ruby.cache.size > 5000) Ruby.cache.clear();
+  Ruby.cache.set(text, h);
+  return h;
+}
+function srcHTML(text){
+  if (!rubyOn()) return esc(text);
+  try { return rubyHTML(text); } catch { return esc(text); }
+}
+function refreshSrc(){
+  const col = $('#col'); if (!col || !S.proj) return;
+  col.classList.toggle('ruby-on', rubyOn());
+  col.querySelectorAll('.card').forEach(c => { const x = segs()[+c.dataset.i]; const el = c.querySelector('.src'); if (x && el) el.innerHTML = srcHTML(x.s); });
+  col.querySelectorAll('[data-act="ruby"]').forEach(b => b.classList.toggle('on', !!settings.ruby));
+}
+async function ensureRuby(){
+  if (Ruby.tk) { refreshSrc(); return true; }
+  const t0 = Date.now(), slow = setTimeout(() => toast(T('루비 사전을 불러오는 중…'), '', 2500), 400);
+  try { await loadRuby(); return true; }
+  catch (e) { settings.ruby = false; saveSettings(); toast(T('루비를 표시할 수 없습니다: ') + esc(e.message), 'err', 6000); return false; }
+  finally { clearTimeout(slow); refreshSrc(); addLog('info', `ruby dictionary ${Date.now() - t0}ms`); }
+}
+function toggleRuby(){
+  settings.ruby = !settings.ruby; saveSettings();
+  if (settings.ruby) ensureRuby(); else refreshSrc();
 }
 
 // ---------- Rendering ----------
@@ -2389,6 +2774,9 @@ function renderTop(){
     <span class="legend"><span><i style="background:var(--teal)"></i>${T('확정')}</span><span><i style="background:var(--blue)"></i>${T('수정')} ${fmt(c[2])}</span><span><i style="background:var(--amber)"></i>AI ${fmt(c[1])}</span><span><i style="background:var(--line2)"></i>${T('미번역')} ${fmt(c[0])}</span></span></div>`;
   const r = S.runInfo;
   $('#tb').innerHTML = `
+    <button class="btn ghost icon" id="btnUndo" data-act="undo" title="${T('되돌리기 (Ctrl+Z)')}" ${H.undo.length ? '' : 'disabled'}>${ic('back')}</button>
+    <button class="btn ghost icon" id="btnRedo" data-act="redo" title="${T('다시 실행 (Ctrl+Y · Ctrl+Shift+Z)')}" ${H.redo.length ? '' : 'disabled'}>${ic('fwd')}</button>
+    <span class="sep"></span>
     ${S.running
       ? `<button class="btn running" data-act="stop" title="${T('번역 중지')}">${ic('stop')}<span class="lbl">${T('중지 ·')} ${Math.round(r.done / r.total * 100)}%</span></button>`
       : `<button class="btn primary" data-act="aiAll" title="${T('번역이 없는 모든 문장을 AI로 번역')}">${ic('spark')}<span class="lbl">${T('AI 번역')}${c[0] ? ` (${fmt(c[0])})` : ''}</span></button>`}
@@ -2430,9 +2818,10 @@ function cardHTML(i){
   const busy = S.busy.has(x.id);
   const peek = S.peek === i && x.a && x.a !== x.t;
   return `<article class="card st${x.st} ${x.g > 0 ? 'para' : ''} ${x.h ? 'heading' : ''} ${busy ? 'busy' : ''} ${i === S.active ? 'active' : ''}" data-i="${i}">
+    <button class="card-x" data-act="del" data-i="${i}" title="${T('문장 삭제 (Alt+Delete) — Ctrl+Z로 되돌리기')}">${ic('x')}</button>
     <div class="gut">${i + 1}</div>
     <div class="body">
-      <div class="src" lang="${S.proj.srcLang}">${esc(x.s)}</div>
+      <div class="src" lang="${S.proj.srcLang}">${srcHTML(x.s)}</div>
       <div class="tr-wrap"><textarea class="tr" rows="1" lang="${S.proj.tgtLang}" spellcheck="false" placeholder="${busy ? T('AI가 번역하는 중…') : T('번역을 입력하거나 AI 번역을 실행하세요')}">${esc(x.t)}</textarea></div>
       ${peek ? `<div class="ai-peek"><b>${T('AI 초벌')}</b>${esc(x.a)}</div>` : ''}
       <div class="foot">
@@ -2456,10 +2845,12 @@ function renderPage(){
   const ps = pageSize(), a = S.page * ps, b = Math.min(segs().length, a + ps), pc = pageCount();
   const c = [0,0,0,0]; for (let i = a; i < b; i++) c[segs()[i].st]++;
   let cards = ''; for (let i = a; i < b; i++) cards += cardHTML(i);
+  col.classList.toggle('ruby-on', rubyOn());
   col.innerHTML = `
     <div class="page-head">
       <div><h2>${T('문장')} ${fmt(a + 1)}–${fmt(b)}</h2><div class="sub">${S.page + 1} / ${pc} ${T('페이지 · 확정')} ${c[3]} ${T('· 수정')} ${c[2]} · AI ${c[1]} ${T('· 미번역')} ${c[0]}</div></div>
       <span class="grow"></span>
+      ${S.proj.srcLang === 'ja' ? `<button class="btn line toggle ${settings.ruby ? 'on' : ''}" data-act="ruby" title="${T('일본어 원문의 한자 위에 읽는 법(루비) 표시')}"><ruby style="font-family:var(--serif)">漢<rt style="font-size:.55em">かん</rt></ruby><span class="lbl">${T('루비')}</span></button>` : ''}
       <button class="btn line" data-act="aiPage" ${S.running ? 'disabled' : ''}>${ic('spark')}<span class="lbl">${T('이 페이지 AI 번역')}</span></button>
       <button class="btn line" data-act="okPage" title="${T('AI·수정 상태 문장을 모두 확정')}">${ic('checks')}<span class="lbl">${T('페이지 일괄 확정')}</span></button>
       <div class="pager"><button class="btn ghost icon" data-act="prev" ${S.page === 0 ? 'disabled' : ''}>${ic('chevL')}</button><button class="btn ghost icon" data-act="next" ${S.page >= pc - 1 ? 'disabled' : ''}>${ic('chevR')}</button></div>
@@ -2481,6 +2872,7 @@ function refreshCard(i, updateText=false){
     const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(i); const nc = tmp.firstElementChild;
     if (focused) { // 포커스를 잃지 않도록 textarea는 유지하고 나머지만 교체
       card.className = nc.className;
+      card.querySelector('.card-x')?.replaceWith(nc.querySelector('.card-x'));
       card.querySelector('.foot').replaceWith(nc.querySelector('.foot'));
       card.querySelector('.ai-peek')?.remove(); const pk = nc.querySelector('.ai-peek'); if (pk) card.querySelector('.foot').before(pk);
       if (updateText) { ta.value = segs()[i].t; if (sel) ta.setSelectionRange(...sel); }
@@ -2504,11 +2896,12 @@ function renderStatus(){
     <span class="grow"></span>
     ${x ? `<span>#${S.active + 1} ${T('· 원문')} ${x.s.length}${T('자 · 번역')} ${x.t.length}${T('자')}</span>` : ''}
     <span title="${esc(Native ? (S.libPath || settings.libraryDir || '') : T('브라우저 저장소'))}">${ic('folder')} ${Native ? T('저장 폴더에 자동 저장') : T('브라우저에 자동 저장')}</span>
+    ${S.update?.state === 'ready' ? `<button data-act="installUpdate" style="color:var(--teal)"><b style="color:var(--teal)">⬆ ${T('업데이트')} ${esc(S.update.version)}</b></button>` : S.update?.state === 'available' ? `<button data-act="updatePage" style="color:var(--teal)"><b style="color:var(--teal)">⬆ ${T('새 버전')} ${esc(S.update.version)}</b></button>` : ''}
     <button data-act="log" title="${T('작업 로그')}">${ic('text')}${T('로그')}${S.log.some(l => l.level !== 'info') ? ` <b style="color:var(--red)">${S.log.filter(l => l.level === 'error').length || ''}</b>` : ''}</button>
     <button data-act="keys">${ic('keyboard')}${T('단축키')}</button>`;
 }
 function showKeys(){
-  const rows = [[T('다음 문장으로 (번역 입력 중)'),'Enter / Tab'],[T('이전 문장으로'),'Shift Tab'],[T('번역 안에서 줄바꿈'),'Shift Enter'],[T('확정하고 다음 문장'),'Ctrl Enter'],[T('다음 / 이전 문장'),'Alt ↓ / Alt ↑'],[T('다음 미확정 문장으로'),'Ctrl J'],[T('이 문장 AI 재번역'),'Alt R'],[T('AI 초벌로 되돌리기'),'Alt Z'],[T('다음 문장과 합치기'),'Alt M'],[T('이전 / 다음 페이지'),'Alt PgUp / Alt PgDn'],[T('지금 저장 / .duet 사본 내보내기'),'Ctrl S / Ctrl Shift S'],[T('새 번역'),'Ctrl N'],[T('사이드바 / 페이지 패널'),'Ctrl B / Ctrl \\'],[T('열기 · 가져오기'),'Ctrl O'],[T('검색'),'Ctrl F'],[T('내보내기'),'Ctrl E']];
+  const rows = [[T('다음 문장으로 (번역 입력 중)'),'Enter / Tab'],[T('이전 문장으로'),'Shift Tab'],[T('번역 안에서 줄바꿈'),'Shift Enter'],[T('확정하고 다음 문장'),'Ctrl Enter'],[T('다음 / 이전 문장'),'Alt ↓ / Alt ↑'],[T('다음 미확정 문장으로'),'Ctrl J'],[T('이 문장 AI 재번역'),'Alt R'],[T('AI 초벌로 되돌리기'),'Alt Z'],[T('다음 문장과 합치기'),'Alt M'],[T('문장 삭제'),'Alt Delete'],[T('되돌리기 / 다시 실행'),'Ctrl Z / Ctrl Y'],[T('이전 / 다음 페이지'),'Alt PgUp / Alt PgDn'],[T('지금 저장 / .duet 사본 내보내기'),'Ctrl S / Ctrl Shift S'],[T('새 번역'),'Ctrl N'],[T('사이드바 / 페이지 패널'),'Ctrl B / Ctrl \\'],[T('열기 · 가져오기'),'Ctrl O'],[T('검색'),'Ctrl F'],[T('내보내기'),'Ctrl E']];
   modal({ title:T('단축키'), body:`<table class="kbd-table">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b.split(' / ').map(k => k.split(' ').map(x => `<kbd>${x}</kbd>`).join(' ')).join(' / ')}</td></tr>`).join('')}</table>` });
 }
 
@@ -2529,8 +2922,15 @@ const ACT = {
   export: () => openExport(),
   aiAll: () => runTranslate(segs().map((x, i) => x.st === 0 ? i : -1).filter(i => i >= 0), T('번역')),
   aiPage: () => { const a = S.page * pageSize(), b = Math.min(segs().length, a + pageSize()); const idx = []; for (let i = a; i < b; i++) if (segs()[i].st === 0) idx.push(i); if (!idx.length) { toast(T('이 페이지에는 미번역 문장이 없습니다. 개별 문장은 ↻ 버튼으로 재번역하세요.')); return; } runTranslate(idx, T('번역')); },
-  okPage: () => { const a = S.page * pageSize(), b = Math.min(segs().length, a + pageSize()); let n = 0; for (let i = a; i < b; i++) { const x = segs()[i]; if ((x.st === 1 || x.st === 2) && x.t.trim()) { x.st = 3; n++; } } if (n) { markDirty(); renderPage(); renderTop(); renderSide(); toast(`${n}${T('문장 확정')}`, 'ok'); } else toast(T('확정할 문장이 없습니다.')); },
-  stop: () => stopTranslate(),
+  okPage: () => { const a = S.page * pageSize(), b = Math.min(segs().length, a + pageSize()); let n = 0; commit(T('페이지 일괄 확정'), tx => { for (let i = a; i < b; i++) { const x = segs()[i]; if ((x.st === 1 || x.st === 2) && x.t.trim()) { tx.set(i, { st: 3 }); n++; } } }); if (n) { const sc = $('#edit').scrollTop; renderPage(); $('#edit').scrollTop = sc; renderTop(); renderSide(); toast(`${n}${T('문장 확정')}`, 'ok'); } else toast(T('확정할 문장이 없습니다.')); },
+  stop: () => stopTranslate(true),
+  undo: () => undo(),
+  redo: () => redo(),
+  del: b => deleteSeg(+b.dataset.i),
+  resumeRun: () => resumeRun(),
+  installUpdate: () => installUpdate(),
+  updatePage: () => S.update?.url && Native?.openExternal(S.update.url),
+  ruby: () => toggleRuby(),
   prev: () => { if (S.page > 0) { S.page--; renderPage(); renderSide(); } },
   next: () => { if (S.page < pageCount() - 1) { S.page++; renderPage(); renderSide(); } },
   page: b => { S.page = +b.dataset.p; renderPage(); renderSide(); },
@@ -2553,15 +2953,16 @@ document.addEventListener('click', e => {
   const f = ACT[b.dataset.act]; if (f) { e.preventDefault(); f(b, e); }
 });
 document.addEventListener('focusin', e => {
-  const card = e.target.closest?.('.card'); if (card && S.proj) setActive(+card.dataset.i);
+  const card = e.target.closest?.('.card'); if (card && S.proj) { if (H.typing && +card.dataset.i !== S.active) H.typing = null; setActive(+card.dataset.i); }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'ptitle') { S.proj.title = e.target.value; markDirty(); updateTitle(); return; }
   if (!e.target.classList.contains('tr')) return;
   const i = +e.target.closest('.card').dataset.i, x = segs()[i], v = e.target.value;
   grow(e.target);
-  const prevSt = x.st;
+  const prevSt = x.st, before = { t: x.t, st: x.st };
   x.t = v; x.st = !v.trim() ? 0 : (v === x.a ? 1 : 2);
+  recordTyping(x, before);
   if (x.st !== prevSt) { refreshCard(i); renderTopSoon(); renderSideSoon(); }
   markDirty(); renderStatusSoon();
 });
@@ -2576,6 +2977,15 @@ document.addEventListener('keydown', e => {
   if (ctrl && k.toLowerCase() === 'n') { e.preventDefault(); goHome(); return; }
   if (ctrl && k.toLowerCase() === 'b') { e.preventDefault(); ACT.navToggle(); return; }
   if (!S.proj) return;
+  // 되돌리기 / 다시 실행: 번역 칸이나 빈 곳에서. 제목·검색 같은 다른 입력칸은 그 칸의 기본 동작을 둔다
+  const otherInput = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') && !e.target.classList.contains('tr');
+  if (ctrl && !e.altKey && !otherInput && (e.code === 'KeyZ' || k.toLowerCase() === 'z' || e.code === 'KeyY' || k.toLowerCase() === 'y')) {
+    if (e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    const isY = e.code === 'KeyY' || k.toLowerCase() === 'y';
+    (isY || e.shiftKey) ? redo() : undo();
+    return;
+  }
   if (ctrl && k === '\\') { e.preventDefault(); ACT.panelToggle(); return; }
   if (ctrl && k.toLowerCase() === 'f') { e.preventDefault(); $('#q')?.focus(); $('#q')?.select(); return; }
   if (ctrl && k.toLowerCase() === 'e') { e.preventDefault(); openExport(); return; }
@@ -2595,6 +3005,31 @@ document.addEventListener('keydown', e => {
   if (e.altKey && (k === 'r' || k === 'R' || e.code === 'KeyR')) { e.preventDefault(); runTranslate([i], T('재번역')); return; }
   if (e.altKey && (k === 'z' || k === 'Z' || e.code === 'KeyZ')) { e.preventDefault(); revertAI(i); return; }
   if (e.altKey && (k === 'm' || k === 'M' || e.code === 'KeyM')) { e.preventDefault(); mergeNext(i); return; }
+  if (e.altKey && (k === 'Delete' || k === 'Backspace')) { e.preventDefault(); deleteSeg(i); return; }
+});
+// 오른쪽 클릭 메뉴 등에서 온 ‘실행 취소’도 문서 전체 기록으로 보낸다
+document.addEventListener('beforeinput', e => {
+  if (!e.target.classList?.contains('tr')) return;
+  if (e.inputType === 'historyUndo') { e.preventDefault(); undo(); }
+  else if (e.inputType === 'historyRedo') { e.preventDefault(); redo(); }
+});
+// 문장 칸의 버튼이 아닌 곳을 누르면 번역 끝에 커서를 두고 바로 고칠 수 있게
+function focusCardEnd(card){
+  const ta = card.querySelector('.tr'); if (!ta) return;
+  ta.focus({ preventScroll: true });
+  const n = ta.value.length; ta.setSelectionRange(n, n);
+}
+document.addEventListener('mousedown', e => {
+  if (e.button !== 0 || !S.proj) return;
+  const card = e.target.closest?.('.card'); if (!card) return;
+  if (e.target.closest('button, a, input, textarea, select, [data-act], .src, .ai-peek')) return;
+  e.preventDefault(); focusCardEnd(card);
+});
+document.addEventListener('click', e => {
+  if (e.button !== 0 || !S.proj) return;
+  const card = e.target.closest?.('.card'); if (!card || !e.target.closest('.src, .ai-peek')) return;
+  const sel = getSelection(); if (sel && !sel.isCollapsed && card.contains(sel.anchorNode)) return;   // 원문을 끌어 선택한 경우는 그대로
+  focusCardEnd(card);
 });
 
 // Drag & drop
@@ -2615,6 +3050,9 @@ window.addEventListener('drop', async e => {
   handleFile(f, handle?.kind === 'file' ? handle : null);
 });
 if (!Native) window.addEventListener('beforeunload', e => { if (S.dirty || S.running) { e.preventDefault(); e.returnValue = ''; } });
+// 창을 떠나거나 숨길 때 바로 저장
+window.addEventListener('blur', () => { if (S.proj && S.dirty) persist(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.proj && S.dirty) persist(); });
 window.addEventListener('resize', debounce(() => document.querySelectorAll('.tr').forEach(grow), 150));
 
 document.body.dataset.dropText = T('파일을 놓으면 불러옵니다');
@@ -2651,6 +3089,23 @@ if (Native) {
     Native.confirmClose();
   });
   Native.onOpenPath(p => openPath(p));
+  // 자동 업데이트: 새 버전을 받아 두면 알리고, 누르면 저장한 뒤 다시 시작해 설치 (안 누르면 앱을 끌 때 설치)
+  Native.onUpdateStatus?.(u => {
+    if (u.state === 'error') { addLog('warn', T('업데이트 확인 실패: ') + u.message); return; }
+    if (u.state === 'downloading') { addLog('info', `${T('새 버전을 받는 중:')} ${u.version}`); return; }
+    const first = S.update?.state !== u.state || S.update?.version !== u.version;
+    S.update = u; renderStatus();
+    if (!first) return;
+    if (u.state === 'ready') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 준비되었습니다.')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다시 시작해서 업데이트')}</button>`, 'ok', 20000);
+    else if (u.state === 'available') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 20000);
+  });
+}
+async function installUpdate(){
+  if (!Native?.installUpdate) return;
+  if (S.running && !(await confirmBox(T('AI 번역 진행 중'), T('번역이 진행 중입니다. 지금까지의 결과를 저장하고 업데이트할까요? 다시 켠 뒤 ‘이어서 번역’으로 계속할 수 있습니다.'), T('저장하고 업데이트')))) return;
+  S.abort?.abort();
+  try { await flushSave(); } catch {}
+  if (!(await Native.installUpdate())) toast(T('업데이트를 설치할 수 없습니다. 앱을 껐다 켜 보세요.'), 'err');
 }
 </script>
 </body>

@@ -1,16 +1,17 @@
 {
   "name": "duet-translator",
   "productName": "Duet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI 초벌 + 사람 교정 소설 번역 작업실",
   "main": "main.js",
   "author": "Duet",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/build-locales.js",
+    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/copy-kuromoji.js && node scripts/build-locales.js",
     "start": "npm run vendor && electron .",
-    "dist": "npm run vendor && electron-builder --win"
+    "dist": "npm run vendor && electron-builder --win --publish never",
+    "release": "npm run vendor && electron-builder --win --publish always"
   },
   "build": {
     "appId": "app.duet.translator",
@@ -24,6 +25,13 @@
       "output": "dist",
       "buildResources": "build"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "onikoro-kkr",
+        "repo": "duet-translator"
+      }
+    ],
     "fileAssociations": [
       {
         "ext": "duet",
@@ -51,11 +59,13 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
+    "electron-updater": "^6.8.11",
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "kuromoji": "^0.1.2"
   }
 }
