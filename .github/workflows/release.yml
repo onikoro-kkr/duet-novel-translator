@@ -1,5 +1,6 @@
-# v1.2.3 같은 태그를 올리면 Windows에서 설치판·포터블을 빌드해 GitHub Releases에 초안으로 올린다.
-# 초안을 확인한 뒤 Publish 하면 설치판 사용자에게 자동 업데이트로 전달된다.
+# v1.2.3 같은 태그를 올리거나(또는 Actions 탭에서 직접 실행) Windows에서 설치판·포터블을 빌드해
+# GitHub Releases에 올리고 바로 공개(Publish)한다 → 설치판 사용자에게 자동 업데이트로 전달된다.
+# 파일이 하나라도 빠지면 공개하지 않고 초안으로 남긴다.
 name: Release
 
 on:
@@ -10,9 +11,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,12 +27,40 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Check tag matches package.json version
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Read version
+        id: ver
         shell: bash
         run: |
           v=$(node -p "require('./package.json').version")
-          if [ "v$v" != "${GITHUB_REF_NAME}" ]; then echo "tag ${GITHUB_REF_NAME} != package.json v$v"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "v$v" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 v$v 가 다릅니다."; exit 1
+          fi
+      # 릴리스(초안)를 먼저 하나 만들어 두면 electron-builder가 파일을 모두 그 안에 올린다
+      # (미리 없으면 동시에 올리다 초안이 둘로 갈라질 수 있다)
+      - name: Prepare draft release
+        id: rel
+        shell: bash
+        run: |
+          tag="v${{ steps.ver.outputs.version }}"
+          api="repos/$GITHUB_REPOSITORY/releases"
+          if gh api "$api/tags/$tag" --silent 2>/dev/null; then
+            echo "::error::$tag 는 이미 공개된 릴리스입니다. package.json의 version을 올린 뒤 다시 실행하세요."; exit 1
+          fi
+          # 같은 버전의 이전 초안(실패한 빌드 등)은 지우고 새로 만든다
+          for id in $(gh api "$api?per_page=100" --jq ".[] | select(.draft and .tag_name == \"$tag\") | .id"); do
+            gh api -X DELETE "$api/$id"
+          done
+          id=$(gh api -X POST "$api" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -f name="Duet ${{ steps.ver.outputs.version }}" -F draft=true --jq .id)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - run: npm run release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release
+        shell: bash
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          names=$(gh api "repos/$GITHUB_REPOSITORY/releases/${{ steps.rel.outputs.id }}" --jq '.assets[].name')
+          echo "$names"
+          for f in "Duet-Setup-$v.exe" "Duet-Portable-$v.exe" latest.yml; do
+            grep -qxF "$f" <<< "$names" || { echo "::error::$f 가 업로드되지 않아 초안으로 남깁니다."; exit 1; }
+          done
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/${{ steps.rel.outputs.id }}" -F draft=false -f make_latest=true --jq .html_url
