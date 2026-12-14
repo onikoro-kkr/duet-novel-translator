@@ -5,6 +5,7 @@ const fs = require('fs/promises');
 
 let win = null;
 let pendingOpen = null; // 더블클릭으로 연 .duet 파일 경로
+let canClose = false;   // true면 저장 확인 없이 창을 닫는다 (렌더러가 저장을 마친 뒤)
 const controllers = new Map();
 
 const fileArg = argv => argv.slice(1).find(a => /\.(duet|txt|pdf)$/i.test(a) && !a.startsWith('--'));
@@ -31,7 +32,6 @@ function createWindow(){
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
   // 닫기 전에 저장 여부 확인 (렌더러가 응답)
-  let canClose = false;
   win.on('close', e => {
     if (canClose) return;
     e.preventDefault();
@@ -49,6 +49,34 @@ app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   pendingOpen = fileArg(process.argv);
   createWindow();
+  setupUpdater();
+});
+
+// ---- 자동 업데이트 (GitHub Releases) ----
+// 설치판: 새 버전을 백그라운드에서 받아 두고, 사용자가 ‘다시 시작’을 누르거나 앱을 끌 때 설치
+// 포터블판: 스스로 바꿀 수 없으므로 새 버전이 있다는 알림만 보낸다
+const RELEASES_URL = 'https://github.com/onikoro-kkr/duet-translator/releases/latest';
+let updater = null;
+const sendUpdate = info => { if (win && !win.isDestroyed()) win.webContents.send('update-status', info); };
+function setupUpdater(){
+  if (!app.isPackaged) return;                       // 개발 모드(npm start)에서는 확인하지 않는다
+  try { updater = require('electron-updater').autoUpdater; } catch { return; }
+  const portable = !!process.env.PORTABLE_EXECUTABLE_FILE;
+  updater.autoDownload = !portable;
+  updater.autoInstallOnAppQuit = !portable;
+  updater.on('update-available', i => sendUpdate({ state: portable ? 'available' : 'downloading', version: i.version, url: RELEASES_URL }));
+  updater.on('update-downloaded', i => sendUpdate({ state: 'ready', version: i.version }));
+  updater.on('error', e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
+  const check = () => updater.checkForUpdates().catch(e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
+  setTimeout(check, 8000);
+  setInterval(check, 4 * 3600e3);                    // 켜 둔 채로 오래 써도 하루 몇 번 확인
+}
+// 렌더러가 작업을 저장한 뒤 호출: 바로 설치하고 앱을 다시 켠다
+ipcMain.handle('update-install', () => {
+  if (!updater) return false;
+  canClose = true;
+  setImmediate(() => updater.quitAndInstall(true, true));
+  return true;
 });
 app.on('window-all-closed', () => app.quit());
 

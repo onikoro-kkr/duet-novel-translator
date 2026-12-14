@@ -2896,6 +2896,7 @@ function renderStatus(){
     <span class="grow"></span>
     ${x ? `<span>#${S.active + 1} ${T('· 원문')} ${x.s.length}${T('자 · 번역')} ${x.t.length}${T('자')}</span>` : ''}
     <span title="${esc(Native ? (S.libPath || settings.libraryDir || '') : T('브라우저 저장소'))}">${ic('folder')} ${Native ? T('저장 폴더에 자동 저장') : T('브라우저에 자동 저장')}</span>
+    ${S.update?.state === 'ready' ? `<button data-act="installUpdate" style="color:var(--teal)"><b style="color:var(--teal)">⬆ ${T('업데이트')} ${esc(S.update.version)}</b></button>` : S.update?.state === 'available' ? `<button data-act="updatePage" style="color:var(--teal)"><b style="color:var(--teal)">⬆ ${T('새 버전')} ${esc(S.update.version)}</b></button>` : ''}
     <button data-act="log" title="${T('작업 로그')}">${ic('text')}${T('로그')}${S.log.some(l => l.level !== 'info') ? ` <b style="color:var(--red)">${S.log.filter(l => l.level === 'error').length || ''}</b>` : ''}</button>
     <button data-act="keys">${ic('keyboard')}${T('단축키')}</button>`;
 }
@@ -2927,6 +2928,8 @@ const ACT = {
   redo: () => redo(),
   del: b => deleteSeg(+b.dataset.i),
   resumeRun: () => resumeRun(),
+  installUpdate: () => installUpdate(),
+  updatePage: () => S.update?.url && Native?.openExternal(S.update.url),
   ruby: () => toggleRuby(),
   prev: () => { if (S.page > 0) { S.page--; renderPage(); renderSide(); } },
   next: () => { if (S.page < pageCount() - 1) { S.page++; renderPage(); renderSide(); } },
@@ -3086,6 +3089,23 @@ if (Native) {
     Native.confirmClose();
   });
   Native.onOpenPath(p => openPath(p));
+  // 자동 업데이트: 새 버전을 받아 두면 알리고, 누르면 저장한 뒤 다시 시작해 설치 (안 누르면 앱을 끌 때 설치)
+  Native.onUpdateStatus?.(u => {
+    if (u.state === 'error') { addLog('warn', T('업데이트 확인 실패: ') + u.message); return; }
+    if (u.state === 'downloading') { addLog('info', `${T('새 버전을 받는 중:')} ${u.version}`); return; }
+    const first = S.update?.state !== u.state || S.update?.version !== u.version;
+    S.update = u; renderStatus();
+    if (!first) return;
+    if (u.state === 'ready') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 준비되었습니다.')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다시 시작해서 업데이트')}</button>`, 'ok', 20000);
+    else if (u.state === 'available') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 20000);
+  });
+}
+async function installUpdate(){
+  if (!Native?.installUpdate) return;
+  if (S.running && !(await confirmBox(T('AI 번역 진행 중'), T('번역이 진행 중입니다. 지금까지의 결과를 저장하고 업데이트할까요? 다시 켠 뒤 ‘이어서 번역’으로 계속할 수 있습니다.'), T('저장하고 업데이트')))) return;
+  S.abort?.abort();
+  try { await flushSave(); } catch {}
+  if (!(await Native.installUpdate())) toast(T('업데이트를 설치할 수 없습니다. 앱을 껐다 켜 보세요.'), 'err');
 }
 </script>
 </body>

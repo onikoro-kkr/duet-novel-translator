@@ -440,3 +440,14 @@
 439	Show readings (ruby) above kanji in the Japanese source
 440	Ruby
 441	Undo / Redo
+442	Update
+443	New version
+444	Update check failed: 
+445	Downloading new version:
+446	 is ready.
+447	Restart to update
+448	 is available.
+449	Open download page
+450	A translation is in progress. Save the results so far and update? After restarting you can continue with “Resume translation”.
+451	Save and update
+452	Couldn't install the update. Try restarting the app.

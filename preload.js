@@ -43,4 +43,6 @@ contextBridge.exposeInMainWorld('duetNative', {
   onOpenPath: cb => ipcRenderer.on('open-path', (_e, p) => cb(p)),
   onRequestClose: cb => ipcRenderer.on('request-close', () => cb()),
   confirmClose: () => ipcRenderer.invoke('confirm-close'),
+  onUpdateStatus: cb => ipcRenderer.on('update-status', (_e, info) => cb(info)),
+  installUpdate: () => ipcRenderer.invoke('update-install'),
 });

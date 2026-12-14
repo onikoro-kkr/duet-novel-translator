@@ -21,6 +21,7 @@ AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠
 ## 설치 (사용자)
 [Releases](../../releases)에서 `Duet-Setup-x.y.z.exe`(설치판) 또는 `Duet-Portable-x.y.z.exe`(포터블)를 받아 실행하세요.
 서명되지 않은 앱이라 Windows 경고가 뜨면 **추가 정보 → 실행**을 누르면 됩니다.
+1.1.0부터 설치판은 **자동 업데이트**됩니다. 새 버전이 나오면 백그라운드에서 받아 두고 ‘다시 시작해서 업데이트’를 물어보며, 누르지 않으면 앱을 끌 때 설치됩니다. 포터블판은 새 버전 알림과 다운로드 링크만 보여 줍니다.
 API 키 받는 법은 앱의 설정 화면에 있는 가이드를 참고하세요.
 
 ## 개발
@@ -28,7 +29,15 @@ API 키 받는 법은 앱의 설정 화면에 있는 가이드를 참고하세�
 npm install
 npm run vendor   # Anthropic SDK 번들, pdf.js·kuromoji(루비 사전) 복사, 화면 언어 파일 생성
 npm start        # 개발 모드 실행
-npm run dist     # Windows 설치판·포터블 exe 만들기 (dist/)
+npm run dist     # Windows 설치판·포터블 exe 만들기 (dist/, 업로드 안 함)
+npm run release  # 빌드 + GitHub Releases에 초안(draft)으로 업로드 (GH_TOKEN 필요)
 ```
+
+### 새 버전 배포 (자동 업데이트)
+1. `package.json`의 `version`을 올립니다 (버그 수정 1.1.1, 새 기능 1.2.0).
+2. 둘 중 하나로 GitHub Releases에 올립니다.
+   - **자동:** `repo` 권한(또는 이 저장소의 Contents 쓰기 권한)이 있는 GitHub 토큰을 `GH_TOKEN` 환경 변수로 설정하고 `npm run release` → Releases에 생긴 초안을 확인하고 **Publish**.
+   - **수동:** `npm run dist` → `v1.2.0` 같은 태그로 릴리스를 만들고 `dist/`의 `Duet-Setup-x.y.z.exe`, `Duet-Setup-x.y.z.exe.blockmap`, `Duet-Portable-x.y.z.exe`, **`latest.yml`**을 올립니다.
+3. 앱은 **공개(Publish)된 최신 릴리스의 `latest.yml`**을 보고 새 버전을 찾습니다. 이 파일이 없거나 릴리스가 초안이면 업데이트되지 않습니다.
 - 화면 문구 번역: `locales-src/keys.json`(한국어 원문) + `locales-src/<언어>.tsv` → `node scripts/build-locales.js`
 - API 키는 Windows 계정 단위로 암호화되어 `%APPDATA%\Duet\settings.json`에 저장됩니다.
