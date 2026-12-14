@@ -451,3 +451,5 @@
 450	Une traduction est en cours. Enregistrer les résultats et mettre à jour ? Après le redémarrage, vous pourrez continuer avec « Reprendre la traduction ».
 451	Enregistrer et mettre à jour
 452	Impossible d’installer la mise à jour. Redémarrez l’application.
+453	Ce modèle ne permet pas de désactiver la réflexion (thinking) ; la traduction peut être lente.
+454	Désactiver la réflexion (thinking) — plus rapide, et la limite de jetons de sortie sert uniquement à la traduction (niveau minimal pour les modèles qui ne la désactivent pas)

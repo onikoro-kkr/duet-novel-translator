@@ -451,3 +451,5 @@
 450	Hay una traducción en curso. ¿Guardar los resultados y actualizar? Tras reiniciar podrás seguir con «Reanudar traducción».
 451	Guardar y actualizar
 452	No se pudo instalar la actualización. Reinicia la aplicación.
+453	Este modelo no permite desactivar el razonamiento (thinking), así que la traducción puede ser lenta.
+454	Desactivar el razonamiento (thinking): más rápido y el límite de tokens de salida se usa solo para la traducción (los modelos que no lo permiten usan el nivel más bajo)

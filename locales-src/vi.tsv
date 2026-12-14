@@ -451,3 +451,5 @@
 450	Đang dịch. Lưu kết quả hiện có và cập nhật? Sau khi khởi động lại, bạn có thể tiếp tục bằng “Dịch tiếp”.
 451	Lưu và cập nhật
 452	Không thể cài đặt bản cập nhật. Hãy khởi động lại ứng dụng.
+453	Mô hình này không thể tắt suy nghĩ (thinking) nên bản dịch có thể chậm.
+454	Tắt suy nghĩ (thinking) — nhanh hơn, giới hạn token đầu ra chỉ dùng cho bản dịch (mô hình không tắt được thì dùng mức thấp nhất)

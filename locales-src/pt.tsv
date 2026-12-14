@@ -451,3 +451,5 @@
 450	Há uma tradução em andamento. Salvar os resultados e atualizar? Depois de reiniciar, continue com “Retomar tradução”.
 451	Salvar e atualizar
 452	Não foi possível instalar a atualização. Reinicie o aplicativo.
+453	Este modelo não permite desligar o raciocínio (thinking), então a tradução pode ficar lenta.
+454	Desligar o raciocínio (thinking) — mais rápido, e o limite de tokens de saída vai só para a tradução (modelos que não permitem usam o nível mais baixo)

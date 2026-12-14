@@ -451,3 +451,5 @@
 450	Terjemahan sedang berjalan. Simpan hasil sejauh ini dan perbarui? Setelah memulai ulang, lanjutkan dengan “Lanjutkan terjemahan”.
 451	Simpan dan perbarui
 452	Tidak bisa memasang pembaruan. Coba mulai ulang aplikasi.
+453	Model ini tidak bisa mematikan penalaran (thinking), jadi terjemahan mungkin lambat.
+454	Matikan penalaran (thinking) — lebih cepat, dan batas token keluaran hanya dipakai untuk terjemahan (model yang tidak bisa mematikannya memakai tingkat terendah)

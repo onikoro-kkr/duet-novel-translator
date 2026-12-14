@@ -451,3 +451,5 @@
 450	A translation is in progress. Save the results so far and update? After restarting you can continue with “Resume translation”.
 451	Save and update
 452	Couldn't install the update. Try restarting the app.
+453	This model can't turn off thinking, so translation may be slow.
+454	Turn off thinking — faster, and the output token limit goes to the translation only (models that can't turn it off use the lowest level)

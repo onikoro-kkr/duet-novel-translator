@@ -845,6 +845,13 @@ async function postSSE(url, headers, body, signal, onEvent){
   }
   buf += dec.decode(); flush(true);
 }
+// Gemini 생각(thinking)을 끄거나 가장 낮추는 설정 후보 (앞에서부터 시도)
+// 2.x: thinkingBudget 0이 ‘끄기’(Pro는 끌 수 없어 최소 128). 3 이후: thinkingLevel MINIMAL이 가장 낮음(모델에 따라 LOW부터)
+function thinkCandidates(model){
+  const v = modelVersion('gemini', model);
+  const budget = [{ thinkingBudget: 0 }, { thinkingBudget: 128 }], level = [{ thinkingLevel: 'MINIMAL' }, { thinkingLevel: 'LOW' }];
+  return v && v < 3 ? [...budget, ...level] : [...level, ...budget];
+}
 async function postJSON(url, headers, body, signal){
   const res = await netFetch(url, { method:'POST', headers:{ 'content-type':'application/json', ...headers }, body: JSON.stringify(body), signal });
   const txt = await res.text(); let data = null; try { data = JSON.parse(txt); } catch {}
@@ -1016,13 +1023,18 @@ async function requestTranslations(c, sentences, ctx, signal, onItem){
         temperature: +G.temperature, maxOutputTokens: +G.maxOutput,
         responseMimeType: 'application/json',
         responseSchema: { type:'OBJECT', properties:{ translations:{ type:'ARRAY', items:{ type:'STRING' } } }, required:['translations'] },
-        ...(G.noThinking && /flash/i.test(c.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
       },
       safetySettings: ['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT']
         .map(category => ({ category, threshold: G.safetyOff ? 'BLOCK_NONE' : 'BLOCK_ONLY_HIGH' })),
     };
     // 예상 토큰: 입력(지침+원문+문맥) + 출력(원문의 약 1.5배)
     const est = Math.ceil((sys.length + user.length) * 0.9 + sentences.join('').length * 1.5);
+    // 생각(thinking) 끄기: 모델마다 받는 설정이 달라서 거절되면 다음 후보로 바꿔 다시 요청하고, 통한 설정은 모델별로 기억한다
+    let thinkMem = G.thinkOk || {};
+    let cands = G.noThinking ? (c.model in thinkMem ? [thinkMem[c.model]] : thinkCandidates(c.model)) : [];
+    let tk = 0;
+    const setThink = () => { if (cands[tk]) body.generationConfig.thinkingConfig = cands[tk]; else delete body.generationConfig.thinkingConfig; };
+    setThink();
     const BACKOFF = [30, 60, 120];
     let data;
     for (let attempt = 0; ; attempt++) {
@@ -1041,10 +1053,20 @@ async function requestTranslations(c, sentences, ctx, signal, onItem){
         });
         data = got && (text || fin) ? { candidates: [{ content: { parts: [{ text }] }, finishReason: fin }], usageMetadata: um, promptFeedback: pf } : { usageMetadata: um, promptFeedback: pf };
         if (data?.usageMetadata?.totalTokenCount) slot.tokens = data.usageMetadata.totalTokenCount;
+        if (G.noThinking && !(c.model in thinkMem)) { settings.gemini.thinkOk = { ...thinkMem, [c.model]: cands[tk] || null }; saveSettings(); }
         break;
       } catch (e) {
         if (signal?.aborted) throw e;
-        if (e.status === 400 && body.generationConfig.thinkingConfig && /thinking/i.test(e.message)) { delete body.generationConfig.thinkingConfig; continue; }
+        if (e.status === 400 && body.generationConfig.thinkingConfig && /think|budget|level/i.test(e.message)) {
+          if (c.model in thinkMem) {   // 기억해 둔 설정이 더는 안 통하면 잊고 처음부터 다시 시도
+            const { [c.model]: _, ...rest } = thinkMem; thinkMem = rest; settings.gemini.thinkOk = rest; saveSettings();
+            cands = [cands[0], ...thinkCandidates(c.model).filter(x => JSON.stringify(x) !== JSON.stringify(cands[0]))];
+          }
+          tk++;
+          if (tk >= cands.length) addLog('warn', `${c.model}: ${T('이 모델은 생각(thinking)을 끌 수 없어 번역이 느릴 수 있습니다.')}`);
+          else addLog('info', `${c.model}: thinkingConfig ${JSON.stringify(cands[tk - 1])} → ${JSON.stringify(cands[tk])}`);
+          setThink(); continue;
+        }
         if (e.status === 429 && /per ?day|perday|daily/i.test(e.message)) throw mkErr(T('Gemini 일일 할당량이 소진되었습니다 (429).'), 'RPD', 429);
         if ((e.status === 429 || e.status === 503) && attempt < BACKOFF.length) {
           addLog('warn', `Gemini ${e.status} — ${BACKOFF[attempt]}${T('초 후 재시도 (')}${attempt + 1}/${BACKOFF.length}): ${e.message.slice(0, 120)}`);
@@ -2041,7 +2063,7 @@ function openSettings(focusKey=false){
           <label class="fld"><span>${T('최대 출력 토큰 (maxOutputTokens)')}</span><input class="inp" type="number" id="gMax" min="1024" max="65536" step="1024" value="${g.maxOutput}"></label>
         </div>
         <label class="chk"><input type="checkbox" id="gSafe" ${g.safetyOff ? 'checked' : ''}> ${T('안전 필터 끄기 (BLOCK_NONE) — 전투·폭력·로맨스 묘사 때문에 번역이 거부되지 않도록')}</label>
-        <label class="chk"><input type="checkbox" id="gThink" ${g.noThinking ? 'checked' : ''}> ${T('Flash 모델의 생각(thinking) 끄기 — 더 빠르고, 출력 토큰 한도를 번역에만 사용')}</label>
+        <label class="chk"><input type="checkbox" id="gThink" ${g.noThinking ? 'checked' : ''}> ${T('생각(thinking) 끄기 — 더 빠르고, 출력 토큰 한도를 번역에만 사용 (끌 수 없는 모델은 가장 낮게)')}</label>
         <label class="fld" style="margin-top:8px"><span>${T('검열·빈 응답이 나오면')}</span><select class="inp" id="gBlock"><option value="split" ${g.onBlock === 'split' ? 'selected' : ''}>${T('나눠서 다시 시도하고, 끝까지 막히는 문장만 건너뛰기')}</option><option value="skip" ${g.onBlock === 'skip' ? 'selected' : ''}>${T('해당 청크 전체를 건너뛰고 로그에 기록')}</option></select></label>`;
     } else {
       h += `<div class="grid2">

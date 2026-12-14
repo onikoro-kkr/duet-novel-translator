@@ -451,3 +451,5 @@
 450	Eine Übersetzung läuft. Bisherige Ergebnisse speichern und aktualisieren? Nach dem Neustart können Sie mit „Übersetzung fortsetzen“ weitermachen.
 451	Speichern und aktualisieren
 452	Update konnte nicht installiert werden. Bitte die App neu starten.
+453	Bei diesem Modell lässt sich das Denken (Thinking) nicht abschalten, daher kann die Übersetzung langsam sein.
+454	Denken (Thinking) abschalten — schneller, und das Ausgabe-Token-Limit gilt nur der Übersetzung (Modelle ohne Abschaltung nutzen die niedrigste Stufe)
