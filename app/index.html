@@ -2173,21 +2173,29 @@ function openSettings(focusKey=false){
           <label class="fld"><span>${T('글자 크기')}</span><div class="range-row"><input type="range" id="stFs" min="14" max="22" step="0.5" value="${settings.fontSize}"><output>${settings.fontSize}</output></div></label>
           <label class="fld"><span>${T('페이지당 문장 수')}</span><select class="inp" id="stPage">${[20,40,60,100].map(n => `<option ${n==settings.pageSize?'selected':''}>${n}</option>`).join('')}</select></label>
         </div>
-      </div>
-      ${Native ? `<div class="sec"><div class="sec-t">${T('앱 정보')}</div>
-        <div class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>Duet <b>v${esc(APP_VERSION)}</b></span><span id="upSt" style="flex:1;min-width:160px"></span><span id="upAct"></span><button class="btn line" id="upCheck" style="height:30px">${ic('refresh')}${T('업데이트 확인')}</button></div>
-      </div>` : ''}`,
-    foot:`<button class="btn line" id="stTest" style="margin-right:auto">${ic('spark')}${T('연결 테스트')}</button><button class="btn line" data-close>${T('닫기')}</button><button class="btn primary" id="stSave">${ic('check')}${T('적용')}</button>`,
+      </div>`,
+    foot:`<button class="btn line" id="stTest" ${Native ? '' : 'style="margin-right:auto"'}>${ic('spark')}${T('연결 테스트')}</button>${Native ? `<button class="btn line" id="upCheck" style="margin-right:auto"></button>` : ''}<button class="btn line" data-close>${T('닫기')}</button><button class="btn primary" id="stSave">${ic('check')}${T('적용')}</button>`,
     onMount:(el, close) => {
       const uc = $('#upCheck', el);
       if (uc) {
-        renderUpdateBox(el);
+        S.updCheck = null; renderUpdateBox();
         uc.onclick = async e => {
-          e.preventDefault(); uc.disabled = true; uc.classList.add('spin');
-          S.updCheck = { state: 'checking' }; renderUpdateBox(el);
-          try { const r = await Native.checkUpdate(); S.updCheck = r; if (['ready', 'available', 'downloading'].includes(r.state)) S.update = { ...S.update, ...r }; }
-          catch (err) { S.updCheck = { state: 'error', message: err.message }; }
-          finally { uc.disabled = false; uc.classList.remove('spin'); renderUpdateBox(el); renderStatus(); }
+          e.preventDefault();
+          const st = S.updCheck?.state || S.update?.state;
+          if (st === 'ready') return installUpdate();
+          if (st === 'available') return S.update?.url && Native.openExternal(S.update.url);
+          S.updCheck = { state: 'checking' }; renderUpdateBox();
+          let r;
+          try { r = await Native.checkUpdate(); } catch (err) { r = { state: 'error', message: err.message }; }
+          if (['ready', 'available', 'downloading'].includes(r.state)) S.update = { ...S.update, ...r };
+          S.updCheck = r; renderUpdateBox(); renderStatus();
+          if (r.state === 'latest') toast(`${T('최신 버전입니다.')} (v${esc(r.current || APP_VERSION)})`, 'ok');
+          else if (r.state === 'downloading') toast(`${T('새 버전')} <b>v${esc(r.version)}</b> ${T('받는 중…')}`, 'ok');
+          else if (r.state === 'ready') toast(`${T('새 버전')} <b>v${esc(r.version)}</b> ${T('설치 준비 완료')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('지금 업데이트')}</button>`, 'ok', 15000);
+          else if (r.state === 'available') toast(`${T('새 버전')} <b>v${esc(r.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 15000);
+          else if (r.state === 'dev') toast(T('개발 모드에서는 업데이트를 확인하지 않습니다.'));
+          else toast(T('업데이트 확인 실패: ') + esc(String(r.message || '').slice(0, 120)), 'err', 6000);
+          if (r.state === 'latest' || r.state === 'error' || r.state === 'dev') setTimeout(() => { if (S.updCheck === r) { S.updCheck = null; renderUpdateBox(); } }, 4000);
         };
       }
       const bindRanges = root => root.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => r.nextElementSibling.value = r.value));
@@ -3216,33 +3224,34 @@ if (Native) {
   Native.onOpenPath(p => openPath(p));
   // 자동 업데이트: 새 버전을 받아 두면 알리고, 누르면 저장한 뒤 다시 시작해 설치 (안 누르면 앱을 끌 때 설치)
   Native.onUpdateStatus?.(u => {
-    if (u.state === 'error') { addLog('warn', T('업데이트 확인 실패: ') + u.message); if (S.updCheck?.state === 'downloading') { S.updCheck = { state: 'error', message: u.message }; renderUpdateBox(); } return; }
+    if (u.state === 'error') { addLog('warn', T('업데이트 확인 실패: ') + u.message); if (S.update?.state === 'downloading') { S.update = null; renderUpdateBox(); } return; }
     if (u.state === 'downloading') {
       if (S.update?.state !== 'downloading') addLog('info', `${T('새 버전을 받는 중:')} ${u.version}`);
-      S.update = u; if (S.updCheck && S.updCheck.state !== 'checking') S.updCheck = u; renderUpdateBox(); return;
+      S.update = u; renderUpdateBox(); return;
     }
-    if (S.updCheck && S.updCheck.state !== 'checking') { S.updCheck = u; renderUpdateBox(); }
+    S.updCheck = null;
     const first = S.update?.state !== u.state || S.update?.version !== u.version;
-    S.update = u; renderStatus();
+    S.update = u; renderStatus(); renderUpdateBox();
     if (!first) return;
     if (u.state === 'ready') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 준비되었습니다.')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다시 시작해서 업데이트')}</button>`, 'ok', 20000);
     else if (u.state === 'available') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 20000);
   });
 }
-// 설정 창의 ‘앱 정보’ 칸: 마지막 확인 결과(또는 백그라운드에서 이미 알게 된 상태)를 보여 준다
-function renderUpdateBox(root = document){
-  const st = $('#upSt', root), act = $('#upAct', root); if (!st) return;
-  const u = S.updCheck || (['ready', 'available', 'downloading'].includes(S.update?.state) ? S.update : null);
-  let msg = '', btn = '';
-  if (!u) msg = '';
-  else if (u.state === 'checking') msg = T('확인 중…');
-  else if (u.state === 'latest') msg = `<span style="color:var(--teal)">✓ ${T('최신 버전입니다.')}</span>`;
-  else if (u.state === 'downloading') msg = `${T('새 버전')} <b>v${esc(u.version || '')}</b> ${T('받는 중…')}${u.percent ? ` ${u.percent}%` : ''}`;
-  else if (u.state === 'ready') { msg = `<span style="color:var(--teal)">${T('새 버전')} <b>v${esc(u.version)}</b> ${T('설치 준비 완료')}</span>`; btn = `<button class="btn primary" data-act="installUpdate" style="height:30px">${T('지금 업데이트')}</button>`; }
-  else if (u.state === 'available') { msg = `${T('새 버전')} <b>v${esc(u.version)}</b>${T('이 나왔습니다.')}`; btn = `<button class="btn primary" data-act="updatePage" style="height:30px">${T('다운로드 페이지 열기')}</button>`; }
-  else if (u.state === 'dev') msg = T('개발 모드에서는 업데이트를 확인하지 않습니다.');
-  else if (u.state === 'error') msg = `<span style="color:var(--red)">${T('업데이트 확인 실패: ')}${esc(String(u.message || '').slice(0, 120))}</span>`;
-  st.innerHTML = msg; act.innerHTML = btn;
+// 설정 창 아래쪽 ‘업데이트 확인’ 버튼: 상태에 따라 글자와 동작이 바뀐다
+// (평소 = 확인 + 지금 버전 / 확인 중 / 받는 중 n% / 준비됨 → 누르면 업데이트 / 포터블 새 버전 → 누르면 다운로드 페이지)
+function renderUpdateBox(){
+  const b = $('#upCheck'); if (!b) return;
+  const u = S.updCheck?.state === 'checking' || S.updCheck?.state === 'latest' ? S.updCheck
+    : ['ready', 'available', 'downloading'].includes(S.update?.state) ? S.update : S.updCheck;
+  const st = u?.state, ver = `<small style="opacity:.6;margin-left:4px">v${esc(APP_VERSION)}</small>`;
+  b.disabled = st === 'checking' || st === 'downloading';
+  b.classList.toggle('primary', st === 'ready' || st === 'available'); b.classList.toggle('line', !(st === 'ready' || st === 'available'));
+  b.innerHTML = st === 'checking' ? `${ic('refresh')}${T('확인 중…')}`
+    : st === 'latest' ? `✓ ${T('최신 버전입니다.')}${ver}`
+    : st === 'downloading' ? `${ic('refresh')}v${esc(u.version || '')} ${T('받는 중…')}${u.percent ? ` ${u.percent}%` : ''}`
+    : st === 'ready' ? `${ic('check')}${T('지금 업데이트')} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
+    : st === 'available' ? `${T('다운로드 페이지 열기')} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
+    : `${ic('refresh')}${T('업데이트 확인')}${ver}`;
 }
 async function installUpdate(){
   if (!Native?.installUpdate) return;
