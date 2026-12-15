@@ -498,13 +498,15 @@ const Native = window.duetNative || null;
 
 // ---------- Gemini 요금제 프리셋 ----------
 const GEMINI_PRESETS = {
-  'free-flash': { label:T('A · 무료 티어 — Flash'), model:'gemini-2.5-flash',      rpm:5,    tpm:250000,  rpd:250,   delay:13.0, concurrency:1, chunk:3000 },
-  'free-lite':  { label:T('B · 무료 티어 — Flash-Lite'), model:'gemini-2.5-flash-lite', rpm:15, tpm:250000, rpd:1000, delay:4.5, concurrency:1, chunk:3000 },
+  'free-flash': { label:T('A · 무료 티어 — Flash'), model:'gemini-2.5-flash',      rpm:5,    tpm:250000,  rpd:250,   delay:13.0, concurrency:2, chunk:3000 },
+  'free-lite':  { label:T('B · 무료 티어 — Flash-Lite'), model:'gemini-2.5-flash-lite', rpm:15, tpm:250000, rpd:1000, delay:4.5, concurrency:2, chunk:3000 },
   'tier1':      { label:T('C · 유료 Tier 1 (결제 연동)'), model:null,            rpm:1000, tpm:1000000, rpd:10000, delay:0.5,  concurrency:5, chunk:4000 },
 };
 const GEMINI_LIMIT_KEYS = ['rpm','tpm','rpd','delay','concurrency','chunk'];
 const presetLimits = id => Object.fromEntries(GEMINI_LIMIT_KEYS.map(k => [k, GEMINI_PRESETS[id][k]]));
 settings.gemini = { preset:'free-flash', ...presetLimits('free-flash'), temperature:0.35, maxOutput:8192, safetyOff:true, noThinking:true, onBlock:'split', ...(settings.gemini || {}) };
+// 이전 무료 프리셋(동시 1) 그대로 쓰던 설정은 새 값(동시 2)으로
+if (+settings.gemini.concurrency === 1 && ['free-flash', 'free-lite'].some(id => GEMINI_LIMIT_KEYS.every(k => k === 'concurrency' || +settings.gemini[k] === GEMINI_PRESETS[id][k]))) settings.gemini.concurrency = 2;
 const geminiPresetMatch = g => Object.keys(GEMINI_PRESETS).find(id => GEMINI_LIMIT_KEYS.every(k => +g[k] === GEMINI_PRESETS[id][k])) || 'custom';
 // 무료 프리셋(A·B)을 쓰는 중이면 모델 계열에 맞춰 프리셋을 바꾼다 (유료·직접 설정은 건드리지 않음)
 const presetForModel = id => /flash-lite/.test(id || '') ? 'free-lite' : /flash/.test(id || '') ? 'free-flash' : null;
@@ -1023,7 +1025,15 @@ function addUsage(c, inTok, outTok){
 }
 // 제공자에 상관없이 sentences → 같은 길이의 번역 배열
 // onItem(k, text): 응답을 받는 중에 k번째 문장 번역이 완성될 때마다 호출 (전체 응답 시간은 같다)
+// 속도 측정: 요청 시작(한도 대기 제외)부터 첫 문장·마지막 문장이 화면에 뜨기까지
 async function requestTranslations(c, sentences, ctx, signal, onItem){
+  const tm = { t0: performance.now(), first: 0 };
+  const out = await requestTranslationsRaw(c, sentences, ctx, signal, onItem ? (k, t) => { if (!tm.first) tm.first = performance.now(); onItem(k, t); } : null, tm);
+  const n = sentences.length, tot = (performance.now() - tm.t0) / 1000, f = tm.first ? (tm.first - tm.t0) / 1000 : tot;
+  addLog('info', `⏱ ${c.model} · ${n}${T('문장')} — ${T('첫 문장')} ${f.toFixed(1)}${T('초')} · ${T('전체')} ${tot.toFixed(1)}${T('초')} · ${T('문장당')} ${(tot / n).toFixed(2)}${T('초')}`);
+  return out;
+}
+async function requestTranslationsRaw(c, sentences, ctx, signal, onItem, tm = {}){
   if (!aiReady(c)) throw mkErr(c.provider === 'custom' ? T('설정에서 호환 API의 주소와 모델을 입력하세요.') : `${T('설정에서')} ${PROVIDERS[c.provider].name} ${T('API 키를 입력하세요.')}`, 'NOKEY');
   const sys = systemPrompt(), n = sentences.length;
   const feed = itemStreamer(onItem ? (k, t) => { if (k < n) onItem(k, t); } : null);
@@ -1033,13 +1043,29 @@ async function requestTranslations(c, sentences, ctx, signal, onItem){
     const client = await anthropicClient(c.key);
     const params = { model: c.model, max_tokens: 16000, system: sys, messages: [{ role:'user', content:user }],
       output_config: { effort: c.effort, format: { type:'json_schema', schema: SCHEMA } } };
+    // 생각(thinking) 끄기: 첫 문장이 나오기 전의 대기를 없앤다. Sonnet 5.5는 between_tools, 끌 수 있는 모델은 disabled.
+    // 끌 수 없는 모델(Opus 5.5·Fable)은 effort만 낮춘다. 거절되면 빼고 다시 보내고, 모델별로 기억한다.
+    const tmem = settings.claudeThinkOff || {};
+    const off = tmem[c.model] === false ? null : /^claude-sonnet-5-5/.test(c.model) ? { type:'between_tools' }
+      : /^claude-(haiku-5-5|sonnet-5(?!-5)|opus-5(?!-5))/.test(c.model) ? { type:'disabled' } : null;
+    if (off) params.thinking = off;
     // 스트리밍으로 받아 문장이 완성되는 대로 바로 넘긴다
     const run = st => { st.on('text', (_d, snap) => feed(snap)); return st.finalMessage(); };
+    const send = async () => {
+      if (/^claude-(opus-5-5|sonnet-5-5)/.test(c.model)) {
+        try { return await run(client.beta.messages.stream({ ...params, betas:['server-side-fallback-2026-07-01'], fallbacks:'default' }, { signal })); }
+        catch (e) { if (e?.status === 400 && !signal?.aborted && !/thinking/i.test(e?.message || '')) return run(client.messages.stream(params, { signal })); throw e; }
+      }
+      return run(client.messages.stream(params, { signal }));
+    };
     let res;
-    if (/^claude-(opus-5-5|sonnet-5-5)/.test(c.model)) {
-      try { res = await run(client.beta.messages.stream({ ...params, betas:['server-side-fallback-2026-07-01'], fallbacks:'default' }, { signal })); }
-      catch (e) { if (e?.status === 400 && !signal?.aborted) res = await run(client.messages.stream(params, { signal })); else throw e; }
-    } else res = await run(client.messages.stream(params, { signal }));
+    try { res = await send(); }
+    catch (e) {
+      if (!(params.thinking && e?.status === 400 && /thinking/i.test(e?.message || '') && !signal?.aborted)) throw e;
+      addLog('info', `${c.model}: thinking ${params.thinking.type} → -`);
+      delete params.thinking; settings.claudeThinkOff = { ...tmem, [c.model]: false }; saveSettings();
+      res = await send();
+    }
     addUsage(c, res.usage?.input_tokens, res.usage?.output_tokens);
     if (res.stop_reason === 'refusal') throw mkErr(T('모델이 이 구간의 번역을 거절했습니다.'), 'REFUSAL');
     if (res.stop_reason === 'max_tokens') throw mkErr(T('응답이 길이 제한에 걸렸습니다.'), 'SPLIT');
@@ -1075,6 +1101,7 @@ async function requestTranslations(c, sentences, ctx, signal, onItem){
     let data;
     for (let attempt = 0; ; attempt++) {
       const slot = await geminiLimiter.acquire(est, signal, s => setWait(s ? `${T('Gemini 한도 대기')} ${s}${T('초')}` : ''));
+      tm.t0 = performance.now(); tm.first = 0;
       try {
         // 스트리밍 조각을 모아 하나의 응답으로 만든다
         let text = '', fin, um, pf, got = false;
