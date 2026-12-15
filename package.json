@@ -8,7 +8,8 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/copy-kuromoji.js && node scripts/build-locales.js",
+    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/copy-kuromoji.js && node scripts/copy-tesseract.js && node scripts/copy-ort.js && node scripts/build-locales.js",
+    "vendor:manga": "node scripts/fetch-manga-models.js",
     "start": "npm run vendor && electron .",
     "dist": "npm run vendor && electron-builder --win --publish never",
     "release": "npm run vendor && electron-builder --win --publish always"
@@ -63,9 +64,29 @@
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/chi_sim_vert": "1.0.0",
+    "@tesseract.js-data/chi_tra": "1.0.0",
+    "@tesseract.js-data/chi_tra_vert": "1.0.0",
+    "@tesseract.js-data/deu": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/ind": "1.0.0",
+    "@tesseract.js-data/ita": "1.0.0",
+    "@tesseract.js-data/jpn": "1.0.0",
+    "@tesseract.js-data/jpn_vert": "1.0.0",
+    "@tesseract.js-data/kor": "1.0.0",
+    "@tesseract.js-data/kor_vert": "1.0.0",
+    "@tesseract.js-data/por": "1.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
+    "@tesseract.js-data/tha": "1.0.0",
+    "@tesseract.js-data/vie": "1.0.0",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
-    "kuromoji": "^0.1.2"
+    "kuromoji": "^0.1.2",
+    "onnxruntime-web": "1.31.1",
+    "tesseract.js": "7.0.0"
   }
 }
