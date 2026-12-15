@@ -121,7 +121,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:0 14px 0 14px;border
 .progress-bar span{height:100%;transition:width .4s}
 .progress-bar .p3{background:var(--teal)} .progress-bar .p2{background:var(--blue)} .progress-bar .p1{background:var(--amber)}
 .progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:1280px){.legend{display:none!important}}
+@media (max-width:1440px){.legend{display:none!important}}
 .progress-meta b{color:var(--ink);font-weight:600}
 .legend{display:flex;gap:10px}
 .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
@@ -172,7 +172,21 @@ aside.side{border-left:1px solid var(--line);background:var(--panel);display:fle
 .empty-note{color:var(--ink3);font-size:12.5px;padding:20px 8px;text-align:center;line-height:1.7}
 
 main.edit{overflow:auto;min-height:0;scroll-behavior:smooth;position:relative}
-.col{max-width:880px;margin:0 auto;padding:0 28px 80px}
+.col{max-width:calc(880px * var(--zoom,1));margin:0 auto;padding:0 28px 80px}
+.col > :not(.page-head){zoom:var(--zoom,1)}   /* 문장 상자만 통째로 확대 (위쪽 제목·버튼 줄은 그대로) */
+.zbtn{min-width:62px;padding:0 9px!important;gap:5px;font-variant-numeric:tabular-nums}
+.zbtn .za{font-family:var(--serif);font-weight:600;font-size:15px;line-height:1}
+.zbtn .za small{font-size:10.5px}
+.zpop{min-width:236px;padding:10px}
+.zpop .zrow{display:flex;align-items:center;gap:6px}
+.zpop .zrow .btn{width:34px;height:34px;padding:0;justify-content:center;font-size:18px}
+.zpop .zrow input{flex:1;min-width:0;height:34px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.zpop .zgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.zpop .zgrid button{justify-content:center;padding:6px 0;font-size:12.5px;font-variant-numeric:tabular-nums;border-radius:7px;text-align:center}
+.zpop .zgrid button.on{background:var(--accent-soft,var(--hover));color:var(--accent,inherit);font-weight:700}
+.zpop .zgrid button.def::after{content:'•';margin-left:2px;opacity:.5}
+.zbtn.flash{animation:zflash .45s}@keyframes zflash{30%{background:var(--accent-soft)}}
+.zpop .zhint{margin-top:8px;font-size:11.5px;color:var(--ink3);line-height:1.5}
 .page-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:16px 0 12px;background:linear-gradient(var(--bg) 78%,transparent)}
 .page-head h2{margin:0;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em}
 .page-head .sub{color:var(--ink3);font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -590,9 +604,17 @@ function addLog(level, msg){
   renderStatusSoon?.();
 }
 function setWait(text){ if (S.waitText !== text) { S.waitText = text; renderStatusSoon?.(); } }
+// ---------- 글자 크기 (편집 화면 배율) ----------
+// 원문·번역 글자뿐 아니라 문장 상자(여백·버튼 포함)를 통째로 키우고 줄인다. 100% = 원래 크기
+const ZOOM_MIN = 70, ZOOM_MAX = 200, ZOOM_STEP = 10;
+const ZOOM_PRESETS = Array.from({ length: (ZOOM_MAX - ZOOM_MIN) / ZOOM_STEP + 1 }, (_, k) => ZOOM_MIN + k * ZOOM_STEP);
+const clampZoom = v => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(+v || 100)));
+// 예전 ‘글자 크기’(14~22px, 기본 17px)를 고쳐 두었던 사용자는 같은 비율의 배율로 옮긴다
+if (settings.zoom == null) { settings.zoom = clampZoom((+settings.fontSize || 17) / 17 * 100); settings.fontSize = 17; }
 function applyLook(){
   document.documentElement.dataset.theme = settings.theme;
   document.documentElement.style.setProperty('--fs', settings.fontSize + 'px');
+  document.documentElement.style.setProperty('--zoom', clampZoom(settings.zoom) / 100);
 }
 applyLook();
 
@@ -2170,7 +2192,7 @@ function openSettings(focusKey=false){
       </div>` : ''}
       <div class="sec"><div class="sec-t">${T('편집기')}</div>
         <div class="grid2">
-          <label class="fld"><span>${T('글자 크기')}</span><div class="range-row"><input type="range" id="stFs" min="14" max="22" step="0.5" value="${settings.fontSize}"><output>${settings.fontSize}</output></div></label>
+          <label class="fld"><span>${T('글자 크기')}</span><div class="range-row"><input type="range" id="stFs" min="${ZOOM_MIN}" max="${ZOOM_MAX}" step="${ZOOM_STEP}" value="${clampZoom(settings.zoom)}"><output>${clampZoom(settings.zoom)}</output><span style="font-size:12px;color:var(--ink3)">%</span></div></label>
           <label class="fld"><span>${T('페이지당 문장 수')}</span><select class="inp" id="stPage">${[20,40,60,100].map(n => `<option ${n==settings.pageSize?'selected':''}>${n}</option>`).join('')}</select></label>
         </div>
       </div>`,
@@ -2328,13 +2350,13 @@ function openSettings(focusKey=false){
           addLog('error', `${T('연결 테스트 실패 (')}${cfg.provider} · ${cfg.model}): ${e.message}`);
         } finally { clearTimeout(tm); setWait(''); if (document.body.contains(btn)) { btn.disabled = false; btn.innerHTML = `${ic('spark')}${T('연결 테스트')}`; } }
       };
-      $('#stFs', el).addEventListener('input', e => document.documentElement.style.setProperty('--fs', e.target.value + 'px'));
+      $('#stFs', el).addEventListener('input', e => setZoom(e.target.value));
       if (focusKey) setTimeout(() => $('#stKey', el)?.focus(), 50);
       $('#stSave', el).onclick = () => {
         readPanel();
         const oldPage = settings.pageSize;
         Object.assign(settings, { provider: d.provider, keys: d.keys, models: d.models, customBase: d.customBase, effort: d.effort, gemini: d.gemini,
-          batch: d.batch, parallel: d.parallel, ctx: +$('#stCtx', el).value, fontSize: +$('#stFs', el).value, pageSize: +$('#stPage', el).value });
+          batch: d.batch, parallel: d.parallel, ctx: +$('#stCtx', el).value, zoom: clampZoom($('#stFs', el).value), pageSize: +$('#stPage', el).value });
         saveSettings(); applyLook(); renderStatus(); renderNavShell(); if (!S.proj) renderApp();
         if (p) {
           const np = { srcLang: $('#stSrc', el).value, tgtLang: $('#stTgt', el).value, style: $('#stStyle', el).value, glossary: $('#stGloss', el).value };
@@ -2907,6 +2929,7 @@ function renderTop(){
     <span class="legend"><span><i style="background:var(--teal)"></i>${T('확정')}</span><span><i style="background:var(--blue)"></i>${T('수정')} ${fmt(c[2])}</span><span><i style="background:var(--amber)"></i>AI ${fmt(c[1])}</span><span><i style="background:var(--line2)"></i>${T('미번역')} ${fmt(c[0])}</span></span></div>`;
   const r = S.runInfo;
   $('#tb').innerHTML = `
+    <button class="btn ghost zbtn" id="btnZoom" data-act="zoomMenu" title="${T('글자 크기 (Ctrl + 마우스 휠 · Ctrl + / Ctrl − / Ctrl 0)')}"><span class="za">가<small>A</small></span><span id="zoomVal">${clampZoom(settings.zoom)}%</span></button>
     <button class="btn ghost icon" id="btnUndo" data-act="undo" title="${T('되돌리기 (Ctrl+Z)')}" ${H.undo.length ? '' : 'disabled'}>${ic('back')}</button>
     <button class="btn ghost icon" id="btnRedo" data-act="redo" title="${T('다시 실행 (Ctrl+Y · Ctrl+Shift+Z)')}" ${H.redo.length ? '' : 'disabled'}>${ic('fwd')}</button>
     <span class="sep"></span>
@@ -3034,7 +3057,7 @@ function renderStatus(){
     <button data-act="keys">${ic('keyboard')}${T('단축키')}</button>`;
 }
 function showKeys(){
-  const rows = [[T('다음 문장으로 (번역 입력 중)'),'Enter / Tab'],[T('이전 문장으로'),'Shift Tab'],[T('번역 안에서 줄바꿈'),'Shift Enter'],[T('확정하고 다음 문장'),'Ctrl Enter'],[T('다음 / 이전 문장'),'Alt ↓ / Alt ↑'],[T('다음 미확정 문장으로'),'Ctrl J'],[T('이 문장 AI 재번역'),'Alt R'],[T('AI 초벌로 되돌리기'),'Alt Z'],[T('다음 문장과 합치기'),'Alt M'],[T('문장 삭제'),'Alt Delete'],[T('되돌리기 / 다시 실행'),'Ctrl Z / Ctrl Y'],[T('이전 / 다음 페이지'),'Alt PgUp / Alt PgDn'],[T('지금 저장 / .duet 사본 내보내기'),'Ctrl S / Ctrl Shift S'],[T('새 번역'),'Ctrl N'],[T('사이드바 / 페이지 패널'),'Ctrl B / Ctrl \\'],[T('열기 · 가져오기'),'Ctrl O'],[T('검색'),'Ctrl F'],[T('내보내기'),'Ctrl E']];
+  const rows = [[T('다음 문장으로 (번역 입력 중)'),'Enter / Tab'],[T('이전 문장으로'),'Shift Tab'],[T('번역 안에서 줄바꿈'),'Shift Enter'],[T('확정하고 다음 문장'),'Ctrl Enter'],[T('다음 / 이전 문장'),'Alt ↓ / Alt ↑'],[T('다음 미확정 문장으로'),'Ctrl J'],[T('이 문장 AI 재번역'),'Alt R'],[T('AI 초벌로 되돌리기'),'Alt Z'],[T('다음 문장과 합치기'),'Alt M'],[T('문장 삭제'),'Alt Delete'],[T('되돌리기 / 다시 실행'),'Ctrl Z / Ctrl Y'],[T('글자 크게 / 작게 / 기본'),'Ctrl + / Ctrl − / Ctrl 0'],[T('이전 / 다음 페이지'),'Alt PgUp / Alt PgDn'],[T('지금 저장 / .duet 사본 내보내기'),'Ctrl S / Ctrl Shift S'],[T('새 번역'),'Ctrl N'],[T('사이드바 / 페이지 패널'),'Ctrl B / Ctrl \\'],[T('열기 · 가져오기'),'Ctrl O'],[T('검색'),'Ctrl F'],[T('내보내기'),'Ctrl E']];
   modal({ title:T('단축키'), body:`<table class="kbd-table">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b.split(' / ').map(k => k.split(' ').map(x => `<kbd>${x}</kbd>`).join(' ')).join(' / ')}</td></tr>`).join('')}</table>` });
 }
 
@@ -3062,6 +3085,7 @@ const ACT = {
   del: b => deleteSeg(+b.dataset.i),
   resumeRun: () => resumeRun(),
   installUpdate: () => installUpdate(),
+  zoomMenu: b => zoomMenu(b),
   updatePage: () => S.update?.url && Native?.openExternal(S.update.url),
   ruby: () => toggleRuby(),
   prev: () => { if (S.page > 0) { S.page--; renderPage(); renderSide(); } },
@@ -3103,6 +3127,11 @@ const renderStatusSoon = debounce(renderStatus, 250);
 $('#filePick').addEventListener('change', e => { const f = e.target.files[0]; if (f) handleFile(f); e.target.value = ''; });
 
 document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && S.proj && $('#col')) {
+    const zk = e.code === 'Equal' || e.code === 'NumpadAdd' || e.key === '+' || e.key === '=' ? 1
+      : e.code === 'Minus' || e.code === 'NumpadSubtract' || e.key === '-' ? -1 : (e.code === 'Digit0' || e.code === 'Numpad0' || e.key === '0') ? 0 : null;
+    if (zk !== null) { e.preventDefault(); setZoom(zk === 0 ? 100 : clampZoom(settings.zoom) + zk * ZOOM_STEP); return; }
+  }
   const k = e.key, ctrl = e.ctrlKey || e.metaKey;
   if (document.querySelector('.scrim')) return;
   if (ctrl && k.toLowerCase() === 's') { e.preventDefault(); if (S.proj) e.shiftKey ? exportDuetCopy(null) : saveProject(); return; }
@@ -3253,6 +3282,67 @@ function renderUpdateBox(){
     : st === 'available' ? `${T('다운로드 페이지 열기')} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
     : `${ic('refresh')}${T('업데이트 확인')}${ver}`;
 }
+// 배율 바꾸기: 지금 보고 있던 문장이 화면에서 같은 자리에 오도록 스크롤을 맞춘다
+let zoomSaveT = 0;
+function setZoom(v){
+  const z = clampZoom(v), prev = clampZoom(settings.zoom);
+  if (z === prev) { flashZoom(); return; }
+  const ed = $('#edit'), top = ed?.getBoundingClientRect().top ?? 0;
+  const ref = ed && [...ed.querySelectorAll('.card')].find(c => c.getBoundingClientRect().bottom > top + 40);
+  const off = ref ? ref.getBoundingClientRect().top - top : 0;
+  settings.zoom = z; applyLook();
+  document.querySelectorAll('#col .tr').forEach(grow);            // 줄바꿈 위치가 바뀌므로 번역칸 높이 다시 맞추기
+  if (ref && document.body.contains(ref)) ed.scrollTop += ref.getBoundingClientRect().top - top - off;
+  clearTimeout(zoomSaveT); zoomSaveT = setTimeout(saveSettings, 400);   // 휠로 연속해서 바꿀 때는 마지막 값만 저장
+  flashZoom(); syncZoomPop();
+}
+function flashZoom(){
+  const v = $('#zoomVal'); if (v) v.textContent = clampZoom(settings.zoom) + '%';
+  const b = $('#btnZoom'); if (b) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
+}
+// 글자 크기 창: − [숫자 입력] + / 70~200% 중 바로 고르기 / 기본(100%)
+function zoomMenu(anchor){
+  if (document.querySelector('.zpop')) { document.querySelector('.zpop').remove(); return; }
+  document.querySelector('.pop')?.remove();
+  const m = document.createElement('div'); m.className = 'pop zpop';
+  m.innerHTML = `<div class="zrow"><button class="btn line" data-z="-" title="${T('작게')} (Ctrl −)">−</button>
+      <input class="inp" id="zIn" type="number" min="${ZOOM_MIN}" max="${ZOOM_MAX}" step="${ZOOM_STEP}" inputmode="numeric"><span style="font-size:13px;color:var(--ink3)">%</span>
+      <button class="btn line" data-z="+" title="${T('크게')} (Ctrl +)">+</button></div>
+    <div class="zgrid">${ZOOM_PRESETS.map(v => `<button data-zv="${v}" class="${v === 100 ? 'def' : ''}">${v}</button>`).join('')}</div>
+    <div class="zhint">${T('문장 상자와 글자가 함께 커집니다. 기본 100% (•) · Ctrl + 마우스 휠로도 조절')}</div>`;
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px';
+  m.style.top = Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8) + 'px';
+  syncZoomPop();
+  const inp = $('#zIn', m);
+  const commitInput = () => { if (inp.value !== '') setZoom(inp.value); syncZoomPop(true); };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commitInput(); inp.select(); } else if (e.key === 'Escape') { e.preventDefault(); m.remove(); } });
+  inp.addEventListener('change', commitInput);
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.z) setZoom(clampZoom(settings.zoom) + (b.dataset.z === '+' ? ZOOM_STEP : -ZOOM_STEP));
+    else if (b.dataset.zv) setZoom(+b.dataset.zv);
+  });
+  setTimeout(() => { inp.focus(); inp.select(); document.addEventListener('mousedown', function h(ev){ if (!m.contains(ev.target) && !ev.target.closest('#btnZoom')) { m.remove(); document.removeEventListener('mousedown', h); } }); }, 0);
+}
+function syncZoomPop(force){
+  const m = document.querySelector('.zpop'); if (!m) return;
+  const z = clampZoom(settings.zoom), inp = $('#zIn', m);
+  if (inp && (force || document.activeElement !== inp)) inp.value = z;
+  m.querySelectorAll('[data-zv]').forEach(b => b.classList.toggle('on', +b.dataset.zv === z));
+  m.querySelector('[data-z="-"]').disabled = z <= ZOOM_MIN; m.querySelector('[data-z="+"]').disabled = z >= ZOOM_MAX;
+}
+// Ctrl + 마우스 휠(터치패드 핀치 포함): 10%씩. 작은 휠 움직임은 모아서 한 칸으로
+let zoomWheelAcc = 0;
+window.addEventListener('wheel', e => {
+  if (!e.ctrlKey || !S.proj || !$('#col')) return;
+  e.preventDefault();
+  zoomWheelAcc += e.deltaY;
+  if (Math.abs(zoomWheelAcc) < 40 && e.deltaMode === 0) return;
+  setZoom(clampZoom(settings.zoom) + (zoomWheelAcc < 0 ? ZOOM_STEP : -ZOOM_STEP));
+  zoomWheelAcc = 0;
+}, { passive:false });
 async function installUpdate(){
   if (!Native?.installUpdate) return;
   if (S.running && !(await confirmBox(T('AI 번역 진행 중'), T('번역이 진행 중입니다. 지금까지의 결과를 저장하고 업데이트할까요? 다시 켠 뒤 ‘이어서 번역’으로 계속할 수 있습니다.'), T('저장하고 업데이트')))) return;
