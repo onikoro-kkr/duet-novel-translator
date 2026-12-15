@@ -374,6 +374,7 @@ body.dragging::after{content:attr(data-drop-text);position:fixed;inset:12px;bord
 <script src="locales/ru.js" onerror="this.remove()"></script>
 <script src="locales/vi.js" onerror="this.remove()"></script>
 <script src="locales/id.js" onerror="this.remove()"></script>
+<script src="ocr.js" onerror="this.remove()"></script>
 <script type="module">
 /* =====================================================================
    Duet — AI 초벌 + 사람 교정 소설 번역 작업실
@@ -2822,6 +2823,7 @@ function navHTML(){
     <label class="nav-search">${ic('search')}<input id="libQ" placeholder="${T('번역 기록 검색')}" value="${esc(S.libQuery)}" spellcheck="false"></label>
     <div class="nav-list" id="navList"></div>
     <div class="nav-foot">
+      ${window.DuetOCR ? `<button class="nav-item" data-act="ocr">${ic('text')}<span class="grow">${esc(DuetOCR.label(UI_LANG))}<small>${esc(DuetOCR.hint(UI_LANG))}</small></span></button>` : ''}
       <button class="nav-item" data-act="chooseDir" title="${esc(Lib.label())}">${ic('folder')}<span class="grow">${T('저장 폴더')}<small>${esc(shortPath(Lib.label()))}</small></span></button>
       <div class="nav-row"><button class="nav-item" data-act="settings">${ic('settings')}<span class="grow">${T('설정')}<small>${esc(aiLabel())}</small></span></button><button class="btn ghost icon" data-act="uiLang" title="Language · ${T('화면 언어')}">${ic('globe')}</button><button class="btn ghost icon" data-act="theme" title="${T('테마 전환')}">${ic(settings.theme === 'dark' ? 'sun' : 'moon')}</button></div>
     </div>
@@ -3061,9 +3063,16 @@ function showKeys(){
   modal({ title:T('단축키'), body:`<table class="kbd-table">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b.split(' / ').map(k => k.split(' ').map(x => `<kbd>${x}</kbd>`).join(' ')).join(' / ')}</td></tr>`).join('')}</table>` });
 }
 
+// 추가 기능(스캔본·만화 뷰어 — app/ocr.js, ocr-manga.js, ocr-viewer.js)에 넘겨주는 앱 도구
+window.DuetOCR?.init({ modal, toast, esc, fmt, loadPdfjs, pdfAsset: vendorURL, settings, saveSettings, LANGS, UI_LANG, Native, state: () => S, focusSeg, commit,
+  translate: idx => runTranslate(idx), retranslate: idx => runTranslate(idx, T('재번역')), stop: () => stopTranslate(true), touch: () => { S.dirty = true; persist(); },
+  home: () => goHome(), render: () => renderApp(), openLib: id => openLibEntry(id),
+  createProject: async (o, extend) => { await flushSave(); if (S.running) stopTranslate(); const p = newProject(o); extend?.(p); loadProject(p); S.dirty = true; await persist(); return p; } });
+
 // ---------- Events ----------
 const ACT = {
   open: () => openAny(),
+  ocr: () => window.DuetOCR?.open(),
   home: () => goHome(),
   openLib: b => openLibEntry(b.dataset.id),
   libMenu: (b, e) => { e.stopPropagation(); libMenu(b); },
