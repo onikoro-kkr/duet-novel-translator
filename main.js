@@ -56,21 +56,38 @@ app.whenReady().then(() => {
 // 설치판: 새 버전을 백그라운드에서 받아 두고, 사용자가 ‘다시 시작’을 누르거나 앱을 끌 때 설치
 // 포터블판: 스스로 바꿀 수 없으므로 새 버전이 있다는 알림만 보낸다
 const RELEASES_URL = 'https://github.com/onikoro-kkr/duet-translator/releases/latest';
-let updater = null;
-const sendUpdate = info => { if (win && !win.isDestroyed()) win.webContents.send('update-status', info); };
+let updater = null, updState = null;
+const portable = !!process.env.PORTABLE_EXECUTABLE_FILE;
+const sendUpdate = info => { if (info.state !== 'error') updState = info; if (win && !win.isDestroyed()) win.webContents.send('update-status', info); };
+ipcMain.on('app-version', e => { e.returnValue = app.getVersion(); });
 function setupUpdater(){
   if (!app.isPackaged) return;                       // 개발 모드(npm start)에서는 확인하지 않는다
   try { updater = require('electron-updater').autoUpdater; } catch { return; }
-  const portable = !!process.env.PORTABLE_EXECUTABLE_FILE;
   updater.autoDownload = !portable;
   updater.autoInstallOnAppQuit = !portable;
   updater.on('update-available', i => sendUpdate({ state: portable ? 'available' : 'downloading', version: i.version, url: RELEASES_URL }));
+  updater.on('download-progress', p => sendUpdate({ state: 'downloading', version: updState?.version, percent: Math.round(p.percent || 0) }));
   updater.on('update-downloaded', i => sendUpdate({ state: 'ready', version: i.version }));
   updater.on('error', e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
   const check = () => updater.checkForUpdates().catch(e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
   setTimeout(check, 8000);
   setInterval(check, 4 * 3600e3);                    // 켜 둔 채로 오래 써도 하루 몇 번 확인
 }
+// 설정의 ‘업데이트 확인’: 지금 바로 확인해서 결과를 돌려준다
+// latest = 최신 버전 / downloading = 받는 중(설치판) / ready = 설치 준비됨 / available = 새 버전 있음(포터블) / dev = 개발 모드 / error
+ipcMain.handle('update-check', async () => {
+  const current = app.getVersion();
+  if (!updater) return { state: 'dev', current };
+  if (updState?.state === 'ready') return { ...updState, current };
+  try {
+    const r = await updater.checkForUpdates();
+    const v = r?.updateInfo?.version;
+    const newer = r && (r.isUpdateAvailable ?? (v && v !== current));
+    if (!newer) return { state: 'latest', current };
+    if (updState?.state === 'ready' && updState.version === v) return { ...updState, current };
+    return portable ? { state: 'available', version: v, url: RELEASES_URL, current } : { state: 'downloading', version: v, percent: updState?.percent || 0, current };
+  } catch (e) { return { state: 'error', message: String(e?.message || e), current }; }
+});
 // 렌더러가 작업을 저장한 뒤 호출: 바로 설치하고 앱을 다시 켠다
 ipcMain.handle('update-install', () => {
   if (!updater) return false;
