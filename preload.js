@@ -45,4 +45,6 @@ contextBridge.exposeInMainWorld('duetNative', {
   confirmClose: () => ipcRenderer.invoke('confirm-close'),
   onUpdateStatus: cb => ipcRenderer.on('update-status', (_e, info) => cb(info)),
   installUpdate: () => ipcRenderer.invoke('update-install'),
+  checkUpdate: () => ipcRenderer.invoke('update-check'),
+  version: (() => { try { return ipcRenderer.sendSync('app-version'); } catch { return ''; } })(),
 });
