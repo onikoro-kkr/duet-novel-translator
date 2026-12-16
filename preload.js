@@ -46,5 +46,12 @@ contextBridge.exposeInMainWorld('duetNative', {
   onUpdateStatus: cb => ipcRenderer.on('update-status', (_e, info) => cb(info)),
   installUpdate: () => ipcRenderer.invoke('update-install'),
   checkUpdate: () => ipcRenderer.invoke('update-check'),
+  downloadUpdate: () => ipcRenderer.invoke('update-download'),
+  updateState: () => ipcRenderer.invoke('update-state'),
+  getAutoUpdate: () => ipcRenderer.sendSync('update-auto-get'),
+  setAutoUpdate: on => ipcRenderer.invoke('update-auto-set', !!on),
+  setUpdateLabels: l => ipcRenderer.send('update-labels', l),
+  onUpdateInstallRequest: cb => ipcRenderer.on('update-install-request', () => cb()),
+  openReleases: () => ipcRenderer.invoke('open-releases'),
   version: (() => { try { return ipcRenderer.sendSync('app-version'); } catch { return ''; } })(),
 });

@@ -2195,9 +2195,14 @@ function openSettings(focusKey=false){
           <label class="fld"><span>${T('글자 크기')}</span><div class="range-row"><input type="range" id="stFs" min="${ZOOM_MIN}" max="${ZOOM_MAX}" step="${ZOOM_STEP}" value="${clampZoom(settings.zoom)}"><output>${clampZoom(settings.zoom)}</output><span style="font-size:12px;color:var(--ink3)">%</span></div></label>
           <label class="fld"><span>${T('페이지당 문장 수')}</span><select class="inp" id="stPage">${[20,40,60,100].map(n => `<option ${n==settings.pageSize?'selected':''}>${n}</option>`).join('')}</select></label>
         </div>
-      </div>`,
+      </div>${Native ? updSecHTML() : ''}`,
     foot:`<button class="btn line" id="stTest" ${Native ? '' : 'style="margin-right:auto"'}>${ic('spark')}${T('연결 테스트')}</button>${Native ? `<button class="btn line" id="upCheck" style="margin-right:auto"></button>` : ''}<button class="btn line" data-close>${T('닫기')}</button><button class="btn primary" id="stSave">${ic('check')}${T('적용')}</button>`,
     onMount:(el, close) => {
+      const au = $('#stAutoUpd', el);
+      if (au) au.onchange = async () => {
+        const on = await Native.setAutoUpdate(au.checked);
+        toast(on ? T('자동 업데이트를 켰습니다. 켤 때와 켜 둔 동안 새 버전을 확인합니다.') : T('자동 업데이트를 껐습니다. ‘업데이트 확인’을 누를 때만 확인합니다.'), 'ok');
+      };
       const uc = $('#upCheck', el);
       if (uc) {
         S.updCheck = null; renderUpdateBox();
@@ -2205,7 +2210,7 @@ function openSettings(focusKey=false){
           e.preventDefault();
           const st = S.updCheck?.state || S.update?.state;
           if (st === 'ready') return installUpdate();
-          if (st === 'available') return S.update?.url && Native.openExternal(S.update.url);
+          if (st === 'available') return updatePageAct();
           S.updCheck = { state: 'checking' }; renderUpdateBox();
           let r;
           try { r = await Native.checkUpdate(); } catch (err) { r = { state: 'error', message: err.message }; }
@@ -2214,7 +2219,7 @@ function openSettings(focusKey=false){
           if (r.state === 'latest') toast(`${T('최신 버전입니다.')} (v${esc(r.current || APP_VERSION)})`, 'ok');
           else if (r.state === 'downloading') toast(`${T('새 버전')} <b>v${esc(r.version)}</b> ${T('받는 중…')}`, 'ok');
           else if (r.state === 'ready') toast(`${T('새 버전')} <b>v${esc(r.version)}</b> ${T('설치 준비 완료')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('지금 업데이트')}</button>`, 'ok', 15000);
-          else if (r.state === 'available') toast(`${T('새 버전')} <b>v${esc(r.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 15000);
+          else if (r.state === 'available') toast(`${T('새 버전')} <b>v${esc(r.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${r.portable ? T('다운로드 페이지 열기') : T('업데이트')}</button>`, 'ok', 15000);
           else if (r.state === 'dev') toast(T('개발 모드에서는 업데이트를 확인하지 않습니다.'));
           else toast(T('업데이트 확인 실패: ') + esc(String(r.message || '').slice(0, 120)), 'err', 6000);
           if (r.state === 'latest' || r.state === 'error' || r.state === 'dev') setTimeout(() => { if (S.updCheck === r) { S.updCheck = null; renderUpdateBox(); } }, 4000);
@@ -3086,7 +3091,7 @@ const ACT = {
   resumeRun: () => resumeRun(),
   installUpdate: () => installUpdate(),
   zoomMenu: b => zoomMenu(b),
-  updatePage: () => S.update?.url && Native?.openExternal(S.update.url),
+  updatePage: () => updatePageAct(),
   ruby: () => toggleRuby(),
   prev: () => { if (S.page > 0) { S.page--; renderPage(); renderSide(); } },
   next: () => { if (S.page < pageCount() - 1) { S.page++; renderPage(); renderSide(); } },
@@ -3252,19 +3257,25 @@ if (Native) {
   });
   Native.onOpenPath(p => openPath(p));
   // 자동 업데이트: 새 버전을 받아 두면 알리고, 누르면 저장한 뒤 다시 시작해 설치 (안 누르면 앱을 끌 때 설치)
+  // 자동 업데이트: 알림 창은 메인 프로세스(update.js)가 띄운다. 여기서는 버튼·표시만 바꾼다
   Native.onUpdateStatus?.(u => {
     if (u.state === 'error') { addLog('warn', T('업데이트 확인 실패: ') + u.message); if (S.update?.state === 'downloading') { S.update = null; renderUpdateBox(); } return; }
-    if (u.state === 'downloading') {
-      if (S.update?.state !== 'downloading') addLog('info', `${T('새 버전을 받는 중:')} ${u.version}`);
-      S.update = u; renderUpdateBox(); return;
-    }
-    S.updCheck = null;
-    const first = S.update?.state !== u.state || S.update?.version !== u.version;
-    S.update = u; renderStatus(); renderUpdateBox();
-    if (!first) return;
-    if (u.state === 'ready') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 준비되었습니다.')} <button data-act="installUpdate" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다시 시작해서 업데이트')}</button>`, 'ok', 20000);
-    else if (u.state === 'available') toast(`${T('새 버전')} <b>${esc(u.version)}</b>${T('이 나왔습니다.')} <button data-act="updatePage" style="text-decoration:underline;margin-left:6px;color:inherit">${T('다운로드 페이지 열기')}</button>`, 'ok', 20000);
+    if (u.state === 'downloading' && S.update?.state !== 'downloading') addLog('info', `${T('새 버전을 받는 중:')} ${u.version}`);
+    S.updCheck = null; S.update = u; renderStatus(); renderUpdateBox();
   });
+  // 알림 창의 ‘지금 업데이트’·자동 다시 시작, 또는 ‘업데이트’를 눌러 다 받았을 때: 저장하고 설치
+  Native.onUpdateInstallRequest?.(() => installUpdate());
+  Native.setUpdateLabels?.({
+    foundTitle: T('업데이트가 있습니다'),
+    startupBody: T('새 버전 v{v}이(가) 나와서 지금 업데이트합니다. 다 받으면 프로그램이 다시 켜집니다.'),
+    startupReady: T('다 받았습니다. {n}초 뒤 다시 시작해서 업데이트합니다.'),
+    periodicTitle: T('새 업데이트가 나왔습니다'),
+    periodicBody: T('새 버전 v{v}을(를) 받아 두었습니다. 업데이트하세요. 지금 하지 않으면 프로그램을 끌 때 설치됩니다.'),
+    portableBody: T('새 버전 v{v}이(가) 나왔습니다. 포터블판은 다운로드 페이지에서 새 파일을 받아 바꿔 주세요.'),
+    downloading: T('받는 중… {p}%'), updateNow: T('지금 업데이트'), restartNow: T('지금 다시 시작'), later: T('나중에'), openPage: T('다운로드 페이지 열기'),
+  });
+  Native.updateState?.().then(u => { if (['ready', 'available', 'downloading'].includes(u?.state)) { S.update = u; renderStatus(); renderUpdateBox(); } });
+
 }
 // 설정 창 아래쪽 ‘업데이트 확인’ 버튼: 상태에 따라 글자와 동작이 바뀐다
 // (평소 = 확인 + 지금 버전 / 확인 중 / 받는 중 n% / 준비됨 → 누르면 업데이트 / 포터블 새 버전 → 누르면 다운로드 페이지)
@@ -3279,7 +3290,7 @@ function renderUpdateBox(){
     : st === 'latest' ? `✓ ${T('최신 버전입니다.')}${ver}`
     : st === 'downloading' ? `${ic('refresh')}v${esc(u.version || '')} ${T('받는 중…')}${u.percent ? ` ${u.percent}%` : ''}`
     : st === 'ready' ? `${ic('check')}${T('지금 업데이트')} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
-    : st === 'available' ? `${T('다운로드 페이지 열기')} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
+    : st === 'available' ? `${u.portable ? T('다운로드 페이지 열기') : `${ic('check')}${T('업데이트')}`} <small style="opacity:.8;margin-left:4px">v${esc(u.version)}</small>`
     : `${ic('refresh')}${T('업데이트 확인')}${ver}`;
 }
 // 배율 바꾸기: 지금 보고 있던 문장이 화면에서 같은 자리에 오도록 스크롤을 맞춘다
@@ -3343,6 +3354,22 @@ window.addEventListener('wheel', e => {
   setZoom(clampZoom(settings.zoom) + (zoomWheelAcc < 0 ? ZOOM_STEP : -ZOOM_STEP));
   zoomWheelAcc = 0;
 }, { passive:false });
+// 새 버전 있음(아직 안 받음): 설치판은 받아서 바로 설치, 포터블판은 다운로드 페이지
+function updatePageAct(){
+  if (!Native) return;
+  if (S.update && !S.update.portable && Native.downloadUpdate) {
+    S.update = { ...S.update, state: 'downloading', percent: 0 }; renderStatus(); renderUpdateBox();
+    return Native.downloadUpdate();
+  }
+  return S.update?.url ? Native.openExternal(S.update.url) : Native.openReleases?.();
+}
+// 설정 창의 ‘업데이트’ 칸
+function updSecHTML(){
+  const on = Native.getAutoUpdate ? Native.getAutoUpdate() : true;
+  return `<div class="sec"><div class="sec-t">${T('업데이트')}</div>
+    <label class="chk"><input type="checkbox" id="stAutoUpd" ${on ? 'checked' : ''}> ${T('자동 업데이트')}</label>
+    <small style="display:block;margin-top:4px;color:var(--ink3)">${T('켜 두면 프로그램을 켤 때 새 버전을 확인해 바로 업데이트하고, 켜 둔 동안에도 주기적으로 확인해 알려 줍니다. 끄면 아래 ‘업데이트 확인’을 누를 때만 확인하고, ‘업데이트’를 눌러야 설치합니다.')}</small></div>`;
+}
 async function installUpdate(){
   if (!Native?.installUpdate) return;
   if (S.running && !(await confirmBox(T('AI 번역 진행 중'), T('번역이 진행 중입니다. 지금까지의 결과를 저장하고 업데이트할까요? 다시 켠 뒤 ‘이어서 번역’으로 계속할 수 있습니다.'), T('저장하고 업데이트')))) return;
