@@ -1,3 +1,13 @@
+**Nyan☆Signal Studio**에서 만든 Windows 프로그램 가운데 **Duet 소설 번역**의 저장소입니다. 세 프로그램은 서로 다른 별개의 프로그램으로, 저장소·설치 파일·업데이트가 모두 따로입니다.
+
+| 프로그램 | 하는 일 | 저장소 |
+|---|---|---|
+| **Duet 소설 번역** | AI 초벌 번역 + 사람 교정, TXT·EPUB 내보내기 | **이 저장소** (아래 설명) |
+| **Duet 만화 번역** (Comic Translator) | 만화 그림·스캔 PDF 글자 인식(오프라인) → 원본 옆에서 AI 번역 | [onikoro-kkr/duet-comic-translator](https://github.com/onikoro-kkr/duet-comic-translator) |
+| **Duet 만화 리더** (Comic Reader) | ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축 풀지 않고 바로 보기 | [onikoro-kkr/duet-comic-reader](https://github.com/onikoro-kkr/duet-comic-reader) |
+
+---
+
 # Duet — 소설 번역 작업실
 
 AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠 AI가 먼저 번역하고, 원문과 나란히 보며 다듬어 TXT·EPUB으로 내보내는 Windows 데스크톱 앱입니다.
@@ -42,3 +52,4 @@ npm run release  # 빌드 + GitHub Releases에 초안(draft)으로 업로드 (GH
 3. 앱은 **공개(Publish)된 최신 릴리스의 `latest.yml`**을 보고 새 버전을 찾습니다. 이 파일이 없거나 릴리스가 초안이면 업데이트되지 않습니다.
 - 화면 문구 번역: `locales-src/keys.json`(한국어 원문) + `locales-src/<언어>.tsv` → `node scripts/build-locales.js`
 - API 키는 Windows 계정 단위로 암호화되어 `%APPDATA%\Duet\settings.json`에 저장됩니다.
+

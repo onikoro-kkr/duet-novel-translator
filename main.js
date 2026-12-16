@@ -1,5 +1,7 @@
 // Duet — Electron 메인 프로세스
-const { app, BrowserWindow, ipcMain, dialog, net, shell, Menu, safeStorage } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, net, shell, Menu, safeStorage, clipboard } = require('electron');
+// 외부 접속 차단: 업데이트 확인, 사용자가 시킨 AI 번역 요청 말고는 인터넷에 나가지 않는다 (netguard.js)
+const guard = require('./netguard')({ extra: [] });
 const path = require('path');
 const fs = require('fs/promises');
 
@@ -52,49 +54,11 @@ app.whenReady().then(() => {
   setupUpdater();
 });
 
-// ---- 자동 업데이트 (GitHub Releases) ----
-// 설치판: 새 버전을 백그라운드에서 받아 두고, 사용자가 ‘다시 시작’을 누르거나 앱을 끌 때 설치
-// 포터블판: 스스로 바꿀 수 없으므로 새 버전이 있다는 알림만 보낸다
+// ---- 자동 업데이트 (GitHub Releases): update.js — 세 프로그램 공통 ----
 const RELEASES_URL = 'https://github.com/onikoro-kkr/duet-translator/releases/latest';
-let updater = null, updState = null;
-const portable = !!process.env.PORTABLE_EXECUTABLE_FILE;
-const sendUpdate = info => { if (info.state !== 'error') updState = info; if (win && !win.isDestroyed()) win.webContents.send('update-status', info); };
-ipcMain.on('app-version', e => { e.returnValue = app.getVersion(); });
 function setupUpdater(){
-  if (!app.isPackaged) return;                       // 개발 모드(npm start)에서는 확인하지 않는다
-  try { updater = require('electron-updater').autoUpdater; } catch { return; }
-  updater.autoDownload = !portable;
-  updater.autoInstallOnAppQuit = !portable;
-  updater.on('update-available', i => sendUpdate({ state: portable ? 'available' : 'downloading', version: i.version, url: RELEASES_URL }));
-  updater.on('download-progress', p => sendUpdate({ state: 'downloading', version: updState?.version, percent: Math.round(p.percent || 0) }));
-  updater.on('update-downloaded', i => sendUpdate({ state: 'ready', version: i.version }));
-  updater.on('error', e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
-  const check = () => updater.checkForUpdates().catch(e => sendUpdate({ state: 'error', message: String(e?.message || e) }));
-  setTimeout(check, 8000);
-  setInterval(check, 4 * 3600e3);                    // 켜 둔 채로 오래 써도 하루 몇 번 확인
+  require('./update')({ releasesUrl: RELEASES_URL, getWin: () => win, beforeInstall: () => { canClose = true; }, theme: { accent: '#b5502b' } });
 }
-// 설정의 ‘업데이트 확인’: 지금 바로 확인해서 결과를 돌려준다
-// latest = 최신 버전 / downloading = 받는 중(설치판) / ready = 설치 준비됨 / available = 새 버전 있음(포터블) / dev = 개발 모드 / error
-ipcMain.handle('update-check', async () => {
-  const current = app.getVersion();
-  if (!updater) return { state: 'dev', current };
-  if (updState?.state === 'ready') return { ...updState, current };
-  try {
-    const r = await updater.checkForUpdates();
-    const v = r?.updateInfo?.version;
-    const newer = r && (r.isUpdateAvailable ?? (v && v !== current));
-    if (!newer) return { state: 'latest', current };
-    if (updState?.state === 'ready' && updState.version === v) return { ...updState, current };
-    return portable ? { state: 'available', version: v, url: RELEASES_URL, current } : { state: 'downloading', version: v, percent: updState?.percent || 0, current };
-  } catch (e) { return { state: 'error', message: String(e?.message || e), current }; }
-});
-// 렌더러가 작업을 저장한 뒤 호출: 바로 설치하고 앱을 다시 켠다
-ipcMain.handle('update-install', () => {
-  if (!updater) return false;
-  canClose = true;
-  setImmediate(() => updater.quitAndInstall(true, true));
-  return true;
-});
 app.on('window-all-closed', () => app.quit());
 
 // ---- 파일 ----
@@ -117,6 +81,9 @@ ipcMain.handle('open-file', async () => {
   return readAsPayload(r.filePaths[0]);
 });
 ipcMain.handle('read-path', async (_e, p) => readAsPayload(p));
+// 복사해서 번역: 지시문+원문을 클립보드에 넣고, 채팅 AI의 답을 클립보드에서 읽는다 (사용자가 버튼을 누를 때만)
+ipcMain.handle('clip-write', (_e, t) => { clipboard.writeText(String(t ?? '')); return true; });
+ipcMain.handle('clip-read', () => clipboard.readText());
 ipcMain.handle('pending-open', () => { const p = pendingOpen; pendingOpen = null; return p; });
 ipcMain.handle('save-file', async (_e, { path: p, suggestedName, kind, data }) => {
   let target = p;
@@ -221,6 +188,7 @@ ipcMain.handle('settings-save', (_e, json) => {
 // ---- 네트워크: 렌더러의 CORS 제약 없이 AI API 호출 ----
 ipcMain.handle('net-fetch', async (_e, id, url, init) => {
   if (!/^https?:\/\//i.test(url)) return { error: L.badUrl };
+  guard.allowOnce(url);                              // 사용자가 시킨 AI 요청: 이 주소만 잠깐 연다
   const ctrl = new AbortController(); controllers.set(id, ctrl);
   try {
     const res = await net.fetch(url, { method: init.method || 'GET', headers: init.headers || {}, body: init.body ?? undefined, signal: ctrl.signal });
@@ -234,6 +202,7 @@ ipcMain.handle('net-fetch', async (_e, id, url, init) => {
 // 스트리밍: 응답 머리(상태·헤더)를 먼저 돌려주고, 본문은 받는 대로 조각(net-chunk)으로 보낸다
 ipcMain.handle('net-fetch-stream', async (e, id, url, init) => {
   if (!/^https?:\/\//i.test(url)) return { error: L.badUrl };
+  guard.allowOnce(url);                              // 사용자가 시킨 AI 요청: 이 주소만 잠깐 연다
   const ctrl = new AbortController(); controllers.set(id, ctrl);
   const wc = e.sender;
   let res;

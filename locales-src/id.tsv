@@ -481,3 +481,49 @@
 480	Lebih besar
 481	Kotak kalimat dan teks membesar bersama. Bawaan 100% (•) · juga Ctrl + roda mouse
 482	Teks lebih besar / kecil / bawaan
+483	Pembaruan otomatis
+484	Jika aktif, aplikasi memeriksa versi baru setiap kali dibuka dan langsung memperbarui, serta terus memeriksa selama terbuka. Jika nonaktif, pemeriksaan hanya saat Anda menekan “Periksa pembaruan” dan pemasangan hanya saat Anda menekan “Perbarui”.
+485	Pembaruan otomatis aktif. Diperiksa saat dibuka dan selama aplikasi berjalan.
+486	Pembaruan otomatis nonaktif. Hanya diperiksa saat menekan “Periksa pembaruan”.
+487	Ada pembaruan
+488	Versi v{v} sudah rilis, aplikasi sedang diperbarui. Aplikasi akan dimulai ulang setelah unduhan selesai.
+489	Unduhan selesai. Memulai ulang untuk memperbarui dalam {n} dtk.
+490	Ada pembaruan baru
+491	Versi v{v} sudah diunduh. Silakan perbarui. Jika tidak sekarang, akan dipasang saat aplikasi ditutup.
+492	Versi v{v} sudah rilis. Untuk versi portabel, unduh file baru dari halaman unduhan lalu ganti.
+493	Mengunduh… {p}%
+494	Mulai ulang sekarang
+495	Nanti
+496	Jumlah kalimat tidak cocok
+497	Balasan tidak dapat dibaca. Tempel seluruh blok kode JSON dari AI.
+498	Terjemahkan dengan salin
+499	Kalimat belum diterjemahkan di halaman ini
+500	Semua kalimat belum diterjemahkan
+501	Seluruh halaman (timpa terjemahan)
+502	Bagian sebelumnya
+503	Bagian berikutnya
+504	Menyalin instruksi dan teks asli sekaligus. Tempel ke AI obrolan (Gemini, Claude, ChatGPT…).
+505	Setelah menyalin balasan AI, tekan untuk mengisi terjemahan.
+506	Tempel
+507	Lainnya
+508	Hingga
+509	Teks yang disalin
+510	Balasan AI (bisa juga ditempel di sini)
+511	Isi dari teks ini
+512	Bagian
+513	Periksa teks yang ditempel di bawah.
+514	 kalimat terisi. Periksa, lalu salin bagian berikutnya.
+515	 kalimat terisi. Periksa di kotak terjemahan.
+516	Tersalin. Tempel ke AI, salin balasannya, lalu tekan ② Tempel.
+517	Gagal menyalin. Salin sendiri teks di bawah.
+518	Papan klip tidak terbaca. Tempel langsung ke kotak di bawah.
+519	Papan klip kosong. Salin dulu balasan AI.
+520	Papan klip masih berisi instruksi yang disalin. Salin balasan AI lalu tekan lagi.
+521	Cara menerjemahkan
+522	Terjemahkan dengan API
+523	Masukkan kunci API di Pengaturan terlebih dahulu.
+524	Tanpa API: salin ke AI obrolan seperti Gemini, Claude, atau ChatGPT, lalu tempel balasannya kembali.
+525	Terjemahkan kalimat yang belum diterjemahkan di halaman ini dengan API
+526	Halaman via API
+527	Terjemahkan halaman ini dengan salin-tempel ke AI obrolan
+528	Halaman via salin

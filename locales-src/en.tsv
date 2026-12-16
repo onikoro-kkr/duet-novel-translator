@@ -481,3 +481,49 @@
 480	Larger
 481	Sentence boxes and text grow together. Default 100% (•) · also Ctrl + mouse wheel
 482	Text larger / smaller / default
+483	Automatic updates
+484	When on, the app checks for a new version each time it starts and updates right away, and keeps checking while it is open. When off, it checks only when you press “Check for updates”, and installs only when you press “Update”.
+485	Automatic updates on. New versions are checked at startup and while the app is open.
+486	Automatic updates off. Updates are checked only when you press “Check for updates”.
+487	Update available
+488	Version v{v} is out, so the app is updating now. It will restart when the download finishes.
+489	Download finished. Restarting to update in {n} s.
+490	A new update is out
+491	Version v{v} has been downloaded. Please update. If you don’t now, it will be installed when you close the app.
+492	Version v{v} is out. For the portable version, download the new file from the download page and replace it.
+493	Downloading… {p}%
+494	Restart now
+495	Later
+496	Sentence count does not match
+497	Could not read the reply. Paste the whole JSON code block the AI gave you.
+498	Copy & paste translation
+499	Untranslated sentences on this page
+500	All untranslated sentences
+501	Whole page (overwrite existing translations)
+502	Previous batch
+503	Next batch
+504	Copies the prompt and source text at once. Paste it into a chat AI (Gemini, Claude, ChatGPT…).
+505	After copying the chat AI's reply, press this to fill in the translations.
+506	Paste
+507	More
+508	Up to
+509	Text to be copied
+510	AI's reply (you can also paste it here)
+511	Fill in from this text
+512	Batch
+513	Check the pasted text below.
+514	 sentences filled in. Check them, then copy the next batch.
+515	 sentences filled in. Check them in the translation boxes.
+516	Copied. Paste it into the chat AI, copy its reply, then press ② Paste.
+517	Could not copy. Copy the text below yourself.
+518	Could not read the clipboard. Paste into the box below.
+519	The clipboard is empty. Copy the chat AI's reply first.
+520	The clipboard still holds the copied prompt. Copy the chat AI's reply, then press this.
+521	How to translate
+522	Translate with API
+523	Enter an API key in Settings first.
+524	Without an API: copy into a chat AI such as Gemini, Claude or ChatGPT, then paste its reply back.
+525	Translate this page's untranslated sentences with the API
+526	API-translate page
+527	Translate this page by copying and pasting into a chat AI
+528	Copy-translate page

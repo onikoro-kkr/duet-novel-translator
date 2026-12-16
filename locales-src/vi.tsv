@@ -481,3 +481,49 @@
 480	Lớn hơn
 481	Khung câu và chữ cùng lớn lên. Mặc định 100% (•) · có thể dùng Ctrl + con lăn chuột
 482	Chữ lớn hơn / nhỏ hơn / mặc định
+483	Tự động cập nhật
+484	Khi bật, ứng dụng kiểm tra phiên bản mới mỗi lần khởi động và cập nhật ngay, đồng thời kiểm tra định kỳ khi đang mở. Khi tắt, chỉ kiểm tra khi bạn nhấn “Kiểm tra cập nhật” và chỉ cài khi bạn nhấn “Cập nhật”.
+485	Đã bật tự động cập nhật. Kiểm tra khi khởi động và trong lúc dùng.
+486	Đã tắt tự động cập nhật. Chỉ kiểm tra khi nhấn “Kiểm tra cập nhật”.
+487	Có bản cập nhật
+488	Đã có phiên bản v{v}, ứng dụng đang cập nhật. Tải xong ứng dụng sẽ khởi động lại.
+489	Đã tải xong. Khởi động lại để cập nhật sau {n} giây.
+490	Có bản cập nhật mới
+491	Đã tải phiên bản v{v}. Hãy cập nhật. Nếu không cập nhật bây giờ, bản này sẽ được cài khi đóng ứng dụng.
+492	Đã có phiên bản v{v}. Với bản portable, hãy tải tệp mới từ trang tải về và thay thế.
+493	Đang tải… {p}%
+494	Khởi động lại ngay
+495	Để sau
+496	Số câu không khớp
+497	Không đọc được câu trả lời. Hãy dán toàn bộ khối mã JSON mà AI đưa ra.
+498	Dịch bằng sao chép
+499	Câu chưa dịch trong trang này
+500	Tất cả câu chưa dịch
+501	Cả trang (ghi đè bản dịch hiện có)
+502	Phần trước
+503	Phần sau
+504	Sao chép chỉ dẫn và nguyên văn cùng lúc. Dán vào AI trò chuyện (Gemini, Claude, ChatGPT…).
+505	Sau khi sao chép câu trả lời của AI, bấm để điền bản dịch.
+506	Dán
+507	Thêm
+508	Mỗi lần
+509	Nội dung được sao chép
+510	Câu trả lời của AI (cũng có thể dán vào đây)
+511	Điền từ nội dung này
+512	Phần
+513	Hãy kiểm tra nội dung đã dán bên dưới.
+514	 câu đã được điền. Kiểm tra rồi sao chép phần tiếp theo.
+515	 câu đã được điền. Hãy kiểm tra trong ô bản dịch.
+516	Đã sao chép. Dán vào AI, sao chép câu trả lời rồi bấm ② Dán.
+517	Không sao chép được. Hãy tự sao chép nội dung bên dưới.
+518	Không đọc được bộ nhớ tạm. Hãy dán trực tiếp vào ô bên dưới.
+519	Bộ nhớ tạm trống. Hãy sao chép câu trả lời của AI trước.
+520	Bộ nhớ tạm vẫn là chỉ dẫn vừa sao chép. Hãy sao chép câu trả lời của AI rồi bấm lại.
+521	Cách dịch
+522	Dịch bằng API
+523	Cần nhập khóa API trong Cài đặt trước.
+524	Không cần API: sao chép vào AI trò chuyện như Gemini, Claude, ChatGPT rồi dán câu trả lời trở lại.
+525	Dịch các câu chưa dịch của trang này bằng API
+526	Dịch trang bằng API
+527	Dịch trang này bằng cách sao chép vào AI trò chuyện
+528	Dịch trang bằng sao chép
