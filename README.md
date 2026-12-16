@@ -5,13 +5,13 @@
   </picture>
 </p>
 
-**Nyan☆Signal Studio**에서 만든 Windows 프로그램 세 가지가 이 저장소에 함께 들어 있습니다. 셋은 **서로 다른 별개의 프로그램**으로, 따로 설치하고 따로 실행합니다.
+**Nyan☆Signal Studio**에서 만든 Windows 프로그램 가운데 **Duet 소설 번역**의 저장소입니다. 세 프로그램은 서로 다른 별개의 프로그램으로, 저장소·설치 파일·업데이트가 모두 따로입니다.
 
-| 프로그램 | 하는 일 | 위치 |
+| 프로그램 | 하는 일 | 저장소 |
 |---|---|---|
-| **Duet** — 소설 번역 작업실 | AI 초벌 번역 + 사람 교정, TXT·EPUB 내보내기 | 저장소 최상위 (아래 설명) |
-| **Duet Comic Translator** — 만화·스캔본 번역 | 만화 그림·스캔 PDF 글자 인식(오프라인) → 원본 옆에서 AI 번역 | [`comic-translator/`](comic-translator/) · [설명서](comic-translator/README.md) |
-| **Duet Comic Reader** — 만화 리더 | ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축 풀지 않고 바로 보기 | [`comic-reader/`](comic-reader/) · [설명서](comic-reader/README.md) |
+| **Duet 소설 번역** | AI 초벌 번역 + 사람 교정, TXT·EPUB 내보내기 | **이 저장소** (아래 설명) |
+| **Duet 만화 번역** (Comic Translator) | 만화 그림·스캔 PDF 글자 인식(오프라인) → 원본 옆에서 AI 번역 | [onikoro-kkr/duet-comic-translator](https://github.com/onikoro-kkr/duet-comic-translator) |
+| **Duet 만화 리더** (Comic Reader) | ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축 풀지 않고 바로 보기 | [onikoro-kkr/duet-comic-reader](https://github.com/onikoro-kkr/duet-comic-reader) |
 
 ---
 
