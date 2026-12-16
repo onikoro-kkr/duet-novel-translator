@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/nyan-signal-studio-wide-white.svg">
-    <img src="branding/nyan-signal-studio-wide.svg" alt="Nyan☆Signal Studio" width="520">
-  </picture>
-</p>
-
 **Nyan☆Signal Studio**에서 만든 Windows 프로그램 가운데 **Duet 소설 번역**의 저장소입니다. 세 프로그램은 서로 다른 별개의 프로그램으로, 저장소·설치 파일·업데이트가 모두 따로입니다.
 
 | 프로그램 | 하는 일 | 저장소 |
@@ -60,6 +53,3 @@ npm run release  # 빌드 + GitHub Releases에 초안(draft)으로 업로드 (GH
 - 화면 문구 번역: `locales-src/keys.json`(한국어 원문) + `locales-src/<언어>.tsv` → `node scripts/build-locales.js`
 - API 키는 Windows 계정 단위로 암호화되어 `%APPDATA%\Duet\settings.json`에 저장됩니다.
 
----
-
-<p align="center"><img src="branding/nyan-signal-icon.svg" alt="" width="48"><br><sub>© 2026 Nyan☆Signal Studio</sub></p>

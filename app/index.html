@@ -81,10 +81,6 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .nav-item .grow{flex:1;min-width:0}
 .nav-item small{display:block;font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .nav-row{display:flex;align-items:center;gap:2px}
-.nav-foot .studio{padding:8px 10px 2px;opacity:.7}
-.nav-foot .studio img{height:30px;display:block}
-.nav-foot .studio-d,[data-theme=dark] .nav-foot .studio-l{display:none!important}
-[data-theme=dark] .nav-foot .studio-d{display:block!important}
 .pathbox{font-family:var(--mono);font-size:12.5px;padding:10px 12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);word-break:break-all}
 .save-state{font-size:11.5px;color:var(--ink3);white-space:nowrap;min-width:40px}
 .pop{position:fixed;z-index:90;min-width:210px;padding:5px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg);animation:pop .12s}
@@ -2828,7 +2824,6 @@ function navHTML(){
     <div class="nav-foot">
       <button class="nav-item" data-act="chooseDir" title="${esc(Lib.label())}">${ic('folder')}<span class="grow">${T('저장 폴더')}<small>${esc(shortPath(Lib.label()))}</small></span></button>
       <div class="nav-row"><button class="nav-item" data-act="settings">${ic('settings')}<span class="grow">${T('설정')}<small>${esc(aiLabel())}</small></span></button><button class="btn ghost icon" data-act="uiLang" title="Language · ${T('화면 언어')}">${ic('globe')}</button><button class="btn ghost icon" data-act="theme" title="${T('테마 전환')}">${ic(settings.theme === 'dark' ? 'sun' : 'moon')}</button></div>
-      <div class="studio" title="Nyan☆Signal Studio"><img class="studio-l" src="brand/nyan-signal-studio-wide.svg" alt="Nyan☆Signal Studio" draggable="false"><img class="studio-d" src="brand/nyan-signal-studio-wide-white.svg" alt="Nyan☆Signal Studio" draggable="false"></div>
     </div>
   </nav>`;
 }
