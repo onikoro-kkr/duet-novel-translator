@@ -494,3 +494,36 @@
 493	Descargando… {p}%
 494	Reiniciar ahora
 495	Más tarde
+496	El número de frases no coincide
+497	No se pudo leer la respuesta. Pega el bloque de código JSON completo que dio la IA.
+498	Traducir copiando
+499	Frases sin traducir de esta página
+500	Todas las frases sin traducir
+501	Toda la página (sobrescribir traducciones)
+502	Lote anterior
+503	Lote siguiente
+504	Copia las instrucciones y el original de una vez. Pégalo en una IA de chat (Gemini, Claude, ChatGPT…).
+505	Tras copiar la respuesta de la IA, pulsa aquí para rellenar las traducciones.
+506	Pegar
+507	Más
+508	Hasta
+509	Texto que se copia
+510	Respuesta de la IA (también puedes pegarla aquí)
+511	Rellenar con este texto
+512	Lote
+513	Revisa abajo el texto pegado.
+514	 frases rellenadas. Revísalas y copia el siguiente lote.
+515	 frases rellenadas. Revísalas en las casillas de traducción.
+516	Copiado. Pégalo en la IA de chat, copia su respuesta y pulsa ② Pegar.
+517	No se pudo copiar. Copia tú el texto de abajo.
+518	No se pudo leer el portapapeles. Pega en el cuadro de abajo.
+519	El portapapeles está vacío. Copia primero la respuesta de la IA.
+520	El portapapeles aún tiene las instrucciones copiadas. Copia la respuesta de la IA y pulsa de nuevo.
+521	Cómo traducir
+522	Traducir con API
+523	Primero introduce una clave de API en Ajustes.
+524	Sin API: copia en una IA de chat como Gemini, Claude o ChatGPT y pega de vuelta su respuesta.
+525	Traducir con la API las frases sin traducir de esta página
+526	Traducir página con API
+527	Traducir esta página copiando y pegando en una IA de chat
+528	Traducir página copiando

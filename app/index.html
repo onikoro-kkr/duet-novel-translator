@@ -282,6 +282,23 @@ footer.status button:hover{color:var(--ink)}
 @keyframes fade{from{opacity:0}}
 .modal{width:min(620px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:var(--card);border-radius:18px;box-shadow:var(--shadow-lg);border:1px solid var(--line);animation:pop .18s cubic-bezier(.2,.9,.3,1.2)}
 .modal.wide{width:min(780px,100%)}
+.mn-bar{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:60;width:min(980px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px 12px;animation:pop .18s cubic-bezier(.2,.9,.3,1.2)}
+.mn-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mn-title{display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap}
+.mn-main select{width:auto;max-width:240px;height:34px}
+.mn-part{display:flex;align-items:center;gap:2px;font-size:12.5px;color:var(--ink2);white-space:nowrap;margin-right:auto}
+.mn-big{height:38px;padding:0 16px;font-size:14px}
+.mn-msg{font-size:12.5px;color:var(--ink2);margin:6px 2px 0}.mn-msg:empty{display:none}.mn-msg.ok{color:var(--teal)}.mn-msg.err{color:var(--red)}
+.mn-more{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.mn-size{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2)}.mn-size input{width:90px;height:30px}
+.mn-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.mn-cols label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+.mn-cols textarea.inp{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.45}.mn-cols .btn{align-self:flex-end}
+body.mn-on .edit .col{padding-bottom:150px}
+.card.mn-flash{box-shadow:0 0 0 2px var(--teal);transition:box-shadow .3s}
+.tr-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 12px}
+.tr-opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);text-align:left;cursor:pointer;line-height:1.5}
+.tr-opt:hover,.tr-opt:focus-visible{border-color:var(--accent,var(--teal));outline:none;background:var(--card)}
+.tr-opt svg.i{width:22px;height:22px}.tr-opt b{font-size:15px}.tr-opt span{font-size:12.5px;color:var(--ink2)}
 @keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
 .m-head{display:flex;align-items:center;gap:10px;padding:18px 20px 12px}
 .m-head h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;flex:1}
@@ -449,6 +466,7 @@ const P = {
   back:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   fwd:'<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>',
   pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const LOGO = `<svg viewBox="0 0 32 32"><circle cx="12.5" cy="16" r="8.5" fill="var(--accent)"/><circle cx="19.5" cy="16" r="8.5" fill="var(--teal)" opacity=".78" style="mix-blend-mode:multiply"/></svg>`;
@@ -1300,6 +1318,168 @@ function friendlyErr(e){
   if (e.status === 529 || e.status === 503) return T('API가 혼잡합니다. 잠시 후 다시 시도하세요.');
   if (e.status === 404) return T('모델을 찾을 수 없습니다. 설정에서 ‘모델 목록 불러오기’를 눌러 지금 쓸 수 있는 모델을 고르세요.') + (e.message ? ` (${String(e.message).slice(0, 120)})` : '');
   return e.message || String(e);
+}
+
+// ---------- 복사해서 번역 (API 없이 채팅 AI에 붙여 넣어 초벌 번역) ----------
+// 위에 지시문, 아래에 원문(JSON)을 묶어 복사 → 채팅 AI의 답을 붙여 넣으면 문장마다 채워 넣는다
+function manualPrompt(ids){
+  const all = segs(), idxs = ids.map(id => all.findIndex(x => x.id === id)).filter(i => i >= 0);
+  if (!idxs.length) return { idxs, text: '' };
+  const ctx = [];
+  for (let k = Math.max(0, idxs[0] - (+settings.ctx || 0)); k < idxs[0]; k++) {
+    const x = all[k]; ctx.push(x.t || x.a ? { source:x.s, translation:x.t || x.a } : { source:x.s });
+  }
+  const n = idxs.length;
+  const text = `${systemPrompt()}
+
+Translate every item in "sentences". Reply with only a JSON object {"translations": [...]} containing exactly ${n} strings, in the same order, inside one \`\`\`json code block. Do not add any other text.
+
+${JSON.stringify({ context: ctx, sentences: idxs.map(i => all[i].s) }, null, 1)}`;
+  return { idxs, text };
+}
+// 붙여 넣은 답: JSON {"translations":[…]} · JSON 배열 · 번호 붙은 줄("1. …", "[1] …") 모두 받는다
+function parseManual(text, n){
+  const s = String(text || '');
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  try { return parseTranslations(fence ? fence[1] : s, n); } catch (e) {
+    const lines = s.split(/\r?\n/).map(l => l.match(/^\s*(?:\[(\d+)\]|(\d+)[.)])\s*(.*)$/)).filter(Boolean);
+    if (lines.length === n && lines.every((m, k) => +(m[1] || m[2]) === k + 1)) return lines.map(m => m[3].trim());
+    const arr = (() => { try { const o = JSON.parse((fence ? fence[1] : s).trim()); return Array.isArray(o) ? o : o?.translations; } catch { return null; } })();
+    if (lines.length && !Array.isArray(arr)) throw mkErr(`${T('문장 수가 맞지 않습니다')} (${lines.length} / ${n})`);
+    if (Array.isArray(arr)) throw mkErr(`${T('문장 수가 맞지 않습니다')} (${arr.length} / ${n})`);
+    throw mkErr(T('답을 읽지 못했습니다. AI가 준 JSON 코드 블록을 통째로 붙여 넣으세요.'));
+  }
+}
+const clipWrite = async t => { if (window.duetNative?.clipWrite) return window.duetNative.clipWrite(t); await navigator.clipboard.writeText(t); };
+const clipRead = async () => window.duetNative?.clipRead ? window.duetNative.clipRead() : navigator.clipboard.readText();
+// 화면 아래 막대: [복사] → 채팅 AI에 붙여 넣기 → 답 복사 → [붙여넣기]로 번역 칸에 바로 채운다 (카드를 가리지 않아 채워진 결과를 바로 확인)
+let manualBar = null;
+function openManual(scope){
+  if (S.running) { toast(T('이미 번역이 진행 중입니다.')); return; }
+  manualBar?.close();
+  const proj = S.proj;
+  const pick = sc => {
+    const all = segs(), a = S.page * pageSize(), b = Math.min(all.length, a + pageSize()), r = [];
+    if (sc === 'all') all.forEach(x => { if (x.st === 0) r.push(x.id); });
+    else for (let i = a; i < b; i++) if (sc === 'pageAll' || all[i].st === 0) r.push(all[i].id);
+    return r;
+  };
+  let sc = scope || (pick('page').length ? 'page' : 'all'), chunks = [], k = 0, done = 0;
+  const build = () => {
+    const max = Math.max(500, +settings.manualChunk || 5000);
+    chunks = []; let cur = [], chars = 0, prev = -2;
+    for (const id of pick(sc)) {
+      const i = segs().findIndex(x => x.id === id), len = segs()[i].s.length;
+      if (cur.length && (chars + len > max || cur.length >= 200 || i !== prev + 1)) { chunks.push(cur); cur = []; chars = 0; }
+      cur.push(id); chars += len; prev = i;
+    }
+    if (cur.length) chunks.push(cur);
+    if (k >= chunks.length) k = Math.max(0, chunks.length - 1);
+  };
+  build();
+  const el = document.createElement('div');
+  el.className = 'mn-bar'; el.setAttribute('role', 'dialog');
+  el.innerHTML = `
+    <div class="mn-main">
+      <b class="mn-title">${ic('copy')}${T('복사해서 번역')}</b>
+      <select class="inp" id="mnScope">
+        <option value="page">${T('이 페이지의 미번역 문장')}</option>
+        <option value="all">${T('전체 미번역 문장')}</option>
+        <option value="pageAll">${T('이 페이지 전체 (기존 번역 덮어쓰기)')}</option>
+      </select>
+      <span class="mn-part"><button class="btn ghost icon" id="mnPrev" title="${T('이전 묶음')}">${ic('chevL')}</button><span id="mnPart"></span><button class="btn ghost icon" id="mnNext" title="${T('다음 묶음')}">${ic('chevR')}</button></span>
+      <button class="btn primary mn-big" id="mnCopy" title="${T('지시문과 원문을 한 번에 복사합니다. 채팅 AI(Gemini·Claude·ChatGPT 등)에 붙여 넣으세요.')}">${ic('copy')}<span>① ${T('복사')}</span></button>
+      <button class="btn primary mn-big" id="mnPaste" title="${T('채팅 AI의 답을 복사한 뒤 누르면 번역 칸에 채워 넣습니다.')}">${ic('check')}<span>② ${T('붙여넣기')}</span></button>
+      <button class="btn ghost icon" id="mnMore" title="${T('자세히')}">${ic('dots')}</button>
+      <button class="btn ghost icon" id="mnClose" title="${T('닫기')}">${ic('x')}</button>
+    </div>
+    <div class="mn-msg" id="mnMsg"></div>
+    <div class="mn-more" hidden>
+      <label class="mn-size">${T('한 번에')} <input class="inp" id="mnSize" type="number" min="500" step="500" value="${Math.max(500, +settings.manualChunk || 5000)}"> ${T('자')}</label>
+      <div class="mn-cols">
+        <label><span>${T('복사되는 내용')}</span><textarea class="inp" id="mnSrc" rows="6" readonly spellcheck="false"></textarea></label>
+        <label><span>${T('AI의 답 (직접 붙여 넣어도 됩니다)')}</span><textarea class="inp" id="mnOut" rows="6" spellcheck="false" placeholder='\`\`\`json&#10;{"translations": ["…", "…"]}&#10;\`\`\`'></textarea>
+          <button class="btn line" id="mnApply">${T('이 내용으로 채워 넣기')}</button></label>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('mn-on');
+  const $m = s => el.querySelector(s);
+  const msg = (t, cls='') => { const m = $m('#mnMsg'); m.textContent = t; m.className = 'mn-msg ' + cls; };
+  const close = () => { el.remove(); document.body.classList.remove('mn-on'); if (manualBar === api) manualBar = null; };
+  const alive = () => { if (S.proj !== proj) { close(); return false; } return true; };
+  const show = () => {
+    const has = chunks.length > 0, p = has ? manualPrompt(chunks[k]) : { idxs: [], text: '' };
+    $m('#mnPart').textContent = has ? `${T('묶음')} ${k + 1}/${chunks.length} · ${T('문장')} ${fmt(p.idxs.length)} (${rangeLabel(p.idxs)})` : T('번역할 문장이 없습니다.');
+    $m('#mnSrc').value = p.text;
+    $m('#mnPrev').disabled = k <= 0; $m('#mnNext').disabled = k >= chunks.length - 1;
+    $m('#mnCopy').disabled = $m('#mnPaste').disabled = $m('#mnApply').disabled = !has;
+  };
+  const apply = text => {
+    if (!alive() || !chunks.length) return;
+    const p = manualPrompt(chunks[k]); let out;
+    try { out = parseManual(text, p.idxs.length); }
+    catch (e) {
+      msg(`${e.message} — ${T('붙여 넣은 내용을 아래에서 확인하세요.')}`, 'err');
+      $m('.mn-more').hidden = false; $m('#mnOut').value = text || ''; return;
+    }
+    const over = sc === 'pageAll', first = p.idxs[0];
+    commit(T('복사해서 번역'), tx => p.idxs.forEach((i, j) => {
+      const x = segs()[i], t = out[j]; if (!t) return;
+      tx.set(i, over || x.st <= 1 ? { a: t, t, st: 1 } : { a: t });
+    }), segs()[first]?.id);
+    done += p.idxs.length;
+    addLog('info', `${T('복사해서 번역')} — ${rangeLabel(p.idxs)} · ${fmt(p.idxs.length)}${T('문장')}`);
+    renderPage(); renderTop(); renderSide();
+    focusSeg(first);
+    p.idxs.forEach(i => document.querySelector(`.card[data-i="${i}"]`)?.classList.add('mn-flash'));
+    setTimeout(() => document.querySelectorAll('.mn-flash').forEach(c => c.classList.remove('mn-flash')), 2400);
+    $m('#mnOut').value = '';
+    if (over) chunks.splice(k, 1); else build();   // 미번역만 고른 범위는 방금 채운 문장이 빠진다
+    if (k >= chunks.length) k = Math.max(0, chunks.length - 1);
+    show();
+    msg(chunks.length
+      ? `${fmt(p.idxs.length)}${T('문장을 채워 넣었습니다. 번역 칸을 확인한 뒤 다음 묶음을 복사하세요.')}`
+      : `${fmt(done)}${T('문장을 모두 채워 넣었습니다. 번역 칸에서 확인하세요.')}`, 'ok');
+  };
+  $m('#mnScope').value = sc;
+  $m('#mnScope').onchange = e => { if (!alive()) return; sc = e.target.value; k = 0; build(); show(); msg(''); };
+  $m('#mnSize').onchange = e => { settings.manualChunk = Math.max(500, +e.target.value || 5000); saveSettings(); k = 0; build(); show(); };
+  $m('#mnPrev').onclick = () => { if (k > 0) { k--; show(); msg(''); } };
+  $m('#mnNext').onclick = () => { if (k < chunks.length - 1) { k++; show(); msg(''); } };
+  $m('#mnMore').onclick = () => { $m('.mn-more').hidden = !$m('.mn-more').hidden; };
+  $m('#mnClose').onclick = close;
+  $m('#mnCopy').onclick = async () => {
+    if (!alive()) return; build(); show();
+    try { await clipWrite($m('#mnSrc').value); msg(`${T('복사했습니다. 채팅 AI에 붙여 넣고, 답을 복사한 뒤 ② 붙여넣기를 누르세요.')}`, 'ok'); }
+    catch { $m('.mn-more').hidden = false; $m('#mnSrc').select(); msg(T('복사하지 못했습니다. 아래 내용을 직접 복사하세요.'), 'err'); }
+  };
+  $m('#mnPaste').onclick = async () => {
+    let t = '';
+    try { t = await clipRead(); } catch { $m('.mn-more').hidden = false; $m('#mnOut').focus(); msg(T('클립보드를 읽지 못했습니다. 아래 칸에 직접 붙여 넣으세요.'), 'err'); return; }
+    if (!t?.trim()) { msg(T('클립보드가 비어 있습니다. 채팅 AI의 답을 먼저 복사하세요.'), 'err'); return; }
+    if (t === $m('#mnSrc').value) { msg(T('아직 복사한 지시문이 그대로 있습니다. 채팅 AI의 답을 복사한 뒤 누르세요.'), 'err'); return; }
+    apply(t);
+  };
+  $m('#mnApply').onclick = () => apply($m('#mnOut').value);
+  show();
+  const api = { close };
+  manualBar = api;
+}
+// AI 번역 버튼: API로 번역할지, 채팅 AI에 복사해 붙여 넣어 번역할지 고른다
+function chooseTranslate(indices, scope){
+  if (S.running) { toast(T('이미 번역이 진행 중입니다.')); return; }
+  const ready = aiReady();
+  modal({ title: T('AI 번역 방법'),
+    body: `<div class="tr-pick">
+      <button class="tr-opt" data-api>${ic('spark')}<b>${T('API로 번역')}</b><span>${ready ? `${esc(aiLabel())} · ${fmt(indices.length)}${T('문장')}` : T('설정에서 API 키를 넣어야 합니다.')}</span></button>
+      <button class="tr-opt" data-man>${ic('copy')}<b>${T('복사해서 번역')}</b><span>${T('API 없이 Gemini·Claude·ChatGPT 같은 채팅 AI에 복사해 붙여 넣고, 답을 다시 붙여 넣어 채웁니다.')}</span></button>
+    </div>`,
+    onMount: (el, close) => {
+      el.querySelector('[data-api]').onclick = () => { close(); runTranslate(indices, T('번역')); };
+      el.querySelector('[data-man]').onclick = () => { close(); openManual(scope); };
+      el.querySelector(ready ? '[data-api]' : '[data-man]').focus();
+    } });
 }
 
 async function runTranslate(indices, label=T('번역'), opts={}){
@@ -3006,7 +3186,8 @@ function renderPage(){
       <div><h2>${T('문장')} ${fmt(a + 1)}–${fmt(b)}</h2><div class="sub">${S.page + 1} / ${pc} ${T('페이지 · 확정')} ${c[3]} ${T('· 수정')} ${c[2]} · AI ${c[1]} ${T('· 미번역')} ${c[0]}</div></div>
       <span class="grow"></span>
       ${S.proj.srcLang === 'ja' ? `<button class="btn line toggle ${settings.ruby ? 'on' : ''}" data-act="ruby" title="${T('일본어 원문의 한자 위에 읽는 법(루비) 표시')}"><ruby style="font-family:var(--serif)">漢<rt style="font-size:.55em">かん</rt></ruby><span class="lbl">${T('루비')}</span></button>` : ''}
-      <button class="btn line" data-act="aiPage" ${S.running ? 'disabled' : ''}>${ic('spark')}<span class="lbl">${T('이 페이지 AI 번역')}</span></button>
+      <button class="btn line" data-act="aiPage" ${S.running ? 'disabled' : ''} title="${T('이 페이지의 미번역 문장을 API로 번역')}">${ic('spark')}<span class="lbl">${T('이 페이지 API 번역')}</span></button>
+      <button class="btn line" data-act="manualPage" ${S.running ? 'disabled' : ''} title="${T('이 페이지의 문장을 채팅 AI에 복사해 붙여 넣어 번역')}">${ic('copy')}<span class="lbl">${T('이 페이지 복사 번역')}</span></button>
       <button class="btn line" data-act="okPage" title="${T('AI·수정 상태 문장을 모두 확정')}">${ic('checks')}<span class="lbl">${T('페이지 일괄 확정')}</span></button>
       <div class="pager"><button class="btn ghost icon" data-act="prev" ${S.page === 0 ? 'disabled' : ''}>${ic('chevL')}</button><button class="btn ghost icon" data-act="next" ${S.page >= pc - 1 ? 'disabled' : ''}>${ic('chevR')}</button></div>
     </div>
@@ -3075,7 +3256,9 @@ const ACT = {
   theme: () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(); applyLook(); renderNavShell(); },
   save: () => saveProject(),
   export: () => openExport(),
-  aiAll: () => runTranslate(segs().map((x, i) => x.st === 0 ? i : -1).filter(i => i >= 0), T('번역')),
+  manual: () => openManual(),
+  manualPage: () => openManual('page'),
+  aiAll: () => { const idx = segs().map((x, i) => x.st === 0 ? i : -1).filter(i => i >= 0); if (!idx.length) { toast(T('번역할 문장이 없습니다.')); return; } chooseTranslate(idx, 'all'); },
   aiPage: () => { const a = S.page * pageSize(), b = Math.min(segs().length, a + pageSize()); const idx = []; for (let i = a; i < b; i++) if (segs()[i].st === 0) idx.push(i); if (!idx.length) { toast(T('이 페이지에는 미번역 문장이 없습니다. 개별 문장은 ↻ 버튼으로 재번역하세요.')); return; } runTranslate(idx, T('번역')); },
   okPage: () => { const a = S.page * pageSize(), b = Math.min(segs().length, a + pageSize()); let n = 0; commit(T('페이지 일괄 확정'), tx => { for (let i = a; i < b; i++) { const x = segs()[i]; if ((x.st === 1 || x.st === 2) && x.t.trim()) { tx.set(i, { st: 3 }); n++; } } }); if (n) { const sc = $('#edit').scrollTop; renderPage(); $('#edit').scrollTop = sc; renderTop(); renderSide(); toast(`${n}${T('문장 확정')}`, 'ok'); } else toast(T('확정할 문장이 없습니다.')); },
   stop: () => stopTranslate(true),

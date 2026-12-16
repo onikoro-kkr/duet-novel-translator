@@ -494,3 +494,36 @@
 493	Wird geladen… {p} %
 494	Jetzt neu starten
 495	Später
+496	Die Anzahl der Sätze stimmt nicht überein
+497	Antwort konnte nicht gelesen werden. Füge den ganzen JSON-Codeblock der KI ein.
+498	Per Kopieren übersetzen
+499	Unübersetzte Sätze dieser Seite
+500	Alle unübersetzten Sätze
+501	Ganze Seite (Übersetzungen überschreiben)
+502	Vorheriger Block
+503	Nächster Block
+504	Kopiert Anweisung und Original auf einmal. In eine Chat-KI (Gemini, Claude, ChatGPT …) einfügen.
+505	Nach dem Kopieren der KI-Antwort klicken, um die Übersetzungen einzufüllen.
+506	Einfügen
+507	Mehr
+508	Bis zu
+509	Kopierter Text
+510	Antwort der KI (kann auch hier eingefügt werden)
+511	Mit diesem Text einfüllen
+512	Block
+513	Prüfe den eingefügten Text unten.
+514	 Sätze eingefüllt. Prüfen und dann den nächsten Block kopieren.
+515	 Sätze eingefüllt. Prüfe sie in den Übersetzungsfeldern.
+516	Kopiert. In die Chat-KI einfügen, Antwort kopieren und ② Einfügen drücken.
+517	Kopieren fehlgeschlagen. Kopiere den Text unten selbst.
+518	Zwischenablage nicht lesbar. Füge unten direkt ein.
+519	Die Zwischenablage ist leer. Kopiere zuerst die Antwort der KI.
+520	In der Zwischenablage steht noch die kopierte Anweisung. Kopiere die KI-Antwort und klicke erneut.
+521	Übersetzungsweg
+522	Mit API übersetzen
+523	Zuerst in den Einstellungen einen API-Schlüssel eingeben.
+524	Ohne API: in eine Chat-KI wie Gemini, Claude oder ChatGPT kopieren und die Antwort zurück einfügen.
+525	Unübersetzte Sätze dieser Seite per API übersetzen
+526	Seite per API
+527	Diese Seite per Kopieren in eine Chat-KI übersetzen
+528	Seite per Kopieren

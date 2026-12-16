@@ -18,6 +18,8 @@ contextBridge.exposeInMainWorld('duetNative', {
   openFile: () => ipcRenderer.invoke('open-file'),
   readPath: p => ipcRenderer.invoke('read-path', p),
   pendingOpen: () => ipcRenderer.invoke('pending-open'),
+  clipWrite: t => ipcRenderer.invoke('clip-write', t),
+  clipRead: () => ipcRenderer.invoke('clip-read'),
   saveFile: opts => ipcRenderer.invoke('save-file', opts),
   showInFolder: p => ipcRenderer.invoke('show-in-folder', p),
   openExternal: url => ipcRenderer.invoke('open-external', url),

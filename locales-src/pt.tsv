@@ -494,3 +494,36 @@
 493	Baixando… {p}%
 494	Reiniciar agora
 495	Mais tarde
+496	O número de frases não corresponde
+497	Não foi possível ler a resposta. Cole o bloco de código JSON completo que a IA deu.
+498	Traduzir copiando
+499	Frases não traduzidas desta página
+500	Todas as frases não traduzidas
+501	Página inteira (substituir traduções)
+502	Lote anterior
+503	Próximo lote
+504	Copia as instruções e o original de uma vez. Cole numa IA de chat (Gemini, Claude, ChatGPT…).
+505	Depois de copiar a resposta da IA, clique para preencher as traduções.
+506	Colar
+507	Mais
+508	Até
+509	Texto copiado
+510	Resposta da IA (também pode colar aqui)
+511	Preencher com este texto
+512	Lote
+513	Confira abaixo o texto colado.
+514	 frases preenchidas. Confira e copie o próximo lote.
+515	 frases preenchidas. Confira nas caixas de tradução.
+516	Copiado. Cole na IA, copie a resposta e clique em ② Colar.
+517	Não foi possível copiar. Copie o texto abaixo manualmente.
+518	Não foi possível ler a área de transferência. Cole na caixa abaixo.
+519	A área de transferência está vazia. Copie primeiro a resposta da IA.
+520	A área de transferência ainda tem as instruções copiadas. Copie a resposta da IA e clique de novo.
+521	Como traduzir
+522	Traduzir com API
+523	Insira primeiro uma chave de API nas Configurações.
+524	Sem API: copie para uma IA de chat como Gemini, Claude ou ChatGPT e cole a resposta de volta.
+525	Traduzir com a API as frases não traduzidas desta página
+526	Página via API
+527	Traduzir esta página copiando e colando numa IA de chat
+528	Página copiando

@@ -494,3 +494,36 @@
 493	Téléchargement… {p} %
 494	Redémarrer maintenant
 495	Plus tard
+496	Le nombre de phrases ne correspond pas
+497	Impossible de lire la réponse. Collez le bloc de code JSON complet fourni par l’IA.
+498	Traduire par copier-coller
+499	Phrases non traduites de cette page
+500	Toutes les phrases non traduites
+501	Toute la page (écraser les traductions)
+502	Lot précédent
+503	Lot suivant
+504	Copie les consignes et l’original en une fois. Collez-les dans une IA de chat (Gemini, Claude, ChatGPT…).
+505	Après avoir copié la réponse de l’IA, cliquez ici pour remplir les traductions.
+506	Coller
+507	Plus
+508	Jusqu’à
+509	Texte copié
+510	Réponse de l’IA (vous pouvez aussi la coller ici)
+511	Remplir avec ce texte
+512	Lot
+513	Vérifiez le texte collé ci-dessous.
+514	 phrases remplies. Vérifiez-les, puis copiez le lot suivant.
+515	 phrases remplies. Vérifiez-les dans les champs de traduction.
+516	Copié. Collez-le dans l’IA, copiez sa réponse, puis cliquez sur ② Coller.
+517	Copie impossible. Copiez vous-même le texte ci-dessous.
+518	Impossible de lire le presse-papiers. Collez dans la zone ci-dessous.
+519	Le presse-papiers est vide. Copiez d’abord la réponse de l’IA.
+520	Le presse-papiers contient encore les consignes copiées. Copiez la réponse de l’IA, puis recliquez.
+521	Méthode de traduction
+522	Traduire avec l’API
+523	Saisissez d’abord une clé API dans les réglages.
+524	Sans API : copiez dans une IA de chat comme Gemini, Claude ou ChatGPT, puis recollez sa réponse.
+525	Traduire avec l’API les phrases non traduites de cette page
+526	Page via API
+527	Traduire cette page par copier-coller dans une IA de chat
+528	Page par copier-coller
