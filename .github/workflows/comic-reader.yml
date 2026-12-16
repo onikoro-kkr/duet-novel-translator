@@ -1,0 +1,55 @@
+# 만화 리더(comic-reader/) — Windows 설치판·포터블 빌드
+# Actions 탭 → Comic Reader → Run workflow: 빌드 결과를 Actions 아티팩트로 내려받을 수 있다.
+# reader-v1.0.0 같은 태그를 push하면 '사전 공개(pre-release)'로 Releases에도 올린다.
+# (사전 공개는 Duet 번역기의 자동 업데이트가 보는 '최신 릴리스'에 잡히지 않는다)
+name: Comic Reader
+
+on:
+  push:
+    tags: ['reader-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: comic-reader } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: comic-reader/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: pip install pillow
+      - run: npm test
+
+  build-windows:
+    needs: test
+    runs-on: windows-latest
+    defaults: { run: { working-directory: comic-reader } }
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: comic-reader/package-lock.json }
+      - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DuetComicReader-windows
+          path: |
+            comic-reader/dist/DuetComicReader-Setup-*.exe
+            comic-reader/dist/DuetComicReader-Portable-*.exe
+      - name: Pre-release (태그로 실행했을 때만)
+        if: startsWith(github.ref, 'refs/tags/reader-v')
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [[ "reader-v$v" != "$GITHUB_REF_NAME" ]]; then echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 $v 가 다릅니다."; exit 1; fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false \
+            --title "Duet Comic Reader $v" --notes "압축 풀지 않고 바로 보는 만화 리더 (ZIP·CBZ·RAR·CBR·7Z·PDF)" \
+            "dist/DuetComicReader-Setup-$v.exe" "dist/DuetComicReader-Portable-$v.exe"

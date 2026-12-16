@@ -18,6 +18,9 @@ AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠
 - **내보내기** — TXT, EPUB(장 제목으로 목차), 대조 TXT
 - **화면 언어 12개** — 한국어, English, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Português, Русский, Tiếng Việt, Bahasa Indonesia
 
+## 함께 들어 있는 앱: 만화 리더
+[`comic-reader/`](comic-reader/) — ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축을 풀지 않고 바로 보는 리더. 파일을 누르면 첫 페이지 미리보기, 끌어다 놓으면 바로 열기, 느린 외장 HDD에서도 빠르게. 자세한 내용은 [comic-reader/README.md](comic-reader/README.md).
+
 ## 설치 (사용자)
 [Releases](../../releases)에서 `Duet-Setup-x.y.z.exe`(설치판) 또는 `Duet-Portable-x.y.z.exe`(포터블)를 받아 실행하세요.
 서명되지 않은 앱이라 Windows 경고가 뜨면 **추가 정보 → 실행**을 누르면 됩니다.
