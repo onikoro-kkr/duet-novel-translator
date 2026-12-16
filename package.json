@@ -4,7 +4,7 @@
   "version": "1.1.5",
   "description": "AI 초벌 + 사람 교정 소설 번역 작업실",
   "main": "main.js",
-  "author": "Duet",
+  "author": "Nyan Signal Studio",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -56,7 +56,8 @@
     },
     "portable": {
       "artifactName": "Duet-Portable-${version}.exe"
-    }
+    },
+    "copyright": "Copyright © 2026 Nyan Signal Studio"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

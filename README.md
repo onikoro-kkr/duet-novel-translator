@@ -1,3 +1,19 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/nyan-signal-studio-wide-white.svg">
+    <img src="branding/nyan-signal-studio-wide.svg" alt="Nyan☆Signal Studio" width="520">
+  </picture>
+</p>
+
+**Nyan☆Signal Studio**에서 만든 Windows 프로그램 두 가지가 이 저장소에 함께 들어 있습니다. 둘은 **서로 다른 별개의 프로그램**으로, 따로 설치하고 따로 실행합니다.
+
+| 프로그램 | 하는 일 | 위치 |
+|---|---|---|
+| **Duet** — 소설 번역 작업실 | AI 초벌 번역 + 사람 교정, TXT·EPUB 내보내기 | 저장소 최상위 (아래 설명) |
+| **Duet Comic Reader** — 만화 리더 | ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축 풀지 않고 바로 보기 | [`comic-reader/`](comic-reader/) · [설명서](comic-reader/README.md) |
+
+---
+
 # Duet — 소설 번역 작업실
 
 AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠 AI가 먼저 번역하고, 원문과 나란히 보며 다듬어 TXT·EPUB으로 내보내는 Windows 데스크톱 앱입니다.
@@ -17,9 +33,6 @@ AI가 초벌을, 사람이 완성을. TXT·PDF 소설을 문장 단위로 나눠
 - **번역 기록** — 사용자가 고른 폴더에 `.duet` 파일로 실시간 자동 저장(손을 멈추면 바로, 계속 작업 중에도 몇 초마다), 다시 켜면 하던 작업 이어서
 - **내보내기** — TXT, EPUB(장 제목으로 목차), 대조 TXT
 - **화면 언어 12개** — 한국어, English, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Português, Русский, Tiếng Việt, Bahasa Indonesia
-
-## 함께 들어 있는 앱: 만화 리더
-[`comic-reader/`](comic-reader/) — ZIP·CBZ·RAR·CBR·7Z·PDF 만화를 압축을 풀지 않고 바로 보는 리더. 파일을 누르면 첫 페이지 미리보기, 끌어다 놓으면 바로 열기, 느린 외장 HDD에서도 빠르게. 자세한 내용은 [comic-reader/README.md](comic-reader/README.md).
 
 ## 설치 (사용자)
 [Releases](../../releases)에서 `Duet-Setup-x.y.z.exe`(설치판) 또는 `Duet-Portable-x.y.z.exe`(포터블)를 받아 실행하세요.
@@ -45,3 +58,7 @@ npm run release  # 빌드 + GitHub Releases에 초안(draft)으로 업로드 (GH
 3. 앱은 **공개(Publish)된 최신 릴리스의 `latest.yml`**을 보고 새 버전을 찾습니다. 이 파일이 없거나 릴리스가 초안이면 업데이트되지 않습니다.
 - 화면 문구 번역: `locales-src/keys.json`(한국어 원문) + `locales-src/<언어>.tsv` → `node scripts/build-locales.js`
 - API 키는 Windows 계정 단위로 암호화되어 `%APPDATA%\Duet\settings.json`에 저장됩니다.
+
+---
+
+<p align="center"><img src="branding/nyan-signal-icon.svg" alt="" width="48"><br><sub>© 2026 Nyan☆Signal Studio</sub></p>
