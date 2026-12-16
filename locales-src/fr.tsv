@@ -481,3 +481,16 @@
 480	Plus grand
 481	Les cadres de phrase et le texte grandissent ensemble. Par défaut 100 % (•) · aussi Ctrl + molette
 482	Texte plus grand / plus petit / par défaut
+483	Mises à jour automatiques
+484	Activé : l’application recherche une nouvelle version à chaque démarrage et se met à jour aussitôt, puis vérifie régulièrement tant qu’elle est ouverte. Désactivé : elle ne vérifie que lorsque vous cliquez sur « Rechercher des mises à jour » et n’installe que lorsque vous cliquez sur « Mettre à jour ».
+485	Mises à jour automatiques activées. Vérification au démarrage et pendant l’utilisation.
+486	Mises à jour automatiques désactivées. Vérification uniquement via « Rechercher des mises à jour ».
+487	Mise à jour disponible
+488	La version v{v} est sortie : mise à jour en cours. L’application redémarrera à la fin du téléchargement.
+489	Téléchargement terminé. Redémarrage pour la mise à jour dans {n} s.
+490	Une nouvelle mise à jour est sortie
+491	La version v{v} a été téléchargée. Veuillez mettre à jour. Sinon, elle sera installée à la fermeture de l’application.
+492	La version v{v} est sortie. Pour la version portable, téléchargez le nouveau fichier depuis la page de téléchargement et remplacez-le.
+493	Téléchargement… {p} %
+494	Redémarrer maintenant
+495	Plus tard

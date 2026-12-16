@@ -481,3 +481,16 @@
 480	Lebih besar
 481	Kotak kalimat dan teks membesar bersama. Bawaan 100% (•) · juga Ctrl + roda mouse
 482	Teks lebih besar / kecil / bawaan
+483	Pembaruan otomatis
+484	Jika aktif, aplikasi memeriksa versi baru setiap kali dibuka dan langsung memperbarui, serta terus memeriksa selama terbuka. Jika nonaktif, pemeriksaan hanya saat Anda menekan “Periksa pembaruan” dan pemasangan hanya saat Anda menekan “Perbarui”.
+485	Pembaruan otomatis aktif. Diperiksa saat dibuka dan selama aplikasi berjalan.
+486	Pembaruan otomatis nonaktif. Hanya diperiksa saat menekan “Periksa pembaruan”.
+487	Ada pembaruan
+488	Versi v{v} sudah rilis, aplikasi sedang diperbarui. Aplikasi akan dimulai ulang setelah unduhan selesai.
+489	Unduhan selesai. Memulai ulang untuk memperbarui dalam {n} dtk.
+490	Ada pembaruan baru
+491	Versi v{v} sudah diunduh. Silakan perbarui. Jika tidak sekarang, akan dipasang saat aplikasi ditutup.
+492	Versi v{v} sudah rilis. Untuk versi portabel, unduh file baru dari halaman unduhan lalu ganti.
+493	Mengunduh… {p}%
+494	Mulai ulang sekarang
+495	Nanti

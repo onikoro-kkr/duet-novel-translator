@@ -481,3 +481,16 @@
 480	Maior
 481	As caixas de frase e o texto crescem juntos. Padrão 100% (•) · também Ctrl + roda do mouse
 482	Texto maior / menor / padrão
+483	Atualizações automáticas
+484	Ligado: o aplicativo procura uma nova versão sempre que é aberto e atualiza na hora, e continua verificando enquanto está aberto. Desligado: só verifica ao clicar em “Verificar atualizações” e só instala ao clicar em “Atualizar”.
+485	Atualizações automáticas ligadas. Verificação ao abrir e enquanto o aplicativo está aberto.
+486	Atualizações automáticas desligadas. Só verifica ao clicar em “Verificar atualizações”.
+487	Há uma atualização
+488	A versão v{v} saiu, então o aplicativo está atualizando agora. Ele reinicia quando o download terminar.
+489	Download concluído. Reiniciando para atualizar em {n} s.
+490	Saiu uma nova atualização
+491	A versão v{v} foi baixada. Atualize, por favor. Se não fizer agora, ela será instalada ao fechar o aplicativo.
+492	A versão v{v} saiu. Na versão portátil, baixe o novo arquivo na página de downloads e substitua-o.
+493	Baixando… {p}%
+494	Reiniciar agora
+495	Mais tarde

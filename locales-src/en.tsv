@@ -481,3 +481,16 @@
 480	Larger
 481	Sentence boxes and text grow together. Default 100% (•) · also Ctrl + mouse wheel
 482	Text larger / smaller / default
+483	Automatic updates
+484	When on, the app checks for a new version each time it starts and updates right away, and keeps checking while it is open. When off, it checks only when you press “Check for updates”, and installs only when you press “Update”.
+485	Automatic updates on. New versions are checked at startup and while the app is open.
+486	Automatic updates off. Updates are checked only when you press “Check for updates”.
+487	Update available
+488	Version v{v} is out, so the app is updating now. It will restart when the download finishes.
+489	Download finished. Restarting to update in {n} s.
+490	A new update is out
+491	Version v{v} has been downloaded. Please update. If you don’t now, it will be installed when you close the app.
+492	Version v{v} is out. For the portable version, download the new file from the download page and replace it.
+493	Downloading… {p}%
+494	Restart now
+495	Later

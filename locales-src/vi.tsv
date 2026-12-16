@@ -481,3 +481,16 @@
 480	Lớn hơn
 481	Khung câu và chữ cùng lớn lên. Mặc định 100% (•) · có thể dùng Ctrl + con lăn chuột
 482	Chữ lớn hơn / nhỏ hơn / mặc định
+483	Tự động cập nhật
+484	Khi bật, ứng dụng kiểm tra phiên bản mới mỗi lần khởi động và cập nhật ngay, đồng thời kiểm tra định kỳ khi đang mở. Khi tắt, chỉ kiểm tra khi bạn nhấn “Kiểm tra cập nhật” và chỉ cài khi bạn nhấn “Cập nhật”.
+485	Đã bật tự động cập nhật. Kiểm tra khi khởi động và trong lúc dùng.
+486	Đã tắt tự động cập nhật. Chỉ kiểm tra khi nhấn “Kiểm tra cập nhật”.
+487	Có bản cập nhật
+488	Đã có phiên bản v{v}, ứng dụng đang cập nhật. Tải xong ứng dụng sẽ khởi động lại.
+489	Đã tải xong. Khởi động lại để cập nhật sau {n} giây.
+490	Có bản cập nhật mới
+491	Đã tải phiên bản v{v}. Hãy cập nhật. Nếu không cập nhật bây giờ, bản này sẽ được cài khi đóng ứng dụng.
+492	Đã có phiên bản v{v}. Với bản portable, hãy tải tệp mới từ trang tải về và thay thế.
+493	Đang tải… {p}%
+494	Khởi động lại ngay
+495	Để sau

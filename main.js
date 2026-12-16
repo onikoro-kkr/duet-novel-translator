@@ -1,5 +1,7 @@
 // Duet — Electron 메인 프로세스
 const { app, BrowserWindow, ipcMain, dialog, net, shell, Menu, safeStorage } = require('electron');
+// 외부 접속 차단: 업데이트 확인, 사용자가 시킨 AI 번역 요청 말고는 인터넷에 나가지 않는다 (netguard.js)
+const guard = require('./netguard')({ extra: [] });
 const path = require('path');
 const fs = require('fs/promises');
 
@@ -183,6 +185,7 @@ ipcMain.handle('settings-save', (_e, json) => {
 // ---- 네트워크: 렌더러의 CORS 제약 없이 AI API 호출 ----
 ipcMain.handle('net-fetch', async (_e, id, url, init) => {
   if (!/^https?:\/\//i.test(url)) return { error: L.badUrl };
+  guard.allowOnce(url);                              // 사용자가 시킨 AI 요청: 이 주소만 잠깐 연다
   const ctrl = new AbortController(); controllers.set(id, ctrl);
   try {
     const res = await net.fetch(url, { method: init.method || 'GET', headers: init.headers || {}, body: init.body ?? undefined, signal: ctrl.signal });
@@ -196,6 +199,7 @@ ipcMain.handle('net-fetch', async (_e, id, url, init) => {
 // 스트리밍: 응답 머리(상태·헤더)를 먼저 돌려주고, 본문은 받는 대로 조각(net-chunk)으로 보낸다
 ipcMain.handle('net-fetch-stream', async (e, id, url, init) => {
   if (!/^https?:\/\//i.test(url)) return { error: L.badUrl };
+  guard.allowOnce(url);                              // 사용자가 시킨 AI 요청: 이 주소만 잠깐 연다
   const ctrl = new AbortController(); controllers.set(id, ctrl);
   const wc = e.sender;
   let res;

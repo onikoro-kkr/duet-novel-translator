@@ -481,3 +481,16 @@
 480	Más grande
 481	Los cuadros de frase y el texto crecen juntos. Predeterminado 100% (•) · también Ctrl + rueda
 482	Texto más grande / más pequeño / predeterminado
+483	Actualizaciones automáticas
+484	Si está activado, la aplicación busca una versión nueva cada vez que se inicia y se actualiza enseguida, y sigue comprobando mientras está abierta. Si está desactivado, solo comprueba al pulsar «Buscar actualizaciones» e instala solo al pulsar «Actualizar».
+485	Actualizaciones automáticas activadas. Se comprueban al iniciar y mientras la aplicación está abierta.
+486	Actualizaciones automáticas desactivadas. Solo se comprueban al pulsar «Buscar actualizaciones».
+487	Hay una actualización
+488	Ha salido la versión v{v}, así que la aplicación se está actualizando. Se reiniciará al terminar la descarga.
+489	Descarga terminada. Reiniciando para actualizar en {n} s.
+490	Hay una nueva actualización
+491	Se ha descargado la versión v{v}. Actualiza, por favor. Si no lo haces ahora, se instalará al cerrar la aplicación.
+492	Ha salido la versión v{v}. En la versión portátil, descarga el archivo nuevo desde la página de descargas y reemplázalo.
+493	Descargando… {p}%
+494	Reiniciar ahora
+495	Más tarde
