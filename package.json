@@ -1,7 +1,7 @@
 {
   "name": "duet-translator",
   "productName": "Duet",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "description": "AI 초벌 + 사람 교정 소설 번역 작업실",
   "main": "main.js",
   "author": "Nyan Signal Studio",
