@@ -1,0 +1,483 @@
+0	Tiếng Nhật
+1	Tiếng Anh
+2	Tiếng Trung (giản thể)
+3	Tiếng Trung (phồn thể)
+4	Tiếng Hàn
+5	Tiếng Pháp
+6	Tiếng Đức
+7	Tiếng Tây Ban Nha
+8	Tiếng Nga
+9	Tiếng Ý
+10	Tiếng Bồ Đào Nha
+11	Tiếng Việt
+12	Tiếng Thái
+13	Tiếng Indonesia
+14	Claude Opus 5.5 — chất lượng cao nhất
+15	Claude Sonnet 5.5 — cân bằng (đáng tiền nhất)
+16	Claude Haiku 5.5 — nhanh và rẻ nhất
+17	API tương thích
+18	DeepSeek · OpenRouter · Ollama, v.v.
+19	Để trống với mô hình cục bộ
+20	Ollama (máy này)
+21	LM Studio (máy này)
+22	Chưa chọn mô hình
+23	A · Gói miễn phí — Flash
+24	B · Gói miễn phí — Flash-Lite
+25	C · Tier 1 trả phí (đã liên kết thanh toán)
+26	Đã đạt giới hạn yêu cầu mỗi ngày (
+27	 yêu cầu).
+28	OK
+29	Hủy
+30	Lỗi mạng:
+31	Không tải được Anthropic SDK. Hãy kiểm tra kết nối internet.
+32	Định dạng phản hồi không hợp lệ
+33	Số câu không khớp
+34	Hãy nhập địa chỉ và mô hình của API tương thích trong Cài đặt.
+35	Trong Cài đặt, hãy nhập
+36	khóa API.
+37	Mô hình đã từ chối dịch đoạn này.
+38	Phản hồi đã chạm giới hạn độ dài.
+39	Đang chờ giới hạn Gemini
+40	 giây
+41	Đã hết hạn mức hằng ngày của Gemini (429).
+42	 giây nữa sẽ thử lại (
+43	chờ thử lại
+44	 giây (
+45	Gemini đã chặn yêu cầu (
+46	Gemini trả về phản hồi trống.
+47	Phản hồi đã chạm giới hạn maxOutputTokens.
+48	Bị bộ lọc của Gemini chặn (
+49	Phản hồi trống.
+50	Bản dịch bị bộ lọc nội dung chặn.
+51	bỏ qua —
+52	→ chia nhỏ và thử lại
+53	Lỗi yêu cầu (400):
+54	Khóa API không hợp lệ (401). Hãy kiểm tra cài đặt.
+55	Khóa API này không dùng được mô hình đã chọn (403).
+56	Vượt giới hạn yêu cầu (429). Hãy thử lại sau hoặc giảm số yêu cầu đồng thời.
+57	API đang bận. Vui lòng thử lại sau giây lát.
+58	Không tìm thấy mô hình. Hãy đổi mô hình khác trong Cài đặt.
+59	dịch
+60	Đang có một lượt dịch chạy.
+61	Không có câu nào cần dịch.
+62	Trước tiên hãy nhập địa chỉ và mô hình của API tương thích trong Cài đặt.
+63	Trước tiên, trong Cài đặt hãy nhập
+64	 yêu cầu) đã chạm từ trước.
+65	bắt đầu —
+66	 câu /
+67	 yêu cầu
+68	· giãn cách
+69	 giây · đồng thời
+70	dịch lại
+71	thất bại —
+72	 câu bị bỏ qua (xem nhật ký)
+73	đã dừng
+74	đã xong
+75	— hoàn tất
+76	· thất bại
+77	· bỏ qua
+78	Đã dừng dịch.
+79	 câu xong,
+80	 câu thất bại
+81	 câu: AI
+82	hoàn tất
+83	Tạm dừng dịch vì chạm giới hạn ngày —
+84	Đã đạt giới hạn yêu cầu mỗi ngày
+85	Đã tạm dừng dịch an toàn. Mọi bản dịch đến giờ vẫn được giữ nguyên.
+86	Hôm nay đã dùng:
+87	 yêu cầu · Lần đặt lại tới:
+88	(mỗi ngày lúc 08:00 UTC)
+89	Nếu hạn mức Google thực tế vẫn còn, bạn có thể đặt lại bộ đếm thủ công hoặc tăng giá trị RPD trong Cài đặt.
+90	Đóng
+91	Đặt lại bộ đếm
+92	Đã đặt lại thủ công bộ đếm yêu cầu hằng ngày.
+93	Đã đặt lại bộ đếm hằng ngày.
+94	Nhật ký hoạt động
+95	Chưa có mục nào.
+96	Sao chép
+97	Đã sao chép nhật ký.
+98	Đây không phải tệp dự án Duet.
+99	Đã lưu
+100	Mở thư mục
+101	(chưa chọn thư mục)
+102	Bộ nhớ của trình duyệt này
+103	Không đọc được các bản dịch:
+104	Tự động lưu thất bại:
+105	Đã lưu.
+106	Đang lưu…
+107	Đã sửa
+108	Vị trí:
+109	Tự động lưu vào trình duyệt
+110	Duet — Xưởng dịch tiểu thuyết
+111	Nơi lưu bản dịch
+112	Bản dịch của bạn được
+113	tự động lưu thành tệp .duet
+114	 trong thư mục dưới đây trên máy này. Bạn có thể mở lại bất cứ lúc nào, kể cả khi không có mạng. Có thể đổi sau trong ‘Thư mục lưu’ ở cuối thanh bên.
+115	Chọn thư mục khác…
+116	Dùng thư mục này
+117	Ở bản trình duyệt, bản dịch được lưu trong bộ nhớ trình duyệt. Ở ứng dụng máy tính bạn có thể chọn thư mục.
+118	Thư mục lưu
+119	Bản dịch (.duet) được tự động lưu vào thư mục này. Nếu đổi thư mục, danh sách sẽ hiện bản dịch trong thư mục mới và công việc đang mở cũng được lưu vào đó. Tệp trong thư mục cũ vẫn giữ nguyên.
+120	Thư mục lưu:
+121	Đang dịch
+122	AI đang dịch. Dừng lại và mở bản dịch khác?
+123	Dừng và mở
+124	Không mở được:
+125	AI đang dịch. Dừng lại và rời đi?
+126	Đổi tên
+127	Hiện trong thư mục
+128	Xuất thành tệp .duet (để chia sẻ)
+129	Xóa
+130	Xóa bản dịch
+131	” — xóa?
+132	Tệp sẽ vào Thùng rác nên có thể khôi phục khi cần.
+133	Sẽ bị xóa khỏi bộ nhớ trình duyệt và không thể hoàn tác.
+134	Đã xóa.
+135	Không mở được tệp:
+136	 (bản sao)
+137	 đã được thêm vào bản dịch của bạn.
+138	Không mở được dự án:
+139	Chỉ mở được tệp .txt, .pdf và .duet.
+140	Không mở được PDF có mật khẩu. Hãy gỡ mật khẩu rồi thử lại.
+141	Không đọc được PDF:
+142	Trích xuất văn bản từ PDF
+143	Đang tải…
+144	 trang đã đọc… (không dùng mạng, không dùng AI)
+145	PDF không có chữ
+146	: không tìm thấy chữ.
+147	Có vẻ đây là
+148	PDF dạng ảnh
+149	 được quét từ sách. Loại PDF này cần nhận dạng chữ (OCR) nên hiện chưa nhập được.
+150	Hãy trích văn bản bằng phần mềm OCR rồi nhập dưới dạng TXT, hoặc dùng PDF có thể chọn chữ.
+151	Tự động nhận diện
+152	Dự án dịch mới
+153	Tên dự án
+154	Dọn PDF (
+155	Trang
+156	 · phát hiện chữ dọc
+157	Bỏ đầu trang, chân trang và số trang
+158	Bỏ chữ nhỏ (ruby, số chú thích)
+159	Mã hóa tệp
+160	Ngôn ngữ gốc
+161	Ngôn ngữ đích
+162	Xem trước tách câu
+163	Bắt đầu dịch AI toàn bộ ngay sau khi tạo
+164	Để dịch bằng AI, hãy nhập khóa API của nhà cung cấp (Claude, ChatGPT, Gemini, v.v.) trong Cài đặt. Không có khóa bạn vẫn tạo dự án và dịch tay được.
+165	Tạo dự án
+166	Dòng lặp lại:
+167	 đã bỏ
+168	Chữ nhỏ:
+169	Đã nối các dòng thành đoạn văn.
+170	Phát hiện:
+171	 câu
+172	 đoạn
+173	 ký tự
+174	tiêu đề chương được phát hiện
+175	… và
+176	Văn bản trống.
+177	 câu đã được tạo.
+178	Khóa API (tùy chọn)
+179	khóa API
+180	Hiện
+181	Lấy khóa
+182	Khóa chỉ được lưu trên máy này và chỉ gửi tới
+183	địa chỉ API bạn đã nhập
+184	.
+185	Chọn nhanh
+186	Địa chỉ API (Base URL)
+187	Địa chỉ hỗ trợ /chat/completions tương thích OpenAI
+188	Mô hình
+189	ID mô hình
+190	Nhập thủ công…
+191	Nhập ID mô hình
+192	Mức suy luận (effort)
+193	Thấp — nhanh và rẻ (khuyên dùng)
+194	Vừa
+195	Cao — chậm hơn nhưng kỹ hơn
+196	Gói · giới hạn sử dụng
+197	Gói có sẵn
+198	Tùy chỉnh
+199	Chọn một gói rồi chỉnh các số bên dưới. Giới hạn thực tế khác nhau theo mô hình và tài khoản, hãy kiểm tra ở trang sử dụng của Google AI Studio.
+200	Yêu cầu mỗi phút (RPM)
+201	Token mỗi phút (TPM)
+202	Yêu cầu mỗi ngày (RPD)
+203	Chờ giữa các yêu cầu (giây)
+204	Số yêu cầu đồng thời
+205	Số ký tự mỗi yêu cầu
+206	Hôm nay đã dùng
+207	 yêu cầu · Lần đặt lại tới
+208	Thiết lập sinh
+209	temperature (càng thấp càng nhất quán)
+210	Số token đầu ra tối đa (maxOutputTokens)
+211	Tắt bộ lọc an toàn (BLOCK_NONE) — để cảnh chiến đấu, bạo lực, lãng mạn không bị từ chối dịch
+212	Tắt suy luận (thinking) của mô hình Flash — nhanh hơn, toàn bộ giới hạn đầu ra dành cho bản dịch
+213	Khi phản hồi bị chặn hoặc trống
+214	Chia nhỏ và thử lại; chỉ bỏ qua câu vẫn bị chặn đến cùng
+215	Bỏ qua cả khối và ghi vào nhật ký
+216	Số câu mỗi yêu cầu
+217	Cài đặt
+218	Công cụ dịch AI
+219	Số câu trước gửi kèm làm ngữ cảnh
+220	Gửi các câu trước và bản dịch của chúng để tham khảo, giúp tên riêng và giọng văn liền mạch.
+221	Nguyên tắc dịch của dự án này
+222	Chỉ dẫn văn phong
+223	VD: Lời kể ở thì quá khứ. Nhân vật chính xưng ‘tôi’. Nữ chính nói lịch sự, bạn bè nói chuyện suồng sã.
+224	Bảng thuật ngữ
+225	Mỗi dòng một mục: nguyên văn = bản dịch&#10;衛宮士郎 = Emiya Shirou&#10;魔術師 = pháp sư
+226	AI sẽ luôn được yêu cầu dùng các bản dịch này.
+227	Trình soạn thảo
+228	Cỡ chữ
+229	Số câu mỗi trang
+230	Kiểm tra kết nối
+231	Áp dụng
+232	Đầu vào
+233	/ đầu ra
+234	(mỗi 1 triệu token)
+235	Hãy nhập ID mô hình đúng như trong tài liệu của nhà cung cấp.
+236	Đã đặt lại thủ công bộ đếm hằng ngày của Gemini.
+237	Hãy nhập địa chỉ API và mô hình.
+238	Hãy nhập khóa API và mô hình.
+239	Đang kiểm tra…
+240	Kết nối thành công ·
+241	Kiểm tra kết nối thành công (
+242	Kết nối thất bại:
+243	hết thời gian chờ
+244	Kiểm tra kết nối thất bại (
+245	Đã áp dụng cài đặt.
+246	〔Chưa dịch:
+247	Mục lục
+248	Xuất
+249	Tệp văn bản chỉ chứa bản dịch. Giữ nguyên ngắt đoạn.
+250	Sách điện tử có mục lục tạo từ tiêu đề chương.
+251	TXT song ngữ
+252	Bản gốc và bản dịch cạnh nhau theo từng đoạn.
+253	Đã xác nhận
+254	Đã sửa
+255	Bản nháp AI
+256	Chưa dịch
+257	Câu chưa có bản dịch
+258	Chèn nguyên văn
+259	Chèn dạng 〔Chưa dịch: nguyên văn〕
+260	Bỏ ra khi xuất
+261	Tên sách
+262	Tác giả / dịch giả
+263	tùy chọn
+264	Tự động nhận diện tiêu đề chương (câu bạn đánh dấu ‘tiêu đề chương’ luôn được dùng)
+265	Biểu thức chính quy để so với bản gốc hoặc bản dịch.
+266	_song_ngu.txt
+267	Đã tạo EPUB ·
+268	 chương
+269	Xuất thất bại:
+270	Đã sửa
+271	Bản dịch trống nên không thể xác nhận.
+272	Không có bản dịch AI.
+273	Gộp qua đoạn văn
+274	Câu tiếp theo mở đầu đoạn mới. Vẫn gộp?
+275	Gộp
+276	Sửa bản gốc · tách câu
+277	Câu sẽ được tách ở chỗ bạn xuống dòng (Enter). Câu đã tách sẽ mất bản dịch và AI có thể dịch lại.
+278	Dùng AI dịch lại các câu đã đổi
+279	Bản gốc trống.
+280	 câu sau khi tách.
+281	vừa xong
+282	 phút trước
+283	 giờ trước
+284	 ngày trước
+285	Mở thanh bên (Ctrl+B)
+286	xưởng dịch
+287	Thu gọn thanh bên (Ctrl+B)
+288	Bản dịch mới
+289	Tìm bản dịch
+290	Ngôn ngữ giao diện
+291	Đổi giao diện sáng/tối
+292	” — không có bản dịch phù hợp.
+293	Chưa có bản dịch nào.<br>Hãy tải TXT ở mục ‘Bản dịch mới’.
+294	Hôm nay
+295	Hôm qua
+296	7 ngày qua
+297	30 ngày qua
+298	Cũ hơn
+299	· đã dịch
+300	Thêm
+301	Tên dự án (bấm để sửa)
+302	Tìm trong bản gốc và bản dịch
+303	Kết quả
+304	Câu chưa xác nhận tiếp theo
+305	AI viết
+306	bản nháp
+307	, bạn hoàn thiện
+308	bản cuối
+309	.
+310	Thả tiểu thuyết dạng TXT vào: AI tách thành từng câu và dịch trước.
+311	Đối chiếu với bản gốc để trau chuốt, xác nhận rồi xuất ra TXT hoặc EPUB.
+312	Kéo tệp TXT hoặc PDF vào đây, hoặc bấm để chọn
+313	Tự nhận diện mã hóa TXT · Tự trích chữ từ PDF có thể chọn chữ · Cũng mở được tệp .duet được chia sẻ
+314	 · cần khóa API
+315	Gần đây
+316	 bản dịch
+317	 câu ·
+318	Dừng dịch
+319	Dừng ·
+320	Dùng AI dịch mọi câu chưa dịch
+321	Dịch bằng AI
+322	Xuất ra TXT·EPUB (Ctrl+E)
+323	Bảng trang·tìm kiếm (Ctrl+
+324	Nhập từ khóa để tìm
+325	trong bản gốc và bản dịch.
+326	 kết quả
+327	” — không có kết quả.
+328	AI đang dịch…
+329	Nhập bản dịch hoặc chạy dịch AI
+330	Tiêu đề chương ·
+331	Ẩn bản nháp AI
+332	Xem bản nháp AI
+333	Dùng AI dịch lại câu này (Alt+R)
+334	Quay về bản nháp AI (Alt+Z)
+335	Gộp với câu sau (Alt+M)
+336	Đánh dấu là tiêu đề chương (mục lục EPUB)
+337	Xác nhận (Ctrl+Enter: xác nhận rồi sang câu sau)
+338	Đã xác nhận
+339	trang · đã xác nhận
+340	· đã sửa
+341	· chưa dịch
+342	Dịch trang này bằng AI
+343	Xác nhận mọi câu AI/đã sửa
+344	Xác nhận cả trang
+345	Trang trước
+346	Trang sau
+347	— Trang cuối —
+348	đang chạy
+349	Cài đặt AI
+350	Số yêu cầu Gemini hôm nay (đặt lại lúc 08:00 UTC)
+351	 yêu cầu
+352	Token đã dùng trong phiên này
+353	Token
+354	· khoảng
+355	· bản gốc
+356	 ký tự · bản dịch
+357	Bộ nhớ trình duyệt
+358	Tự động lưu vào thư mục
+359	Tự động lưu trong trình duyệt
+360	Nhật ký
+361	Phím tắt
+362	Câu sau (khi đang gõ bản dịch)
+363	Câu trước
+364	Xuống dòng trong bản dịch
+365	Xác nhận rồi sang câu sau
+366	Câu sau / câu trước
+367	Đến câu chưa xác nhận tiếp theo
+368	Dùng AI dịch lại câu này
+369	Quay về bản nháp AI
+370	Gộp với câu sau
+371	Trang trước / sau
+372	Lưu ngay / xuất bản sao .duet
+373	Thanh bên / bảng trang
+374	Mở · nhập
+375	Tìm kiếm
+376	Trang này không còn câu chưa dịch. Hãy dùng nút ↻ để dịch lại từng câu.
+377	 câu đã xác nhận
+378	Không có câu nào để xác nhận.
+379	Tất cả câu đã được xác nhận! 🎉
+380	Thả tệp để mở
+381	Dự án dịch Duet
+382	TXT · PDF · Dự án Duet
+383	Tất cả tệp
+384	Tệp văn bản
+385	Sách điện tử EPUB
+386	Chọn thư mục lưu bản dịch
+387	Địa chỉ này không được phép.
+388	AI đang dịch
+389	Đang dịch. Lưu phần đã xong và thoát?
+390	Lưu và thoát
+391	Tải danh sách mô hình
+392	Đã tải danh sách mô hình
+393	Không tải được danh sách mô hình: 
+394	Mô hình này không dùng được nên đã đổi:
+395	Không tìm thấy mô hình. Trong Cài đặt, bấm ‘Tải danh sách mô hình’ rồi chọn mô hình hiện dùng được.
+396	Giữ lại bản dịch trước
+397	Không dùng
+398	Chuyển các câu đã dịch từ bản ghi trước của cùng tác phẩm sang các câu vừa tách lại. Không dùng lại API.
+399	Sau đó chuyển bản ghi cũ vào Thùng rác
+400	Không đọc được bản ghi trước: 
+401	bản dịch trước
+402	 câu được giữ lại
+403	Có mô hình mới hơn nên đã tự động đổi:
+404	Tự động đổi khi có mô hình mới cùng dòng
+405	Tên tệp
+406	Bạn vẫn có thể đổi trong cửa sổ lưu.
+407	Không lưu được cài đặt: 
+408	Tệp cài đặt
+409	Không đọc được tệp cài đặt: 
+410	Gói có sẵn cũng đã được chỉnh theo mô hình:
+411	Đang chờ kết nối internet
+412	Thử kết nối lại sau
+413	AI dịch lại
+414	Mất kết nối — đã giữ các câu đã nhận và sẽ dịch tiếp phần còn lại:
+415	Dịch tiếp
+416	Đã dừng dịch vì mất kết nối internet. Các bản dịch đã nhận đã được lưu.
+417	Không có gì để dịch tiếp.
+418	Có bản dịch AI chưa hoàn thành
+419	Không có gì để hoàn tác.
+420	Không có gì để làm lại.
+421	Đã hoàn tác:
+422	Đã làm lại:
+423	Sửa bản dịch
+424	Bỏ xác nhận
+425	Đánh dấu là tiêu đề chương
+426	Gộp câu
+427	Không thể xóa câu cuối cùng.
+428	Xóa câu
+429	Đã xóa câu.
+430	Hoàn tác
+431	Sửa nguyên văn
+432	Tách câu
+433	Không tìm thấy từ điển ruby.
+434	Đang tải từ điển ruby…
+435	Không thể hiển thị ruby: 
+436	Hoàn tác (Ctrl+Z)
+437	Làm lại (Ctrl+Y · Ctrl+Shift+Z)
+438	Xóa câu (Alt+Delete) — hoàn tác bằng Ctrl+Z
+439	Hiển thị cách đọc (ruby) phía trên kanji trong nguyên văn tiếng Nhật
+440	Ruby
+441	Hoàn tác / Làm lại
+442	Cập nhật
+443	Phiên bản mới
+444	Kiểm tra cập nhật thất bại: 
+445	Đang tải phiên bản mới:
+446	 đã sẵn sàng.
+447	Khởi động lại để cập nhật
+448	 đã có.
+449	Mở trang tải xuống
+450	Đang dịch. Lưu kết quả hiện có và cập nhật? Sau khi khởi động lại, bạn có thể tiếp tục bằng “Dịch tiếp”.
+451	Lưu và cập nhật
+452	Không thể cài đặt bản cập nhật. Hãy khởi động lại ứng dụng.
+453	Mô hình này không thể tắt suy nghĩ (thinking) nên bản dịch có thể chậm.
+454	Tắt suy nghĩ (thinking) — nhanh hơn, giới hạn token đầu ra chỉ dùng cho bản dịch (mô hình không tắt được thì dùng mức thấp nhất)
+455	Nhanh nhất · đôi khi bỏ sót câu trong đoạn dài
+456	Nhanh và ổn định
+457	Chậm · không tắt được suy luận
+458	Nhanh nhất · chất lượng thấp hơn
+459	Chậm · chất lượng cao nhất
+460	Nhanh · đắt
+461	Nhanh nhất · chất lượng thấp hơn một bậc
+462	Đề xuất
+463	Mô hình này suy nghĩ lâu với từng câu nên dịch chậm.
+464	Mô hình này nhanh nhưng có thể bỏ sót câu hoặc giảm chất lượng.
+465	Đề xuất:
+466	Chuyển sang mô hình đề xuất
+467	câu đầu
+468	tổng
+469	mỗi câu
+470	Thông tin ứng dụng
+471	Kiểm tra cập nhật
+472	Đang kiểm tra…
+473	Bạn đang dùng phiên bản mới nhất.
+474	đang tải…
+475	sẵn sàng cài đặt
+476	Cập nhật ngay
+477	Không kiểm tra cập nhật ở chế độ phát triển.
+478	Cỡ chữ (Ctrl + con lăn chuột · Ctrl + / Ctrl − / Ctrl 0)
+479	Nhỏ hơn
+480	Lớn hơn
+481	Khung câu và chữ cùng lớn lên. Mặc định 100% (•) · có thể dùng Ctrl + con lăn chuột
+482	Chữ lớn hơn / nhỏ hơn / mặc định

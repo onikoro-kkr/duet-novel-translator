@@ -1,0 +1,483 @@
+0	Bahasa Jepang
+1	Bahasa Inggris
+2	Bahasa Mandarin (Sederhana)
+3	Bahasa Mandarin (Tradisional)
+4	Bahasa Korea
+5	Bahasa Prancis
+6	Bahasa Jerman
+7	Bahasa Spanyol
+8	Bahasa Rusia
+9	Bahasa Italia
+10	Bahasa Portugis
+11	Bahasa Vietnam
+12	Bahasa Thai
+13	Bahasa Indonesia
+14	Claude Opus 5.5 — kualitas terbaik
+15	Claude Sonnet 5.5 — seimbang (paling hemat)
+16	Claude Haiku 5.5 — tercepat dan termurah
+17	API kompatibel
+18	DeepSeek · OpenRouter · Ollama, dll.
+19	Kosongkan untuk model lokal
+20	Ollama (PC ini)
+21	LM Studio (PC ini)
+22	Belum ada model
+23	A · Tingkat gratis — Flash
+24	B · Tingkat gratis — Flash-Lite
+25	C · Tier 1 berbayar (penagihan aktif)
+26	Batas permintaan harian (
+27	 permintaan) tercapai.
+28	OK
+29	Batal
+30	Kesalahan jaringan:
+31	Gagal memuat Anthropic SDK. Periksa koneksi internet Anda.
+32	Format respons tidak valid
+33	Jumlah kalimat tidak cocok
+34	Masukkan alamat dan model API kompatibel di Pengaturan.
+35	Di Pengaturan, masukkan
+36	kunci API.
+37	Model menolak menerjemahkan bagian ini.
+38	Respons mencapai batas panjang.
+39	Menunggu batas Gemini
+40	 dtk
+41	Kuota harian Gemini habis (429).
+42	 dtk, lalu dicoba lagi (
+43	coba lagi dalam
+44	 dtk (
+45	Gemini memblokir permintaan (
+46	Gemini mengembalikan respons kosong.
+47	Respons mencapai batas maxOutputTokens.
+48	Diblokir filter Gemini (
+49	Respons kosong.
+50	Terjemahan diblokir oleh filter konten.
+51	dilewati —
+52	→ dipecah dan dicoba lagi
+53	Kesalahan permintaan (400):
+54	Kunci API tidak valid (401). Periksa pengaturan.
+55	Kunci API ini tidak bisa memakai model yang dipilih (403).
+56	Batas permintaan terlampaui (429). Coba lagi nanti atau kurangi permintaan bersamaan.
+57	API sedang sibuk. Silakan coba lagi sebentar lagi.
+58	Model tidak ditemukan. Coba model lain di Pengaturan.
+59	terjemahan
+60	Terjemahan sedang berjalan.
+61	Tidak ada kalimat untuk diterjemahkan.
+62	Masukkan dulu alamat dan model API kompatibel di Pengaturan.
+63	Terlebih dahulu, di Pengaturan masukkan
+64	 permintaan) sudah tercapai.
+65	dimulai —
+66	 kalimat /
+67	 permintaan
+68	· jeda
+69	 dtk · bersamaan
+70	terjemahan ulang
+71	gagal —
+72	 kalimat dilewati (lihat log)
+73	dihentikan
+74	selesai
+75	— berhasil
+76	· gagal
+77	· dilewati
+78	Terjemahan dihentikan.
+79	 kalimat selesai,
+80	 kalimat gagal
+81	 kalimat: AI
+82	selesai
+83	Terjemahan dijeda karena batas harian —
+84	Batas permintaan harian tercapai
+85	Terjemahan dijeda dengan aman. Semua hasil terjemahan sejauh ini tetap tersimpan.
+86	Terpakai hari ini:
+87	 permintaan · Reset berikutnya:
+88	(setiap hari pukul 08:00 UTC)
+89	Jika kuota Google Anda sebenarnya masih tersisa, Anda bisa mereset hitungan secara manual atau menaikkan nilai RPD di Pengaturan.
+90	Tutup
+91	Reset hitungan
+92	Hitungan permintaan harian direset secara manual.
+93	Hitungan harian direset.
+94	Log aktivitas
+95	Belum ada catatan.
+96	Salin
+97	Log disalin.
+98	Ini bukan file proyek Duet.
+99	Tersimpan
+100	Buka folder
+101	(folder belum diatur)
+102	Penyimpanan browser ini
+103	Gagal membaca terjemahan:
+104	Penyimpanan otomatis gagal:
+105	Tersimpan.
+106	Menyimpan…
+107	Diubah
+108	Lokasi:
+109	Disimpan otomatis di browser
+110	Duet — Studio Penerjemahan Novel
+111	Tempat menyimpan terjemahan
+112	Terjemahan Anda
+113	disimpan otomatis sebagai file .duet
+114	 di folder berikut pada PC ini. Anda bisa membukanya lagi kapan saja, bahkan tanpa internet. Bisa diubah nanti lewat ‘Folder penyimpanan’ di bagian bawah bilah samping.
+115	Pilih folder lain…
+116	Gunakan folder ini
+117	Di versi browser, terjemahan disimpan di penyimpanan browser. Di aplikasi desktop Anda bisa memilih folder.
+118	Folder penyimpanan
+119	Terjemahan (.duet) disimpan otomatis di folder ini. Jika diganti, daftar akan menampilkan terjemahan di folder baru, dan pekerjaan yang sedang dibuka juga disimpan di sana. File di folder lama tetap di tempatnya.
+120	Folder penyimpanan:
+121	Terjemahan sedang berjalan
+122	Terjemahan AI sedang berjalan. Hentikan dan buka yang lain?
+123	Hentikan dan buka
+124	Gagal membuka:
+125	Terjemahan AI sedang berjalan. Hentikan dan keluar?
+126	Ganti nama
+127	Tampilkan di folder
+128	Ekspor sebagai file .duet (untuk dibagikan)
+129	Hapus
+130	Hapus terjemahan
+131	” — hapus?
+132	File dipindahkan ke Recycle Bin, jadi bisa dipulihkan bila perlu.
+133	Akan dihapus dari penyimpanan browser dan tidak bisa dibatalkan.
+134	Dihapus.
+135	Gagal membuka file:
+136	 (salinan)
+137	 ditambahkan ke terjemahan Anda.
+138	Gagal membuka proyek:
+139	Hanya file .txt, .pdf, dan .duet yang bisa dibuka.
+140	PDF yang dilindungi kata sandi tidak bisa dibuka. Hapus kata sandinya lalu coba lagi.
+141	Gagal membaca PDF:
+142	Ekstrak teks dari PDF
+143	Memuat…
+144	 halaman dibaca… (offline, tanpa AI)
+145	PDF tanpa teks
+146	: tidak ada teks yang ditemukan.
+147	Sepertinya ini
+148	PDF gambar
+149	 hasil pindaian buku. PDF seperti ini perlu pengenalan teks (OCR), jadi belum bisa diimpor.
+150	Ekstrak teksnya dengan program OCR lalu impor sebagai TXT, atau gunakan PDF yang teksnya bisa dipilih.
+151	Deteksi otomatis
+152	Proyek terjemahan baru
+153	Nama proyek
+154	Rapikan PDF (
+155	Halaman
+156	 · teks vertikal terdeteksi
+157	Hapus header, footer, dan nomor halaman
+158	Hapus teks kecil (ruby, nomor catatan kaki)
+159	Encoding file
+160	Bahasa sumber
+161	Bahasa sasaran
+162	Pratinjau pemisahan kalimat
+163	Langsung mulai terjemahan AI untuk semuanya setelah dibuat
+164	Untuk terjemahan AI, masukkan kunci API penyedia AI (Claude, ChatGPT, Gemini, dll.) di Pengaturan. Tanpa kunci pun Anda tetap bisa membuat proyek dan menerjemahkan sendiri.
+165	Buat proyek
+166	Baris berulang:
+167	 dihapus
+168	Teks kecil:
+169	Baris digabung menjadi paragraf.
+170	Terdeteksi:
+171	 kalimat
+172	 paragraf
+173	 karakter
+174	judul bab terdeteksi
+175	… dan
+176	Teks kosong.
+177	 kalimat dibuat.
+178	Kunci API (opsional)
+179	kunci API
+180	Tampilkan
+181	Dapatkan kunci
+182	Kunci hanya disimpan di PC ini dan hanya dikirim ke
+183	alamat API yang Anda masukkan
+184	.
+185	Pilihan cepat
+186	Alamat API (Base URL)
+187	Alamat yang mendukung /chat/completions kompatibel OpenAI
+188	Model
+189	ID model
+190	Ketik manual…
+191	Ketik ID model
+192	Tingkat penalaran (effort)
+193	Rendah — cepat dan murah (disarankan)
+194	Sedang
+195	Tinggi — lebih lambat tapi lebih teliti
+196	Paket · batas pemakaian
+197	Paket bawaan
+198	Kustom
+199	Pilih paket, lalu ubah angka di bawah. Batas sebenarnya berbeda per model dan akun, jadi periksa di halaman pemakaian Google AI Studio.
+200	Permintaan per menit (RPM)
+201	Token per menit (TPM)
+202	Permintaan per hari (RPD)
+203	Jeda antarpermintaan (dtk)
+204	Permintaan bersamaan
+205	Karakter per permintaan
+206	Terpakai hari ini
+207	 permintaan · Reset berikutnya
+208	Pembuatan
+209	temperature (makin rendah makin konsisten)
+210	Token keluaran maksimum (maxOutputTokens)
+211	Matikan filter keamanan (BLOCK_NONE) — agar adegan pertarungan, kekerasan, atau romansa tidak ditolak
+212	Matikan penalaran (thinking) model Flash — lebih cepat, seluruh batas keluaran dipakai untuk terjemahan
+213	Jika respons diblokir atau kosong
+214	Pecah dan coba lagi; lewati hanya kalimat yang tetap diblokir
+215	Lewati seluruh potongan dan catat di log
+216	Kalimat per permintaan
+217	Pengaturan
+218	Mesin terjemahan AI
+219	Jumlah kalimat sebelumnya yang dikirim sebagai konteks
+220	Mengirim kalimat sebelumnya beserta terjemahannya sebagai acuan agar nama dan gaya bahasa tetap konsisten.
+221	Pedoman terjemahan proyek ini
+222	Instruksi gaya
+223	mis. Narasi dalam bentuk lampau. Tokoh utama menyebut dirinya ‘aku’. Heroine berbicara sopan; antarteman bicara santai.
+224	Glosarium
+225	Satu per baris: sumber = terjemahan&#10;衛宮士郎 = Shirou Emiya&#10;魔術師 = penyihir
+226	AI diminta selalu memakai terjemahan ini.
+227	Editor
+228	Ukuran huruf
+229	Kalimat per halaman
+230	Uji koneksi
+231	Terapkan
+232	Masukan
+233	/ keluaran
+234	(per 1 juta token)
+235	Ketik ID model persis seperti di dokumentasi penyedia.
+236	Hitungan harian Gemini direset secara manual.
+237	Masukkan alamat API dan model.
+238	Masukkan kunci API dan model.
+239	Menguji…
+240	Terhubung ·
+241	Uji koneksi berhasil (
+242	Koneksi gagal:
+243	waktu habis
+244	Uji koneksi gagal (
+245	Pengaturan diterapkan.
+246	〔Belum diterjemahkan:
+247	Daftar isi
+248	Ekspor
+249	File teks berisi terjemahan saja. Paragraf tetap terjaga.
+250	E-book dengan daftar isi dari judul bab.
+251	TXT dwibahasa
+252	Teks asli dan terjemahan berdampingan, per paragraf.
+253	Dikonfirmasi
+254	Diedit
+255	Draf AI
+256	Belum diterjemahkan
+257	Kalimat tanpa terjemahan
+258	Masukkan teks asli
+259	Masukkan sebagai 〔Belum diterjemahkan: asli〕
+260	Jangan disertakan
+261	Judul buku
+262	Penulis / penerjemah
+263	opsional
+264	Deteksi judul bab otomatis (kalimat yang ditandai ‘judul bab’ selalu dipakai)
+265	Ekspresi reguler yang dicocokkan dengan teks asli atau terjemahan.
+266	_dwibahasa.txt
+267	EPUB dibuat ·
+268	 bab
+269	Ekspor gagal:
+270	Diedit
+271	Terjemahan kosong sehingga tidak bisa dikonfirmasi.
+272	Tidak ada terjemahan AI.
+273	Gabung melewati paragraf
+274	Kalimat berikutnya memulai paragraf baru. Tetap gabungkan?
+275	Gabungkan
+276	Edit teks asli · pisah
+277	Kalimat dipisah di tempat Anda menambahkan baris baru (Enter). Kalimat yang dipisah kehilangan terjemahannya dan bisa diterjemahkan ulang oleh AI.
+278	Terjemahkan ulang kalimat yang diubah dengan AI
+279	Teks asli kosong.
+280	 kalimat setelah dipisah.
+281	baru saja
+282	 mnt lalu
+283	 jam lalu
+284	 hari lalu
+285	Buka bilah samping (Ctrl+B)
+286	studio terjemahan
+287	Ciutkan bilah samping (Ctrl+B)
+288	Terjemahan baru
+289	Cari terjemahan
+290	Bahasa tampilan
+291	Ganti tema
+292	” — tidak ada terjemahan yang cocok.
+293	Belum ada terjemahan.<br>Muat TXT dari ‘Terjemahan baru’.
+294	Hari ini
+295	Kemarin
+296	7 hari terakhir
+297	30 hari terakhir
+298	Lebih lama
+299	· diterjemahkan
+300	Lainnya
+301	Nama proyek (klik untuk mengubah)
+302	Cari teks asli dan terjemahan
+303	Hasil
+304	Kalimat belum dikonfirmasi berikutnya
+305	AI membuat
+306	draf
+307	, Anda membuat
+308	versi akhir
+309	.
+310	Masukkan novel dalam TXT: AI memecahnya per kalimat dan menerjemahkannya lebih dulu.
+311	Poles dan konfirmasi berdampingan dengan teks asli, lalu ekspor ke TXT atau EPUB.
+312	Seret file TXT atau PDF ke sini, atau klik untuk memilih
+313	Encoding TXT dideteksi otomatis · Teks diekstrak dari PDF yang teksnya bisa dipilih · File .duet kiriman orang lain juga bisa dibuka
+314	 · perlu kunci API
+315	Pekerjaan terbaru
+316	 terjemahan
+317	 kalimat ·
+318	Hentikan terjemahan
+319	Hentikan ·
+320	Terjemahkan semua kalimat yang belum diterjemahkan dengan AI
+321	Terjemahan AI
+322	Ekspor ke TXT·EPUB (Ctrl+E)
+323	Panel halaman·pencarian (Ctrl+
+324	Ketik kata kunci untuk mencarinya
+325	di teks asli dan terjemahan.
+326	 hasil
+327	” — tidak ada hasil.
+328	AI sedang menerjemahkan…
+329	Ketik terjemahan atau jalankan terjemahan AI
+330	Judul bab ·
+331	Sembunyikan draf AI
+332	Lihat draf AI
+333	Terjemahkan ulang kalimat ini dengan AI (Alt+R)
+334	Kembali ke draf AI (Alt+Z)
+335	Gabung dengan kalimat berikutnya (Alt+M)
+336	Tandai sebagai judul bab (daftar isi EPUB)
+337	Konfirmasi (Ctrl+Enter: konfirmasi lalu lanjut)
+338	Dikonfirmasi
+339	halaman · dikonfirmasi
+340	· diedit
+341	· belum diterjemahkan
+342	Terjemahkan halaman ini dengan AI
+343	Konfirmasi semua kalimat AI/diedit
+344	Konfirmasi halaman
+345	Halaman sebelumnya
+346	Halaman berikutnya
+347	— Halaman terakhir —
+348	berjalan
+349	Pengaturan AI
+350	Permintaan Gemini hari ini (reset pukul 08:00 UTC)
+351	 permintaan
+352	Token yang dipakai di sesi ini
+353	Token
+354	· sekitar
+355	· asli
+356	 kar. · terjemahan
+357	Penyimpanan browser
+358	Disimpan otomatis ke folder
+359	Disimpan otomatis di browser
+360	Log
+361	Pintasan
+362	Kalimat berikutnya (saat mengetik terjemahan)
+363	Kalimat sebelumnya
+364	Baris baru di dalam terjemahan
+365	Konfirmasi lalu ke kalimat berikutnya
+366	Kalimat berikutnya / sebelumnya
+367	Ke kalimat belum dikonfirmasi berikutnya
+368	Terjemahkan ulang kalimat ini dengan AI
+369	Kembali ke draf AI
+370	Gabung dengan kalimat berikutnya
+371	Halaman sebelumnya / berikutnya
+372	Simpan sekarang / ekspor salinan .duet
+373	Bilah samping / panel halaman
+374	Buka · impor
+375	Cari
+376	Halaman ini tidak punya kalimat yang belum diterjemahkan. Gunakan tombol ↻ untuk menerjemahkan ulang kalimat satu per satu.
+377	 kalimat dikonfirmasi
+378	Tidak ada kalimat untuk dikonfirmasi.
+379	Semua kalimat sudah dikonfirmasi! 🎉
+380	Lepaskan file untuk membukanya
+381	Proyek terjemahan Duet
+382	TXT · PDF · Proyek Duet
+383	Semua file
+384	File teks
+385	E-book EPUB
+386	Pilih folder untuk terjemahan Anda
+387	Alamat ini tidak diizinkan.
+388	Terjemahan AI sedang berjalan
+389	Terjemahan sedang berjalan. Simpan hasil sejauh ini lalu keluar?
+390	Simpan dan keluar
+391	Muat daftar model
+392	Daftar model dimuat
+393	Gagal memuat daftar model: 
+394	Model itu tidak tersedia, jadi diganti:
+395	Model tidak ditemukan. Di Pengaturan, klik ‘Muat daftar model’ lalu pilih model yang tersedia.
+396	Bawa terjemahan sebelumnya
+397	Jangan gunakan
+398	Memindahkan kalimat yang sudah diterjemahkan dari catatan sebelumnya untuk karya yang sama ke kalimat yang baru dipisah. API tidak dipakai lagi.
+399	Setelah itu pindahkan catatan lama ke Recycle Bin
+400	Gagal membaca catatan sebelumnya: 
+401	terjemahan sebelumnya
+402	 kalimat dibawa
+403	Model yang lebih baru sudah keluar, jadi diganti otomatis:
+404	Ganti otomatis jika ada model baru dari keluarga yang sama
+405	Nama file
+406	Anda masih bisa mengubahnya di jendela simpan.
+407	Gagal menyimpan pengaturan: 
+408	File pengaturan
+409	Gagal membaca file pengaturan: 
+410	Paket bawaan juga disesuaikan dengan model:
+411	Menunggu koneksi internet
+412	Mencoba menyambung lagi dalam
+413	Terjemah ulang AI
+414	Koneksi terputus — kalimat yang sudah diterima disimpan, sisanya akan dilanjutkan:
+415	Lanjutkan terjemahan
+416	Terjemahan berhenti karena koneksi internet terputus. Terjemahan yang diterima sudah disimpan.
+417	Tidak ada yang perlu dilanjutkan.
+418	Ada terjemahan AI yang belum selesai
+419	Tidak ada yang bisa dibatalkan.
+420	Tidak ada yang bisa diulang.
+421	Dibatalkan:
+422	Diulang:
+423	Edit terjemahan
+424	Batalkan konfirmasi
+425	Tandai sebagai judul bab
+426	Gabungkan kalimat
+427	Kalimat terakhir tidak bisa dihapus.
+428	Hapus kalimat
+429	Kalimat dihapus.
+430	Batalkan
+431	Edit teks asli
+432	Pisah kalimat
+433	Kamus ruby tidak ditemukan.
+434	Memuat kamus ruby…
+435	Tidak bisa menampilkan ruby: 
+436	Batalkan (Ctrl+Z)
+437	Ulangi (Ctrl+Y · Ctrl+Shift+Z)
+438	Hapus kalimat (Alt+Delete) — batalkan dengan Ctrl+Z
+439	Tampilkan cara baca (ruby) di atas kanji pada teks Jepang
+440	Ruby
+441	Batalkan / Ulangi
+442	Pembaruan
+443	Versi baru
+444	Gagal memeriksa pembaruan: 
+445	Mengunduh versi baru:
+446	 sudah siap.
+447	Mulai ulang untuk memperbarui
+448	 sudah tersedia.
+449	Buka halaman unduhan
+450	Terjemahan sedang berjalan. Simpan hasil sejauh ini dan perbarui? Setelah memulai ulang, lanjutkan dengan “Lanjutkan terjemahan”.
+451	Simpan dan perbarui
+452	Tidak bisa memasang pembaruan. Coba mulai ulang aplikasi.
+453	Model ini tidak bisa mematikan penalaran (thinking), jadi terjemahan mungkin lambat.
+454	Matikan penalaran (thinking) — lebih cepat, dan batas token keluaran hanya dipakai untuk terjemahan (model yang tidak bisa mematikannya memakai tingkat terendah)
+455	Tercepat · kadang melewatkan kalimat pada teks panjang
+456	Cepat dan andal
+457	Lambat · penalaran tidak bisa dimatikan
+458	Tercepat · kualitas lebih rendah
+459	Lambat · kualitas terbaik
+460	Cepat · mahal
+461	Tercepat · kualitas satu tingkat di bawah
+462	Direkomendasikan
+463	Model ini berpikir lama untuk setiap kalimat, jadi terjemahannya lambat.
+464	Model ini cepat, tetapi bisa melewatkan kalimat atau kualitasnya turun.
+465	Direkomendasikan:
+466	Ganti ke model yang direkomendasikan
+467	kalimat pertama
+468	total
+469	per kalimat
+470	Info aplikasi
+471	Periksa pembaruan
+472	Memeriksa…
+473	Anda memakai versi terbaru.
+474	sedang diunduh…
+475	siap dipasang
+476	Perbarui sekarang
+477	Pembaruan tidak diperiksa dalam mode pengembangan.
+478	Ukuran teks (Ctrl + roda mouse · Ctrl + / Ctrl − / Ctrl 0)
+479	Lebih kecil
+480	Lebih besar
+481	Kotak kalimat dan teks membesar bersama. Bawaan 100% (•) · juga Ctrl + roda mouse
+482	Teks lebih besar / kecil / bawaan

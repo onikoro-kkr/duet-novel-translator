@@ -1,0 +1,483 @@
+0	Japanese
+1	English
+2	Chinese (Simplified)
+3	Chinese (Traditional)
+4	Korean
+5	French
+6	German
+7	Spanish
+8	Russian
+9	Italian
+10	Portuguese
+11	Vietnamese
+12	Thai
+13	Indonesian
+14	Claude Opus 5.5 — best quality
+15	Claude Sonnet 5.5 — balanced (best value)
+16	Claude Haiku 5.5 — fastest and cheapest
+17	Compatible API
+18	DeepSeek · OpenRouter · Ollama, etc.
+19	Leave empty for local models
+20	Ollama (this PC)
+21	LM Studio (this PC)
+22	No model set
+23	A · Free tier — Flash
+24	B · Free tier — Flash-Lite
+25	C · Paid Tier 1 (billing enabled)
+26	Daily request limit (
+27	 requests) reached.
+28	OK
+29	Cancel
+30	Network error:
+31	Couldn't load the Anthropic SDK. Check your internet connection.
+32	Invalid response format
+33	Sentence count mismatch
+34	Enter the compatible API's address and model in Settings.
+35	In Settings, enter your
+36	API key.
+37	The model declined to translate this passage.
+38	The response hit the length limit.
+39	Waiting for Gemini limits
+40	s
+41	Gemini daily quota exhausted (429).
+42	s, then retrying (
+43	retry in
+44	s (
+45	Gemini blocked the request (
+46	Gemini returned an empty response.
+47	The response hit the maxOutputTokens limit.
+48	Blocked by Gemini's filter (
+49	The response is empty.
+50	Translation was blocked by the content filter.
+51	skipped —
+52	→ splitting and retrying
+53	Request error (400):
+54	Invalid API key (401). Check your settings.
+55	This API key can't use the selected model (403).
+56	Rate limit exceeded (429). Try again later or lower the number of concurrent requests.
+57	The API is busy. Please try again shortly.
+58	Model not found. Try another model in Settings.
+59	translation
+60	A translation is already running.
+61	No sentences to translate.
+62	First enter the compatible API address and model in Settings.
+63	First, in Settings, enter your
+64	 requests) already reached.
+65	started —
+66	 sentences /
+67	 requests
+68	· interval
+69	s · concurrency
+70	retranslation
+71	failed —
+72	 sentences skipped (see log)
+73	stopped
+74	finished
+75	— done
+76	· failed
+77	· skipped
+78	Translation stopped.
+79	 sentences done,
+80	 sentences failed
+81	 sentences: AI
+82	complete
+83	Translation paused at the daily limit —
+84	Daily request limit reached
+85	Translation was paused safely. Everything translated so far is kept.
+86	Used today:
+87	 requests · Next reset:
+88	(daily at 08:00 UTC)
+89	If your Google quota actually has room left, you can reset the count manually or raise the RPD value in Settings.
+90	Close
+91	Reset count
+92	Daily request count reset manually.
+93	Daily count reset.
+94	Activity log
+95	No entries yet.
+96	Copy
+97	Log copied.
+98	This is not a Duet project file.
+99	Saved
+100	Open folder
+101	(no folder set)
+102	This browser's storage
+103	Couldn't read translation records:
+104	Autosave failed:
+105	Saved.
+106	Saving…
+107	Edited
+108	Location:
+109	Autosaved to browser storage
+110	Duet — Novel Translation Studio
+111	Where to keep your translations
+112	Your translations are
+113	saved automatically as .duet files
+114	 in the folder below on this PC. You can reopen them any time, even offline. You can change it later under ‘Storage folder’ at the bottom of the sidebar.
+115	Choose another folder…
+116	Use this folder
+117	In the browser version, records are kept in browser storage. In the desktop app you can choose a folder.
+118	Storage folder
+119	Translation records (.duet) are saved automatically in this folder. If you change it, the list shows the records in the new folder, and the work you have open is saved there too. Files in the old folder stay where they are.
+120	Storage folder:
+121	Translation in progress
+122	AI translation is running. Stop it and open another record?
+123	Stop and open
+124	Couldn't open the record:
+125	AI translation is running. Stop it and leave?
+126	Rename
+127	Show in folder
+128	Export as .duet file (for sharing)
+129	Delete
+130	Delete translation record
+131	” — delete this record?
+132	The file goes to the Recycle Bin, so you can restore it if needed.
+133	It will be removed from browser storage and can't be undone.
+134	Deleted.
+135	Couldn't open the file:
+136	 (copy)
+137	 was added to your translation records.
+138	Couldn't open the project:
+139	Only .txt, .pdf and .duet files can be opened.
+140	Password-protected PDFs can't be opened. Remove the password and try again.
+141	Can't read the PDF:
+142	Extract text from PDF
+143	Loading…
+144	 pages read… (offline, no AI used)
+145	PDF has no text
+146	: no text found.
+147	It looks like a scanned
+148	image PDF
+149	. PDFs like this need text recognition (OCR), so they can't be imported yet.
+150	Extract the text with an OCR program and import it as TXT, or use a PDF whose text can be selected.
+151	Auto-detect
+152	New translation project
+153	Project name
+154	PDF cleanup (
+155	Pages
+156	 · vertical text detected
+157	Remove headers, footers and page numbers
+158	Remove small text (ruby, footnote marks)
+159	File encoding
+160	Source language
+161	Target language
+162	Sentence split preview
+163	Start AI translation of everything right after creating
+164	To use AI translation, enter an API key for an AI provider (Claude, ChatGPT, Gemini, etc.) in Settings. You can still create projects and translate by hand without a key.
+165	Create project
+166	Repeated lines:
+167	 removed
+168	Small text:
+169	Joined line breaks into paragraphs.
+170	Detected:
+171	 sentences
+172	 paragraphs
+173	 characters
+174	chapter headings detected
+175	… plus
+176	The text is empty.
+177	 sentences created.
+178	API key (optional)
+179	API key
+180	Show
+181	Get a key
+182	Your key is stored only on this PC and sent only to
+183	the API address you entered
+184	.
+185	Quick pick
+186	API address (Base URL)
+187	An address supporting the OpenAI-compatible /chat/completions
+188	Model
+189	Model ID
+190	Enter manually…
+191	Enter a model ID
+192	Reasoning effort
+193	Low — fast and cheap (recommended)
+194	Medium
+195	High — slower but more careful
+196	Plan · usage limits
+197	Plan preset
+198	Custom
+199	Pick a preset, then adjust the numbers below. Actual limits vary by model and account, so check the usage page in Google AI Studio.
+200	Requests per minute (RPM)
+201	Tokens per minute (TPM)
+202	Requests per day (RPD)
+203	Wait between requests (s)
+204	Concurrent requests
+205	Characters per request
+206	Used today
+207	 requests · Next reset
+208	Generation
+209	temperature (lower = more consistent)
+210	Max output tokens (maxOutputTokens)
+211	Turn off safety filters (BLOCK_NONE) — so fight, violence or romance scenes aren't refused
+212	Turn off thinking on Flash models — faster, and the output limit goes to the translation only
+213	On blocked or empty responses
+214	Split and retry; skip only sentences that stay blocked
+215	Skip the whole chunk and log it
+216	Sentences per request
+217	Settings
+218	AI translation engine
+219	Previous sentences sent as context
+220	Sends earlier sentences and their translations for reference so names and tone stay consistent.
+221	Translation guidelines for this project
+222	Style instructions
+223	e.g. Narration in past tense. The protagonist refers to himself as ‘I’. The heroine speaks politely; friends talk casually.
+224	Glossary
+225	One per line: source = translation&#10;衛宮士郎 = Shirou Emiya&#10;魔術師 = magus
+226	The AI is told to always use these translations.
+227	Editor
+228	Font size
+229	Sentences per page
+230	Test connection
+231	Apply
+232	Input
+233	/ output
+234	(per 1M tokens)
+235	Enter the model ID exactly as in the provider's documentation.
+236	Gemini daily request count reset manually.
+237	Enter the API address and model.
+238	Enter the API key and model.
+239	Testing…
+240	Connected ·
+241	Connection test succeeded (
+242	Connection failed:
+243	timed out
+244	Connection test failed (
+245	Settings applied.
+246	〔Untranslated:
+247	Contents
+248	Export
+249	A text file with only the translation. Paragraph breaks are kept.
+250	An e-book with a table of contents built from chapter headings.
+251	Bilingual TXT
+252	Original and translation side by side, paragraph by paragraph.
+253	Confirmed
+254	Edited
+255	AI draft
+256	Untranslated
+257	Sentences with no translation
+258	Insert the original text
+259	Insert as 〔Untranslated: original〕
+260	Leave them out
+261	Book title
+262	Author / translator
+263	optional
+264	Detect chapter headings automatically (sentences you marked as ‘chapter heading’ are always used)
+265	A regular expression matched against the original or the translation.
+266	_bilingual.txt
+267	EPUB created ·
+268	 chapters
+269	Export failed:
+270	Edited
+271	The translation is empty, so it can't be confirmed.
+272	No AI translation available.
+273	Merge across paragraphs
+274	The next sentence starts a new paragraph. Merge anyway?
+275	Merge
+276	Edit original · split
+277	The sentence is split wherever you add a line break (Enter). Split sentences lose their translation and can be translated again by AI.
+278	Retranslate changed sentences with AI
+279	The original is empty.
+280	 sentences after the split.
+281	just now
+282	 min ago
+283	 hr ago
+284	 days ago
+285	Open sidebar (Ctrl+B)
+286	translation studio
+287	Collapse sidebar (Ctrl+B)
+288	New translation
+289	Search translations
+290	Display language
+291	Toggle theme
+292	” — no matching records.
+293	No translations yet.<br>Load a TXT file from ‘New translation’.
+294	Today
+295	Yesterday
+296	Previous 7 days
+297	Previous 30 days
+298	Older
+299	· translated
+300	More
+301	Project name (click to edit)
+302	Search original and translation
+303	Results
+304	Next unconfirmed sentence
+305	AI writes the
+306	draft
+307	, you write the
+308	final
+309	.
+310	Drop in a novel as TXT: AI splits it into sentences and translates them first.
+311	Polish and confirm them side by side with the original, then export to TXT or EPUB.
+312	Drag a TXT or PDF file here, or click to choose
+313	TXT encoding is detected automatically · Text is extracted from PDFs with selectable text · You can also open .duet files shared with you
+314	 · API key needed
+315	Recent work
+316	 records
+317	 sentences ·
+318	Stop translation
+319	Stop ·
+320	Translate all untranslated sentences with AI
+321	AI translate
+322	Export to TXT·EPUB (Ctrl+E)
+323	Page·search panel (Ctrl+
+324	Type a search term to find it
+325	in the original and the translation.
+326	 results
+327	” — no results.
+328	AI is translating…
+329	Type a translation or run AI translation
+330	Chapter heading ·
+331	Hide AI draft
+332	Show AI draft
+333	Retranslate this sentence with AI (Alt+R)
+334	Revert to AI draft (Alt+Z)
+335	Merge with next sentence (Alt+M)
+336	Mark as chapter heading (EPUB contents)
+337	Confirm (Ctrl+Enter: confirm and go to next)
+338	Confirmed
+339	pages · confirmed
+340	· edited
+341	· untranslated
+342	AI-translate this page
+343	Confirm all AI/edited sentences
+344	Confirm page
+345	Previous page
+346	Next page
+347	— Last page —
+348	in progress
+349	AI settings
+350	Gemini requests today (resets daily at 08:00 UTC)
+351	 requests
+352	Tokens used this session
+353	Tokens
+354	· approx.
+355	· original
+356	 chars · translation
+357	Browser storage
+358	Autosaved to storage folder
+359	Autosaved in browser
+360	Log
+361	Shortcuts
+362	Next sentence (while typing a translation)
+363	Previous sentence
+364	Line break inside a translation
+365	Confirm and go to next sentence
+366	Next / previous sentence
+367	Go to next unconfirmed sentence
+368	Retranslate this sentence with AI
+369	Revert to AI draft
+370	Merge with next sentence
+371	Previous / next page
+372	Save now / export .duet copy
+373	Sidebar / page panel
+374	Open · import
+375	Search
+376	This page has no untranslated sentences. Use the ↻ button to retranslate individual sentences.
+377	 sentences confirmed
+378	No sentences to confirm.
+379	All sentences are confirmed! 🎉
+380	Drop the file to open it
+381	Duet translation project
+382	TXT · PDF · Duet project
+383	All files
+384	Text file
+385	EPUB e-book
+386	Choose a folder for your translation records
+387	This address is not allowed.
+388	AI translation in progress
+389	Translation is in progress. Save what's done so far and quit?
+390	Save and quit
+391	Load model list
+392	Model list loaded
+393	Couldn't load the model list: 
+394	That model is unavailable, so it was switched:
+395	Model not found. In Settings, press ‘Load model list’ and pick a model that's available now.
+396	Carry over earlier translations
+397	Don’t use
+398	Moves translated sentences from an earlier record of the same work into the newly split sentences. No API calls are used again.
+399	Move the earlier record to the Recycle Bin afterwards
+400	Couldn't read the earlier record: 
+401	earlier translations
+402	 sentences carried over
+403	A newer model came out, so it was switched automatically:
+404	Switch automatically when a newer model of the same family comes out
+405	File name
+406	You can still change it in the save window.
+407	Couldn't save settings: 
+408	Settings file
+409	Couldn't read the settings file: 
+410	The plan preset was also matched to the model:
+411	Waiting for internet
+412	Retrying connection in
+413	AI retranslation
+414	Connection lost — kept the sentences received so far and will continue with the rest:
+415	Resume translation
+416	Translation stopped because the internet connection was lost. Received translations have been saved.
+417	Nothing left to resume.
+418	An unfinished AI translation was found
+419	Nothing to undo.
+420	Nothing to redo.
+421	Undone:
+422	Redone:
+423	Edit translation
+424	Unconfirm
+425	Mark as chapter title
+426	Merge sentences
+427	The last remaining sentence can't be deleted.
+428	Delete sentence
+429	Sentence deleted.
+430	Undo
+431	Edit source
+432	Split sentence
+433	Ruby dictionary not found.
+434	Loading ruby dictionary…
+435	Can't show ruby: 
+436	Undo (Ctrl+Z)
+437	Redo (Ctrl+Y · Ctrl+Shift+Z)
+438	Delete sentence (Alt+Delete) — undo with Ctrl+Z
+439	Show readings (ruby) above kanji in the Japanese source
+440	Ruby
+441	Undo / Redo
+442	Update
+443	New version
+444	Update check failed: 
+445	Downloading new version:
+446	 is ready.
+447	Restart to update
+448	 is available.
+449	Open download page
+450	A translation is in progress. Save the results so far and update? After restarting you can continue with “Resume translation”.
+451	Save and update
+452	Couldn't install the update. Try restarting the app.
+453	This model can't turn off thinking, so translation may be slow.
+454	Turn off thinking — faster, and the output token limit goes to the translation only (models that can't turn it off use the lowest level)
+455	Fastest · may drop lines in long passages
+456	Fast and reliable
+457	Slow · thinking can't be turned off
+458	Fastest · lower quality
+459	Slow · best quality
+460	Fast · expensive
+461	Fastest · a step lower in quality
+462	Recommended
+463	This model thinks at length on every line, so translation is slow.
+464	This model is fast, but it may skip lines or lose quality.
+465	Recommended:
+466	Switch to the recommended model
+467	first line
+468	total
+469	per line
+470	About
+471	Check for updates
+472	Checking…
+473	You have the latest version.
+474	downloading…
+475	ready to install
+476	Update now
+477	Updates are not checked in development mode.
+478	Text size (Ctrl + mouse wheel · Ctrl + / Ctrl − / Ctrl 0)
+479	Smaller
+480	Larger
+481	Sentence boxes and text grow together. Default 100% (•) · also Ctrl + mouse wheel
+482	Text larger / smaller / default

@@ -1,0 +1,41 @@
+# 만화 번역기(comic-translator/) — Windows 설치판·포터블 빌드
+# Actions 탭 → Comic Translator → Run workflow: 빌드 결과를 Actions 아티팩트로 내려받을 수 있다.
+# comic-translator-v1.0.0 같은 태그를 push하면 '사전 공개(pre-release)'로 Releases에도 올린다.
+# (사전 공개는 Duet 번역기의 자동 업데이트가 보는 '최신 릴리스'에 잡히지 않는다)
+name: Comic Translator
+
+on:
+  push:
+    tags: ['comic-translator-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: comic-translator } }
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: comic-translator/package-lock.json }
+      - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DuetComicTranslator-windows
+          path: |
+            comic-translator/dist/DuetComicTranslator-Setup-*.exe
+            comic-translator/dist/DuetComicTranslator-Portable-*.exe
+      - name: Pre-release (태그로 실행했을 때만)
+        if: startsWith(github.ref, 'refs/tags/comic-translator-v')
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [[ "comic-translator-v$v" != "$GITHUB_REF_NAME" ]]; then echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 $v 가 다릅니다."; exit 1; fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false \
+            --title "Duet Comic Translator $v" --notes "스캔본·만화 글자 인식 + 원본 옆에서 AI 번역" \
+            "dist/DuetComicTranslator-Setup-$v.exe" "dist/DuetComicTranslator-Portable-$v.exe"

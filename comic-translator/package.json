@@ -1,0 +1,76 @@
+{
+  "name": "duet-comic-translator",
+  "productName": "Duet Comic Translator",
+  "version": "1.0.0",
+  "description": "스캔본·만화 글자 인식 + 원본 옆에서 AI 번역",
+  "main": "main.js",
+  "author": "Nyan Signal Studio",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "vendor": "esbuild vendor-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --minify --outfile=app/vendor/anthropic-sdk.js && node scripts/copy-pdfjs.js && node scripts/copy-kuromoji.js && node scripts/copy-tesseract.js && node scripts/copy-ort.js && node scripts/build-locales.js",
+    "vendor:manga": "node scripts/fetch-manga-models.js",
+    "start": "npm run vendor && electron .",
+    "dist": "npm run vendor && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "app.duet.comictranslator",
+    "productName": "Duet Comic Translator",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "DuetComicTranslator-Setup-${version}.exe",
+      "shortcutName": "Duet 만화 번역"
+    },
+    "portable": {
+      "artifactName": "DuetComicTranslator-Portable-${version}.exe"
+    },
+    "copyright": "Copyright © 2026 Nyan Signal Studio"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/chi_sim_vert": "1.0.0",
+    "@tesseract.js-data/chi_tra": "1.0.0",
+    "@tesseract.js-data/chi_tra_vert": "1.0.0",
+    "@tesseract.js-data/deu": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/ind": "1.0.0",
+    "@tesseract.js-data/ita": "1.0.0",
+    "@tesseract.js-data/jpn": "1.0.0",
+    "@tesseract.js-data/jpn_vert": "1.0.0",
+    "@tesseract.js-data/kor": "1.0.0",
+    "@tesseract.js-data/kor_vert": "1.0.0",
+    "@tesseract.js-data/por": "1.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
+    "@tesseract.js-data/tha": "1.0.0",
+    "@tesseract.js-data/vie": "1.0.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "kuromoji": "^0.1.2",
+    "onnxruntime-web": "1.31.1",
+    "tesseract.js": "7.0.0"
+  }
+}

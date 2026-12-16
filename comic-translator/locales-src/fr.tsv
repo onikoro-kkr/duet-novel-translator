@@ -1,0 +1,483 @@
+0	Japonais
+1	Anglais
+2	Chinois (simplifié)
+3	Chinois (traditionnel)
+4	Coréen
+5	Français
+6	Allemand
+7	Espagnol
+8	Russe
+9	Italien
+10	Portugais
+11	Vietnamien
+12	Thaï
+13	Indonésien
+14	Claude Opus 5.5 — qualité maximale
+15	Claude Sonnet 5.5 — équilibré (meilleur rapport qualité-prix)
+16	Claude Haiku 5.5 — le plus rapide et le moins cher
+17	API compatible
+18	DeepSeek · OpenRouter · Ollama, etc.
+19	Laissez vide pour les modèles locaux
+20	Ollama (ce PC)
+21	LM Studio (ce PC)
+22	Aucun modèle
+23	A · Offre gratuite — Flash
+24	B · Offre gratuite — Flash-Lite
+25	C · Tier 1 payant (facturation activée)
+26	Limite quotidienne de requêtes (
+27	 requêtes) atteinte.
+28	OK
+29	Annuler
+30	Erreur réseau :
+31	Impossible de charger le SDK Anthropic. Vérifiez votre connexion internet.
+32	Format de réponse invalide
+33	Nombre de phrases différent
+34	Saisissez l’adresse et le modèle de l’API compatible dans les Réglages.
+35	Dans les Réglages, saisissez votre
+36	clé API.
+37	Le modèle a refusé de traduire ce passage.
+38	La réponse a atteint la limite de longueur.
+39	Attente des limites Gemini
+40	 s
+41	Quota quotidien Gemini épuisé (429).
+42	 s, nouvel essai (
+43	nouvel essai dans
+44	 s (
+45	Gemini a bloqué la requête (
+46	Gemini a renvoyé une réponse vide.
+47	La réponse a atteint la limite maxOutputTokens.
+48	Bloqué par le filtre de Gemini (
+49	La réponse est vide.
+50	La traduction a été bloquée par le filtre de contenu.
+51	ignoré —
+52	→ découpage et nouvel essai
+53	Erreur de requête (400) :
+54	Clé API invalide (401). Vérifiez les réglages.
+55	Cette clé API ne peut pas utiliser le modèle choisi (403).
+56	Limite de requêtes dépassée (429). Réessayez plus tard ou réduisez les requêtes simultanées.
+57	L’API est saturée. Réessayez dans un instant.
+58	Modèle introuvable. Essayez un autre modèle dans les Réglages.
+59	traduction
+60	Une traduction est déjà en cours.
+61	Aucune phrase à traduire.
+62	Saisissez d’abord l’adresse et le modèle de l’API compatible dans les Réglages.
+63	D’abord, dans les Réglages, saisissez votre
+64	 requêtes) déjà atteinte.
+65	démarrée —
+66	 phrases /
+67	 requêtes
+68	· intervalle
+69	 s · simultanées
+70	retraduction
+71	échec —
+72	 phrases ignorées (voir le journal)
+73	arrêtée
+74	terminée
+75	— faites
+76	· échecs
+77	· ignorées
+78	Traduction arrêtée.
+79	 phrases faites,
+80	 phrases en échec
+81	 phrases : IA
+82	terminée
+83	Traduction en pause : limite quotidienne atteinte —
+84	Limite quotidienne de requêtes atteinte
+85	La traduction a été mise en pause sans risque. Tout ce qui a été traduit est conservé.
+86	Utilisé aujourd’hui :
+87	 requêtes · Prochaine réinitialisation :
+88	(chaque jour à 08:00 UTC)
+89	Si votre quota Google a encore de la marge, vous pouvez réinitialiser le compteur à la main ou augmenter la valeur RPD dans les Réglages.
+90	Fermer
+91	Réinitialiser le compteur
+92	Compteur quotidien de requêtes réinitialisé manuellement.
+93	Compteur quotidien réinitialisé.
+94	Journal d’activité
+95	Aucune entrée pour l’instant.
+96	Copier
+97	Journal copié.
+98	Ce n’est pas un fichier de projet Duet.
+99	Enregistré
+100	Ouvrir le dossier
+101	(aucun dossier)
+102	Stockage de ce navigateur
+103	Impossible de lire les traductions :
+104	Échec de l’enregistrement automatique :
+105	Enregistré.
+106	Enregistrement…
+107	Modifié
+108	Emplacement :
+109	Enregistrement automatique dans le navigateur
+110	Duet — Atelier de traduction de romans
+111	Où conserver vos traductions
+112	Vos traductions sont
+113	enregistrées automatiquement en fichiers .duet
+114	 dans le dossier ci-dessous de ce PC. Vous pouvez les rouvrir à tout moment, même hors ligne. Vous pourrez le changer plus tard via « Dossier d’enregistrement » en bas de la barre latérale.
+115	Choisir un autre dossier…
+116	Utiliser ce dossier
+117	Dans la version navigateur, les traductions sont conservées dans le stockage du navigateur. L’application de bureau permet de choisir un dossier.
+118	Dossier d’enregistrement
+119	Les traductions (.duet) sont enregistrées automatiquement dans ce dossier. Si vous le changez, la liste affiche celles du nouveau dossier, et le travail ouvert y est aussi enregistré. Les fichiers de l’ancien dossier restent en place.
+120	Dossier d’enregistrement :
+121	Traduction en cours
+122	La traduction IA est en cours. L’arrêter et ouvrir une autre traduction ?
+123	Arrêter et ouvrir
+124	Impossible d’ouvrir :
+125	La traduction IA est en cours. L’arrêter et quitter ?
+126	Renommer
+127	Afficher dans le dossier
+128	Exporter en fichier .duet (pour partager)
+129	Supprimer
+130	Supprimer la traduction
+131	” — supprimer ?
+132	Le fichier va dans la Corbeille : vous pourrez le restaurer si besoin.
+133	Elle sera effacée du stockage du navigateur, sans retour possible.
+134	Supprimé.
+135	Impossible d’ouvrir le fichier :
+136	 (copie)
+137	 a été ajouté à vos traductions.
+138	Impossible d’ouvrir le projet :
+139	Seuls les fichiers .txt, .pdf et .duet peuvent être ouverts.
+140	Les PDF protégés par mot de passe ne peuvent pas être ouverts. Retirez le mot de passe et réessayez.
+141	Impossible de lire le PDF :
+142	Extraire le texte d’un PDF
+143	Chargement…
+144	 pages lues… (hors ligne, sans IA)
+145	PDF sans texte
+146	 : aucun texte trouvé.
+147	Il semble s’agir d’un
+148	PDF image
+149	 numérisé. Ce type de PDF nécessite une reconnaissance de texte (OCR) et ne peut pas encore être importé.
+150	Extrayez le texte avec un logiciel d’OCR et importez-le en TXT, ou utilisez un PDF dont le texte est sélectionnable.
+151	Détection automatique
+152	Nouveau projet de traduction
+153	Nom du projet
+154	Nettoyage du PDF (
+155	Pages
+156	 · texte vertical détecté
+157	Supprimer en-têtes, pieds de page et numéros de page
+158	Supprimer les petits caractères (ruby, appels de note)
+159	Encodage du fichier
+160	Langue source
+161	Langue cible
+162	Aperçu du découpage en phrases
+163	Lancer la traduction IA de tout dès la création
+164	Pour traduire avec l’IA, saisissez dans les Réglages la clé API d’un fournisseur (Claude, ChatGPT, Gemini, etc.). Sans clé, vous pouvez quand même créer des projets et traduire à la main.
+165	Créer le projet
+166	Lignes répétées :
+167	 supprimées
+168	Petits caractères :
+169	Retours à la ligne fusionnés en paragraphes.
+170	Détecté :
+171	 phrases
+172	 paragraphes
+173	 caractères
+174	titres de chapitre détectés
+175	… et
+176	Le texte est vide.
+177	 phrases créées.
+178	Clé API (facultatif)
+179	clé API
+180	Afficher
+181	Obtenir une clé
+182	La clé est stockée uniquement sur ce PC et envoyée uniquement à
+183	l’adresse API saisie
+184	.
+185	Choix rapide
+186	Adresse API (Base URL)
+187	Une adresse compatible avec /chat/completions d’OpenAI
+188	Modèle
+189	ID du modèle
+190	Saisir…
+191	Saisissez un ID de modèle
+192	Effort de raisonnement
+193	Faible — rapide et économique (recommandé)
+194	Moyen
+195	Élevé — plus lent mais plus soigné
+196	Offre · limites d’utilisation
+197	Offre prédéfinie
+198	Personnalisé
+199	Choisissez une offre puis ajustez les valeurs ci-dessous. Les limites réelles varient selon le modèle et le compte : vérifiez-les sur la page d’utilisation de Google AI Studio.
+200	Requêtes par minute (RPM)
+201	Jetons par minute (TPM)
+202	Requêtes par jour (RPD)
+203	Attente entre requêtes (s)
+204	Requêtes simultanées
+205	Caractères par requête
+206	Utilisé aujourd’hui
+207	 requêtes · Prochaine réinitialisation
+208	Génération
+209	temperature (plus bas = plus constant)
+210	Jetons de sortie max (maxOutputTokens)
+211	Désactiver les filtres de sécurité (BLOCK_NONE) — pour que les scènes de combat, de violence ou de romance ne soient pas refusées
+212	Désactiver la réflexion (thinking) des modèles Flash — plus rapide, toute la limite de sortie va à la traduction
+213	En cas de réponse bloquée ou vide
+214	Découper et réessayer ; n’ignorer que les phrases toujours bloquées
+215	Ignorer tout le bloc et le noter dans le journal
+216	Phrases par requête
+217	Réglages
+218	Moteur de traduction IA
+219	Phrases précédentes envoyées comme contexte
+220	Envoie les phrases précédentes et leurs traductions comme référence pour garder noms et ton cohérents.
+221	Consignes de traduction de ce projet
+222	Consignes de style
+223	ex. Narration au passé simple. Le héros parle à la première personne. L’héroïne vouvoie ; les amis se tutoient.
+224	Glossaire
+225	Une par ligne : source = traduction&#10;衛宮士郎 = Shirou Emiya&#10;魔術師 = mage
+226	L’IA est invitée à toujours utiliser ces traductions.
+227	Éditeur
+228	Taille du texte
+229	Phrases par page
+230	Tester la connexion
+231	Appliquer
+232	Entrée
+233	/ sortie
+234	(par million de jetons)
+235	Saisissez l’ID du modèle tel qu’il figure dans la documentation du fournisseur.
+236	Compteur quotidien Gemini réinitialisé manuellement.
+237	Saisissez l’adresse API et le modèle.
+238	Saisissez la clé API et le modèle.
+239	Test…
+240	Connecté ·
+241	Test de connexion réussi (
+242	Échec de connexion :
+243	délai dépassé
+244	Échec du test de connexion (
+245	Réglages appliqués.
+246	〔Non traduit :
+247	Sommaire
+248	Exporter
+249	Fichier texte avec seulement la traduction. Les paragraphes sont conservés.
+250	Livre numérique avec un sommaire construit à partir des titres de chapitre.
+251	TXT bilingue
+252	Original et traduction côte à côte, paragraphe par paragraphe.
+253	Validées
+254	Modifiées
+255	Brouillon IA
+256	Non traduites
+257	Phrases sans traduction
+258	Insérer l’original
+259	Insérer en 〔Non traduit : original〕
+260	Les omettre
+261	Titre du livre
+262	Auteur / traducteur
+263	facultatif
+264	Détecter automatiquement les titres de chapitre (les phrases marquées « titre de chapitre » sont toujours utilisées)
+265	Expression régulière comparée à l’original ou à la traduction.
+266	_bilingue.txt
+267	EPUB créé ·
+268	 chapitres
+269	Échec de l’export :
+270	Modifiée
+271	La traduction est vide : impossible de valider.
+272	Aucune traduction IA.
+273	Fusionner entre paragraphes
+274	La phrase suivante commence un nouveau paragraphe. Fusionner quand même ?
+275	Fusionner
+276	Modifier l’original · scinder
+277	La phrase est scindée là où vous ajoutez un retour à la ligne (Entrée). Les phrases scindées perdent leur traduction et l’IA peut les retraduire.
+278	Retraduire avec l’IA les phrases modifiées
+279	L’original est vide.
+280	 phrases après le découpage.
+281	à l’instant
+282	 min
+283	 h
+284	 j
+285	Ouvrir la barre latérale (Ctrl+B)
+286	atelier de traduction
+287	Réduire la barre latérale (Ctrl+B)
+288	Nouvelle traduction
+289	Rechercher dans les traductions
+290	Langue de l’interface
+291	Changer de thème
+292	” — aucune traduction correspondante.
+293	Aucune traduction pour l’instant.<br>Chargez un TXT depuis « Nouvelle traduction ».
+294	Aujourd’hui
+295	Hier
+296	7 derniers jours
+297	30 derniers jours
+298	Plus ancien
+299	· traduit
+300	Plus
+301	Nom du projet (cliquer pour modifier)
+302	Rechercher dans l’original et la traduction
+303	Résultats
+304	Phrase non validée suivante
+305	L’IA fait le
+306	premier jet
+307	, vous la
+308	version finale
+309	.
+310	Déposez un roman en TXT : l’IA le découpe en phrases et les traduit d’abord.
+311	Peaufinez et validez-les à côté de l’original, puis exportez en TXT ou EPUB.
+312	Glissez un TXT ou un PDF ici, ou cliquez pour choisir
+313	Encodage TXT détecté automatiquement · Texte extrait des PDF à texte sélectionnable · Vous pouvez aussi ouvrir des fichiers .duet partagés
+314	 · clé API requise
+315	Travaux récents
+316	 traductions
+317	 phrases ·
+318	Arrêter la traduction
+319	Arrêter ·
+320	Traduire avec l’IA toutes les phrases non traduites
+321	Traduire avec l’IA
+322	Exporter en TXT·EPUB (Ctrl+E)
+323	Panneau pages·recherche (Ctrl+
+324	Saisissez un terme pour le chercher
+325	dans l’original et la traduction.
+326	 résultats
+327	” — aucun résultat.
+328	L’IA traduit…
+329	Saisissez une traduction ou lancez la traduction IA
+330	Titre de chapitre ·
+331	Masquer le brouillon IA
+332	Voir le brouillon IA
+333	Retraduire cette phrase avec l’IA (Alt+R)
+334	Revenir au brouillon IA (Alt+Z)
+335	Fusionner avec la phrase suivante (Alt+M)
+336	Marquer comme titre de chapitre (sommaire EPUB)
+337	Valider (Ctrl+Entrée : valider et passer à la suivante)
+338	Validée
+339	pages · validées
+340	· modifiées
+341	· non traduites
+342	Traduire cette page avec l’IA
+343	Valider toutes les phrases IA/modifiées
+344	Valider la page
+345	Page précédente
+346	Page suivante
+347	— Dernière page —
+348	en cours
+349	Réglages IA
+350	Requêtes Gemini aujourd’hui (réinitialisées à 08:00 UTC)
+351	 requêtes
+352	Jetons utilisés pendant cette session
+353	Jetons
+354	· env.
+355	· original
+356	 car. · traduction
+357	Stockage du navigateur
+358	Enregistrement auto dans le dossier
+359	Enregistrement auto dans le navigateur
+360	Journal
+361	Raccourcis
+362	Phrase suivante (pendant la saisie)
+363	Phrase précédente
+364	Retour à la ligne dans la traduction
+365	Valider et passer à la phrase suivante
+366	Phrase suivante / précédente
+367	Aller à la prochaine phrase non validée
+368	Retraduire cette phrase avec l’IA
+369	Revenir au brouillon IA
+370	Fusionner avec la phrase suivante
+371	Page précédente / suivante
+372	Enregistrer / exporter une copie .duet
+373	Barre latérale / panneau des pages
+374	Ouvrir · importer
+375	Rechercher
+376	Cette page n’a aucune phrase non traduite. Utilisez le bouton ↻ pour retraduire une phrase.
+377	 phrases validées
+378	Aucune phrase à valider.
+379	Toutes les phrases sont validées ! 🎉
+380	Déposez le fichier pour l’ouvrir
+381	Projet de traduction Duet
+382	TXT · PDF · Projet Duet
+383	Tous les fichiers
+384	Fichier texte
+385	Livre numérique EPUB
+386	Choisissez un dossier pour vos traductions
+387	Cette adresse n’est pas autorisée.
+388	Traduction IA en cours
+389	Une traduction est en cours. Enregistrer le travail fait et quitter ?
+390	Enregistrer et quitter
+391	Charger la liste des modèles
+392	Liste des modèles chargée
+393	Impossible de charger la liste des modèles : 
+394	Ce modèle n’est pas disponible ; il a été remplacé :
+395	Modèle introuvable. Dans Paramètres, cliquez sur « Charger la liste des modèles » et choisissez un modèle disponible.
+396	Reprendre les traductions précédentes
+397	Ne pas utiliser
+398	Reporte les phrases déjà traduites d’un enregistrement précédent de la même œuvre sur les phrases nouvellement découpées. L’API n’est pas réutilisée.
+399	Placer ensuite l’ancien enregistrement dans la Corbeille
+400	Impossible de lire l’ancien enregistrement : 
+401	traductions précédentes
+402	 phrases reprises
+403	Un modèle plus récent est sorti ; il a été choisi automatiquement :
+404	Passer automatiquement au nouveau modèle de la même famille
+405	Nom du fichier
+406	Vous pourrez encore le modifier dans la fenêtre d’enregistrement.
+407	Impossible d’enregistrer les paramètres : 
+408	Fichier de paramètres
+409	Impossible de lire le fichier de paramètres : 
+410	Le forfait prédéfini a aussi été adapté au modèle :
+411	En attente de connexion internet
+412	Nouvelle tentative de connexion dans
+413	Retraduction IA
+414	Connexion perdue — les phrases reçues sont conservées, la traduction reprendra pour le reste :
+415	Reprendre la traduction
+416	La traduction s’est arrêtée car la connexion a été perdue. Les traductions reçues ont été enregistrées.
+417	Rien à reprendre.
+418	Une traduction IA inachevée a été trouvée
+419	Rien à annuler.
+420	Rien à rétablir.
+421	Annulé :
+422	Rétabli :
+423	Modifier la traduction
+424	Annuler la validation
+425	Marquer comme titre de chapitre
+426	Fusionner les phrases
+427	Impossible de supprimer la dernière phrase.
+428	Supprimer la phrase
+429	Phrase supprimée.
+430	Annuler
+431	Modifier l’original
+432	Scinder la phrase
+433	Dictionnaire de ruby introuvable.
+434	Chargement du dictionnaire de ruby…
+435	Impossible d’afficher les ruby : 
+436	Annuler (Ctrl+Z)
+437	Rétablir (Ctrl+Y · Ctrl+Shift+Z)
+438	Supprimer la phrase (Alt+Suppr) — annuler avec Ctrl+Z
+439	Afficher la lecture (ruby) au-dessus des kanji du texte japonais
+440	Ruby
+441	Annuler / Rétablir
+442	Mise à jour
+443	Nouvelle version
+444	Échec de la recherche de mises à jour : 
+445	Téléchargement de la nouvelle version :
+446	 est prête.
+447	Redémarrer pour mettre à jour
+448	 est disponible.
+449	Ouvrir la page de téléchargement
+450	Une traduction est en cours. Enregistrer les résultats et mettre à jour ? Après le redémarrage, vous pourrez continuer avec « Reprendre la traduction ».
+451	Enregistrer et mettre à jour
+452	Impossible d’installer la mise à jour. Redémarrez l’application.
+453	Ce modèle ne permet pas de désactiver la réflexion (thinking) ; la traduction peut être lente.
+454	Désactiver la réflexion (thinking) — plus rapide, et la limite de jetons de sortie sert uniquement à la traduction (niveau minimal pour les modèles qui ne la désactivent pas)
+455	Le plus rapide · peut sauter des phrases dans les longs passages
+456	Rapide et fiable
+457	Lent · réflexion impossible à désactiver
+458	Le plus rapide · qualité moindre
+459	Lent · meilleure qualité
+460	Rapide · cher
+461	Le plus rapide · qualité un cran en dessous
+462	Recommandé
+463	Ce modèle réfléchit longuement à chaque phrase : la traduction est lente.
+464	Ce modèle est rapide, mais il peut sauter des phrases ou perdre en qualité.
+465	Recommandé :
+466	Passer au modèle recommandé
+467	première phrase
+468	total
+469	par phrase
+470	À propos
+471	Rechercher des mises à jour
+472	Vérification…
+473	Vous avez la dernière version.
+474	en téléchargement…
+475	prête à installer
+476	Mettre à jour
+477	Les mises à jour ne sont pas vérifiées en mode développement.
+478	Taille du texte (Ctrl + molette · Ctrl + / Ctrl − / Ctrl 0)
+479	Plus petit
+480	Plus grand
+481	Les cadres de phrase et le texte grandissent ensemble. Par défaut 100 % (•) · aussi Ctrl + molette
+482	Texte plus grand / plus petit / par défaut

@@ -1,0 +1,483 @@
+0	Japanisch
+1	Englisch
+2	Chinesisch (vereinfacht)
+3	Chinesisch (traditionell)
+4	Koreanisch
+5	Französisch
+6	Deutsch
+7	Spanisch
+8	Russisch
+9	Italienisch
+10	Portugiesisch
+11	Vietnamesisch
+12	Thailändisch
+13	Indonesisch
+14	Claude Opus 5.5 — beste Qualität
+15	Claude Sonnet 5.5 — ausgewogen (bestes Preis-Leistungs-Verhältnis)
+16	Claude Haiku 5.5 — am schnellsten und günstigsten
+17	Kompatible API
+18	DeepSeek · OpenRouter · Ollama usw.
+19	Für lokale Modelle leer lassen
+20	Ollama (dieser PC)
+21	LM Studio (dieser PC)
+22	Kein Modell
+23	A · Kostenlose Stufe — Flash
+24	B · Kostenlose Stufe — Flash-Lite
+25	C · Kostenpflichtig Tier 1 (Abrechnung aktiv)
+26	Tägliches Anfragelimit (
+27	 Anfragen) erreicht.
+28	OK
+29	Abbrechen
+30	Netzwerkfehler:
+31	Das Anthropic-SDK konnte nicht geladen werden. Prüfe deine Internetverbindung.
+32	Ungültiges Antwortformat
+33	Satzanzahl stimmt nicht überein
+34	Gib in den Einstellungen Adresse und Modell der kompatiblen API ein.
+35	Gib in den Einstellungen deinen
+36	API-Schlüssel ein.
+37	Das Modell hat die Übersetzung dieses Abschnitts abgelehnt.
+38	Die Antwort hat das Längenlimit erreicht.
+39	Warte auf Gemini-Limits
+40	 s
+41	Gemini-Tageskontingent aufgebraucht (429).
+42	 s, neuer Versuch (
+43	neuer Versuch in
+44	 s (
+45	Gemini hat die Anfrage blockiert (
+46	Gemini hat eine leere Antwort geliefert.
+47	Die Antwort hat das maxOutputTokens-Limit erreicht.
+48	Von Geminis Filter blockiert (
+49	Die Antwort ist leer.
+50	Die Übersetzung wurde vom Inhaltsfilter blockiert.
+51	übersprungen —
+52	→ aufteilen und erneut versuchen
+53	Anfragefehler (400):
+54	Ungültiger API-Schlüssel (401). Prüfe die Einstellungen.
+55	Mit diesem API-Schlüssel ist das gewählte Modell nicht nutzbar (403).
+56	Anfragelimit überschritten (429). Versuche es später erneut oder verringere die gleichzeitigen Anfragen.
+57	Die API ist ausgelastet. Bitte gleich noch einmal versuchen.
+58	Modell nicht gefunden. Wähle in den Einstellungen ein anderes Modell.
+59	Übersetzung
+60	Es läuft bereits eine Übersetzung.
+61	Keine Sätze zu übersetzen.
+62	Gib zuerst in den Einstellungen Adresse und Modell der kompatiblen API ein.
+63	Gib zuerst in den Einstellungen deinen
+64	 Anfragen) bereits erreicht.
+65	gestartet —
+66	 Sätze /
+67	 Anfragen
+68	· Abstand
+69	 s · gleichzeitig
+70	Neuübersetzung
+71	fehlgeschlagen —
+72	 Sätze übersprungen (siehe Protokoll)
+73	gestoppt
+74	beendet
+75	— fertig
+76	· fehlgeschlagen
+77	· übersprungen
+78	Übersetzung gestoppt.
+79	 Sätze fertig,
+80	 Sätze fehlgeschlagen
+81	 Sätze: KI
+82	abgeschlossen
+83	Übersetzung wegen Tageslimit pausiert —
+84	Tägliches Anfragelimit erreicht
+85	Die Übersetzung wurde sicher pausiert. Alles bisher Übersetzte bleibt erhalten.
+86	Heute genutzt:
+87	 Anfragen · Nächste Zurücksetzung:
+88	(täglich um 08:00 UTC)
+89	Wenn dein Google-Kontingent tatsächlich noch Luft hat, kannst du den Zähler manuell zurücksetzen oder in den Einstellungen den RPD-Wert erhöhen.
+90	Schließen
+91	Zähler zurücksetzen
+92	Täglicher Anfragezähler manuell zurückgesetzt.
+93	Tageszähler zurückgesetzt.
+94	Aktivitätsprotokoll
+95	Noch keine Einträge.
+96	Kopieren
+97	Protokoll kopiert.
+98	Keine Duet-Projektdatei.
+99	Gespeichert
+100	Ordner öffnen
+101	(kein Ordner festgelegt)
+102	Speicher dieses Browsers
+103	Übersetzungen konnten nicht gelesen werden:
+104	Automatisches Speichern fehlgeschlagen:
+105	Gespeichert.
+106	Speichern…
+107	Geändert
+108	Speicherort:
+109	Automatisch im Browser gespeichert
+110	Duet — Studio für Romanübersetzung
+111	Wo deine Übersetzungen gespeichert werden
+112	Deine Übersetzungen werden
+113	automatisch als .duet-Dateien gespeichert
+114	, und zwar im unten stehenden Ordner auf diesem PC. Du kannst sie jederzeit wieder öffnen, auch offline. Ändern lässt sich das später unter „Speicherordner“ unten in der Seitenleiste.
+115	Anderen Ordner wählen…
+116	Diesen Ordner verwenden
+117	In der Browserversion werden Übersetzungen im Browserspeicher abgelegt. In der Desktop-App kannst du einen Ordner wählen.
+118	Speicherordner
+119	In diesem Ordner werden Übersetzungen (.duet) automatisch gespeichert. Wenn du ihn änderst, zeigt die Liste die Übersetzungen im neuen Ordner, und die geöffnete Arbeit wird auch dort gespeichert. Dateien im alten Ordner bleiben, wo sie sind.
+120	Speicherordner:
+121	Übersetzung läuft
+122	Die KI-Übersetzung läuft. Stoppen und eine andere öffnen?
+123	Stoppen und öffnen
+124	Konnte nicht geöffnet werden:
+125	Die KI-Übersetzung läuft. Stoppen und verlassen?
+126	Umbenennen
+127	Im Ordner anzeigen
+128	Als .duet-Datei exportieren (zum Teilen)
+129	Löschen
+130	Übersetzung löschen
+131	” — löschen?
+132	Die Datei kommt in den Papierkorb und lässt sich bei Bedarf wiederherstellen.
+133	Sie wird aus dem Browserspeicher gelöscht und kann nicht wiederhergestellt werden.
+134	Gelöscht.
+135	Datei konnte nicht geöffnet werden:
+136	 (Kopie)
+137	 wurde zu deinen Übersetzungen hinzugefügt.
+138	Projekt konnte nicht geöffnet werden:
+139	Nur .txt-, .pdf- und .duet-Dateien können geöffnet werden.
+140	Passwortgeschützte PDFs können nicht geöffnet werden. Entferne das Passwort und versuche es erneut.
+141	PDF kann nicht gelesen werden:
+142	Text aus PDF extrahieren
+143	Wird geladen…
+144	 Seiten gelesen… (offline, ohne KI)
+145	PDF ohne Text
+146	: kein Text gefunden.
+147	Das scheint ein gescanntes
+148	Bild-PDF
+149	 zu sein. Solche PDFs brauchen Texterkennung (OCR) und können derzeit nicht importiert werden.
+150	Extrahiere den Text mit einem OCR-Programm und importiere ihn als TXT, oder nutze ein PDF mit auswählbarem Text.
+151	Automatisch erkennen
+152	Neues Übersetzungsprojekt
+153	Projektname
+154	PDF-Bereinigung (
+155	Seiten
+156	 · vertikaler Text erkannt
+157	Kopf- und Fußzeilen sowie Seitenzahlen entfernen
+158	Kleinen Text entfernen (Ruby, Fußnotenzeichen)
+159	Dateikodierung
+160	Ausgangssprache
+161	Zielsprache
+162	Vorschau der Satztrennung
+163	Nach dem Erstellen sofort alles per KI übersetzen
+164	Für die KI-Übersetzung gib in den Einstellungen einen API-Schlüssel eines KI-Anbieters (Claude, ChatGPT, Gemini usw.) ein. Ohne Schlüssel kannst du trotzdem Projekte erstellen und von Hand übersetzen.
+165	Projekt erstellen
+166	Wiederholte Zeilen:
+167	 entfernt
+168	Kleiner Text:
+169	Zeilenumbrüche zu Absätzen zusammengefügt.
+170	Erkannt:
+171	 Sätze
+172	 Absätze
+173	 Zeichen
+174	Kapitelüberschriften erkannt
+175	… und
+176	Der Text ist leer.
+177	 Sätze erstellt.
+178	API-Schlüssel (optional)
+179	API-Schlüssel
+180	Anzeigen
+181	Schlüssel holen
+182	Der Schlüssel wird nur auf diesem PC gespeichert und nur gesendet an
+183	die eingegebene API-Adresse
+184	.
+185	Schnellauswahl
+186	API-Adresse (Base URL)
+187	Eine Adresse mit OpenAI-kompatiblem /chat/completions
+188	Modell
+189	Modell-ID
+190	Selbst eingeben…
+191	Modell-ID eingeben
+192	Denkaufwand (effort)
+193	Niedrig — schnell und günstig (empfohlen)
+194	Mittel
+195	Hoch — langsamer, aber sorgfältiger
+196	Tarif · Nutzungslimits
+197	Tarif-Vorlage
+198	Benutzerdefiniert
+199	Wähle eine Vorlage und passe dann die Werte unten an. Die tatsächlichen Limits hängen von Modell und Konto ab – prüfe sie auf der Nutzungsseite von Google AI Studio.
+200	Anfragen pro Minute (RPM)
+201	Tokens pro Minute (TPM)
+202	Anfragen pro Tag (RPD)
+203	Wartezeit zwischen Anfragen (s)
+204	Gleichzeitige Anfragen
+205	Zeichen pro Anfrage
+206	Heute genutzt
+207	 Anfragen · Nächste Zurücksetzung
+208	Generierung
+209	temperature (niedriger = einheitlicher)
+210	Max. Ausgabe-Tokens (maxOutputTokens)
+211	Sicherheitsfilter aus (BLOCK_NONE) — damit Kampf-, Gewalt- oder Liebesszenen nicht abgelehnt werden
+212	Denken (thinking) bei Flash-Modellen aus — schneller, das Ausgabelimit geht ganz an die Übersetzung
+213	Bei blockierten oder leeren Antworten
+214	Aufteilen und erneut versuchen; nur dauerhaft blockierte Sätze überspringen
+215	Den ganzen Block überspringen und protokollieren
+216	Sätze pro Anfrage
+217	Einstellungen
+218	KI-Übersetzungsmodul
+219	Vorherige Sätze als Kontext mitsenden
+220	Sendet vorherige Sätze und ihre Übersetzungen als Referenz, damit Namen und Ton einheitlich bleiben.
+221	Übersetzungsrichtlinien für dieses Projekt
+222	Stilvorgaben
+223	z. B. Erzählung im Präteritum. Der Held spricht in der Ich-Form. Die Heldin siezt, Freunde duzen sich.
+224	Glossar
+225	Eine pro Zeile: Original = Übersetzung&#10;衛宮士郎 = Shirou Emiya&#10;魔術師 = Magier
+226	Die KI wird angewiesen, immer diese Übersetzungen zu verwenden.
+227	Editor
+228	Schriftgröße
+229	Sätze pro Seite
+230	Verbindung testen
+231	Übernehmen
+232	Eingabe
+233	/ Ausgabe
+234	(pro 1 Mio. Tokens)
+235	Gib die Modell-ID genau wie in der Dokumentation des Anbieters ein.
+236	Gemini-Tageszähler manuell zurückgesetzt.
+237	Gib API-Adresse und Modell ein.
+238	Gib API-Schlüssel und Modell ein.
+239	Wird getestet…
+240	Verbunden ·
+241	Verbindungstest erfolgreich (
+242	Verbindung fehlgeschlagen:
+243	Zeitüberschreitung
+244	Verbindungstest fehlgeschlagen (
+245	Einstellungen übernommen.
+246	〔Nicht übersetzt:
+247	Inhalt
+248	Exportieren
+249	Textdatei nur mit der Übersetzung. Absätze bleiben erhalten.
+250	E-Book mit einem Inhaltsverzeichnis aus den Kapitelüberschriften.
+251	Zweisprachiges TXT
+252	Original und Übersetzung Absatz für Absatz nebeneinander.
+253	Bestätigt
+254	Bearbeitet
+255	KI-Entwurf
+256	Nicht übersetzt
+257	Sätze ohne Übersetzung
+258	Original einsetzen
+259	Als 〔Nicht übersetzt: Original〕 einsetzen
+260	Weglassen
+261	Buchtitel
+262	Autor / Übersetzer
+263	optional
+264	Kapitelüberschriften automatisch erkennen (als „Kapitelüberschrift“ markierte Sätze werden immer verwendet)
+265	Regulärer Ausdruck, der mit Original oder Übersetzung abgeglichen wird.
+266	_zweisprachig.txt
+267	EPUB erstellt ·
+268	 Kapitel
+269	Export fehlgeschlagen:
+270	Bearbeitet
+271	Die Übersetzung ist leer und kann nicht bestätigt werden.
+272	Keine KI-Übersetzung vorhanden.
+273	Über Absätze hinweg zusammenführen
+274	Der nächste Satz beginnt einen neuen Absatz. Trotzdem zusammenführen?
+275	Zusammenführen
+276	Original bearbeiten · teilen
+277	Der Satz wird dort geteilt, wo du einen Zeilenumbruch (Enter) einfügst. Geteilte Sätze verlieren ihre Übersetzung und können von der KI neu übersetzt werden.
+278	Geänderte Sätze per KI neu übersetzen
+279	Das Original ist leer.
+280	 Sätze nach dem Teilen.
+281	gerade eben
+282	 Min.
+283	 Std.
+284	 Tg.
+285	Seitenleiste öffnen (Strg+B)
+286	Übersetzungsstudio
+287	Seitenleiste einklappen (Strg+B)
+288	Neue Übersetzung
+289	Übersetzungen durchsuchen
+290	Sprache der Oberfläche
+291	Design wechseln
+292	” — keine passenden Übersetzungen.
+293	Noch keine Übersetzungen.<br>Lade unter „Neue Übersetzung“ eine TXT-Datei.
+294	Heute
+295	Gestern
+296	Letzte 7 Tage
+297	Letzte 30 Tage
+298	Älter
+299	· übersetzt
+300	Mehr
+301	Projektname (zum Bearbeiten klicken)
+302	Original und Übersetzung durchsuchen
+303	Ergebnisse
+304	Nächster unbestätigter Satz
+305	Die KI schreibt den
+306	Entwurf
+307	, du die
+308	Endfassung
+309	.
+310	Lege einen Roman als TXT ab: Die KI teilt ihn in Sätze und übersetzt sie vorab.
+311	Überarbeite und bestätige sie neben dem Original und exportiere dann als TXT oder EPUB.
+312	TXT- oder PDF-Datei hierher ziehen oder klicken zum Auswählen
+313	TXT-Kodierung wird automatisch erkannt · Text aus PDFs mit auswählbarem Text wird extrahiert · Geteilte .duet-Dateien lassen sich auch öffnen
+314	 · API-Schlüssel nötig
+315	Zuletzt bearbeitet
+316	 Übersetzungen
+317	 Sätze ·
+318	Übersetzung stoppen
+319	Stopp ·
+320	Alle unübersetzten Sätze per KI übersetzen
+321	KI-Übersetzung
+322	Als TXT·EPUB exportieren (Strg+E)
+323	Seiten-/Suchleiste (Strg+
+324	Gib einen Suchbegriff ein, um ihn
+325	im Original und in der Übersetzung zu finden.
+326	 Treffer
+327	” — keine Treffer.
+328	Die KI übersetzt…
+329	Übersetzung eingeben oder KI-Übersetzung starten
+330	Kapitelüberschrift ·
+331	KI-Entwurf ausblenden
+332	KI-Entwurf anzeigen
+333	Diesen Satz per KI neu übersetzen (Alt+R)
+334	Zum KI-Entwurf zurück (Alt+Z)
+335	Mit nächstem Satz zusammenführen (Alt+M)
+336	Als Kapitelüberschrift markieren (EPUB-Inhalt)
+337	Bestätigen (Strg+Enter: bestätigen und weiter)
+338	Bestätigt
+339	Seiten · bestätigt
+340	· bearbeitet
+341	· nicht übersetzt
+342	Diese Seite per KI übersetzen
+343	Alle KI-/bearbeiteten Sätze bestätigen
+344	Seite bestätigen
+345	Vorherige Seite
+346	Nächste Seite
+347	— Letzte Seite —
+348	läuft
+349	KI-Einstellungen
+350	Gemini-Anfragen heute (Zurücksetzung täglich um 08:00 UTC)
+351	 Anfragen
+352	In dieser Sitzung verbrauchte Tokens
+353	Tokens
+354	· ca.
+355	· Original
+356	 Z. · Übersetzung
+357	Browserspeicher
+358	Automatisch im Speicherordner gespeichert
+359	Automatisch im Browser gespeichert
+360	Protokoll
+361	Tastenkürzel
+362	Nächster Satz (beim Übersetzen)
+363	Vorheriger Satz
+364	Zeilenumbruch in der Übersetzung
+365	Bestätigen und zum nächsten Satz
+366	Nächster / vorheriger Satz
+367	Zum nächsten unbestätigten Satz
+368	Diesen Satz per KI neu übersetzen
+369	Zum KI-Entwurf zurück
+370	Mit nächstem Satz zusammenführen
+371	Vorherige / nächste Seite
+372	Jetzt speichern / .duet-Kopie exportieren
+373	Seitenleiste / Seitenleiste rechts
+374	Öffnen · importieren
+375	Suchen
+376	Diese Seite hat keine unübersetzten Sätze. Einzelne Sätze kannst du mit der Schaltfläche ↻ neu übersetzen.
+377	 Sätze bestätigt
+378	Keine Sätze zu bestätigen.
+379	Alle Sätze sind bestätigt! 🎉
+380	Datei hier ablegen, um sie zu öffnen
+381	Duet-Übersetzungsprojekt
+382	TXT · PDF · Duet-Projekt
+383	Alle Dateien
+384	Textdatei
+385	EPUB-E-Book
+386	Ordner für deine Übersetzungen wählen
+387	Diese Adresse ist nicht erlaubt.
+388	KI-Übersetzung läuft
+389	Eine Übersetzung läuft. Bisherigen Stand speichern und beenden?
+390	Speichern und beenden
+391	Modellliste laden
+392	Modellliste geladen
+393	Modellliste konnte nicht geladen werden: 
+394	Modell nicht verfügbar, daher gewechselt:
+395	Modell nicht gefunden. Klicke in den Einstellungen auf „Modellliste laden“ und wähle ein verfügbares Modell.
+396	Frühere Übersetzungen übernehmen
+397	Nicht verwenden
+398	Überträgt bereits übersetzte Sätze aus einem früheren Eintrag desselben Werks auf die neu getrennten Sätze. Die API wird nicht erneut genutzt.
+399	Früheren Eintrag danach in den Papierkorb verschieben
+400	Früherer Eintrag konnte nicht gelesen werden: 
+401	frühere Übersetzungen
+402	 Sätze übernommen
+403	Ein neueres Modell ist erschienen und wurde automatisch gewählt:
+404	Automatisch wechseln, wenn ein neueres Modell derselben Reihe erscheint
+405	Dateiname
+406	Du kannst ihn im Speichern-Fenster noch ändern.
+407	Einstellungen konnten nicht gespeichert werden: 
+408	Einstellungsdatei
+409	Einstellungsdatei konnte nicht gelesen werden: 
+410	Die Tarifvorlage wurde ebenfalls an das Modell angepasst:
+411	Warte auf Internetverbindung
+412	Neuer Verbindungsversuch in
+413	KI-Neuübersetzung
+414	Verbindung unterbrochen — empfangene Sätze wurden behalten, der Rest wird fortgesetzt:
+415	Übersetzung fortsetzen
+416	Die Übersetzung wurde wegen einer unterbrochenen Internetverbindung angehalten. Empfangene Übersetzungen wurden gespeichert.
+417	Nichts fortzusetzen.
+418	Es gibt eine unvollendete KI-Übersetzung
+419	Nichts rückgängig zu machen.
+420	Nichts wiederherzustellen.
+421	Rückgängig:
+422	Wiederhergestellt:
+423	Übersetzung bearbeiten
+424	Bestätigung aufheben
+425	Als Kapitelüberschrift markieren
+426	Sätze zusammenführen
+427	Der letzte verbleibende Satz kann nicht gelöscht werden.
+428	Satz löschen
+429	Satz gelöscht.
+430	Rückgängig
+431	Original bearbeiten
+432	Satz teilen
+433	Ruby-Wörterbuch nicht gefunden.
+434	Ruby-Wörterbuch wird geladen…
+435	Ruby kann nicht angezeigt werden: 
+436	Rückgängig (Strg+Z)
+437	Wiederherstellen (Strg+Y · Strg+Umschalt+Z)
+438	Satz löschen (Alt+Entf) — mit Strg+Z rückgängig
+439	Lesungen (Ruby) über den Kanji im japanischen Original anzeigen
+440	Ruby
+441	Rückgängig / Wiederherstellen
+442	Update
+443	Neue Version
+444	Update-Prüfung fehlgeschlagen: 
+445	Neue Version wird geladen:
+446	 ist bereit.
+447	Neu starten und aktualisieren
+448	 ist verfügbar.
+449	Downloadseite öffnen
+450	Eine Übersetzung läuft. Bisherige Ergebnisse speichern und aktualisieren? Nach dem Neustart können Sie mit „Übersetzung fortsetzen“ weitermachen.
+451	Speichern und aktualisieren
+452	Update konnte nicht installiert werden. Bitte die App neu starten.
+453	Bei diesem Modell lässt sich das Denken (Thinking) nicht abschalten, daher kann die Übersetzung langsam sein.
+454	Denken (Thinking) abschalten — schneller, und das Ausgabe-Token-Limit gilt nur der Übersetzung (Modelle ohne Abschaltung nutzen die niedrigste Stufe)
+455	Am schnellsten · lässt bei langen Texten gelegentlich Sätze aus
+456	Schnell und zuverlässig
+457	Langsam · Denken lässt sich nicht abschalten
+458	Am schnellsten · geringere Qualität
+459	Langsam · beste Qualität
+460	Schnell · teuer
+461	Am schnellsten · eine Stufe geringere Qualität
+462	Empfohlen
+463	Dieses Modell denkt bei jedem Satz lange nach, daher ist die Übersetzung langsam.
+464	Dieses Modell ist schnell, kann aber Sätze auslassen oder an Qualität verlieren.
+465	Empfohlen:
+466	Zum empfohlenen Modell wechseln
+467	erster Satz
+468	gesamt
+469	pro Satz
+470	Über die App
+471	Nach Updates suchen
+472	Wird geprüft…
+473	Sie haben die neueste Version.
+474	wird heruntergeladen…
+475	bereit zur Installation
+476	Jetzt aktualisieren
+477	Im Entwicklungsmodus wird nicht nach Updates gesucht.
+478	Textgröße (Strg + Mausrad · Strg + / Strg − / Strg 0)
+479	Kleiner
+480	Größer
+481	Satzfelder und Text wachsen gemeinsam. Standard 100 % (•) · auch mit Strg + Mausrad
+482	Text größer / kleiner / Standard
