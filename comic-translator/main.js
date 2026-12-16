@@ -21,7 +21,7 @@ else {
 function createWindow(){
   win = new BrowserWindow({
     width: 1400, height: 900, minWidth: 900, minHeight: 600,
-    backgroundColor: '#f2eee6', title: 'Duet Comic Translator', show: false,
+    backgroundColor: '#f3f1f8', title: 'Duet 만화 번역', show: false,
     icon: path.join(__dirname, 'build', 'icon.ico'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });

@@ -10,22 +10,23 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
-  --bg:#f2eee6; --bg2:#e9e3d7; --panel:#f8f5ee; --card:#fffdf9; --ink:#1f1c17; --ink2:#5b554a; --ink3:#958d7e;
-  --line:#e3ddd0; --line2:#d2cab9; --hover:rgba(60,45,20,.06);
-  --accent:#b5502b; --accent-ink:#fff; --accent-soft:#f5e3d8;
-  --teal:#2c7a6a; --teal-soft:#dbeee8; --blue:#3a63ad; --blue-soft:#e1e8f5; --amber:#c08417; --amber-soft:#f6ebd1; --red:#c0392b;
-  --shadow:0 1px 2px rgba(40,30,10,.05),0 6px 18px rgba(40,30,10,.06);
-  --shadow-lg:0 24px 70px rgba(30,20,0,.22),0 2px 6px rgba(30,20,0,.08);
-  --serif:"Noto Serif KR","Noto Serif JP",Georgia,serif;
+  /* Duet 만화 번역 — 스튜디오 보라·분홍 (Duet 소설 번역의 종이색·주황과 한눈에 구분되도록) */
+  --bg:#f3f1f8; --bg2:#e9e5f3; --panel:#f8f6fc; --card:#ffffff; --ink:#1d1830; --ink2:#514a68; --ink3:#8c86a3;
+  --line:#e2ddef; --line2:#cfc8e3; --hover:rgba(59,42,110,.06);
+  --accent:#d6338a; --accent-ink:#fff; --accent-soft:#fbe1ef;
+  --teal:#1b8fb8; --teal-soft:#dcf1fa; --blue:#5a4bc4; --blue-soft:#e6e3f8; --amber:#c08417; --amber-soft:#f6ebd1; --red:#c0392b;
+  --shadow:0 1px 2px rgba(30,20,60,.06),0 6px 18px rgba(30,20,60,.07);
+  --shadow-lg:0 24px 70px rgba(30,20,60,.24),0 2px 6px rgba(30,20,60,.08);
+  --serif:Pretendard,"Pretendard Variable",-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --sans:Pretendard,"Pretendard Variable",-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --fs:17px; --r:14px;
 }
 [data-theme=dark]{
-  --bg:#131216; --bg2:#1a191e; --panel:#17161b; --card:#1f1e24; --ink:#ece7df; --ink2:#b1aa9e; --ink3:#7a746a;
-  --line:#2b2930; --line2:#3a3740; --hover:rgba(255,255,255,.05);
-  --accent:#e68c5f; --accent-ink:#1c0f08; --accent-soft:#3a2419;
-  --teal:#5fbea8; --teal-soft:#16302a; --blue:#86a8ea; --blue-soft:#1c2539; --amber:#e2b25a; --amber-soft:#332918; --red:#ef6f5e;
+  --bg:#15121f; --bg2:#1b1728; --panel:#181424; --card:#221d31; --ink:#ece9f5; --ink2:#b5aecb; --ink3:#7d7693;
+  --line:#2d2840; --line2:#3b3552; --hover:rgba(255,255,255,.05);
+  --accent:#ff5fae; --accent-ink:#22061a; --accent-soft:#3d1a33;
+  --teal:#5fd0f5; --teal-soft:#12303d; --blue:#a59bf0; --blue-soft:#221f3d; --amber:#e2b25a; --amber-soft:#332918; --red:#ef6f5e;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
   --shadow-lg:0 24px 70px rgba(0,0,0,.55);
 }
@@ -1763,7 +1764,9 @@ async function handleFile(file, handle=null){
     } catch (e) { toast(T('프로젝트를 열 수 없습니다: ') + esc(e.message), 'err'); }
   } else if (/\.(pdf|jpe?g|png|webp|bmp|gif|avif)$/i.test(file.name) || file.type === 'application/pdf' || file.type.startsWith('image/')) {
     window.DuetOCR?.open([file]);
-  } else toast('스캔 PDF · 그림(JPG·PNG·WEBP 등) · .duet 파일만 열 수 있습니다.', 'err');
+  } else if (/\.(txt|text|epub)$/i.test(file.name)) toast('소설 TXT는 <b>Duet 소설 번역</b>에서 여세요. 이 프로그램은 만화·스캔본(그림 · 스캔 PDF)용입니다.', 'err', 7000);
+  else if (/\.(zip|cbz|rar|cbr|7z|cb7)$/i.test(file.name)) toast('압축된 만화는 압축을 풀어 그림 파일을 넣어 주세요. 그냥 보기만 하려면 <b>Duet 만화 리더</b>를 쓰세요.', 'err', 7000);
+  else toast('스캔 PDF · 그림(JPG·PNG·WEBP 등) · .duet 파일만 열 수 있습니다.', 'err');
 }
 async function guardDirty(){ await flushSave(); return true; }
 
